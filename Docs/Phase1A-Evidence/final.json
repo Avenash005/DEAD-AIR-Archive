@@ -1,0 +1,71 @@
+{
+  "instance": {
+    "instanceId": "20be1f86-4397-10ad-3811-95aa0bd5b00b",
+    "processId": 3384,
+    "engineVersion": "5.9.0-61469031",
+    "engineBranch": "//UE5/Release-5.9",
+    "engineChangelist": 61469031,
+    "projectName": "Main01",
+    "engineDirectory": "D:/Unreal Engine Properties/UE_5.9/Engine/",
+    "projectDirectory": "D:/Main001/",
+    "projectFile": "D:/Main001/Main01.uproject"
+  },
+  "startup_level": "/Game/FirstPerson/Lvl_FirstPerson",
+  "assets": {
+    "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD",
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU"
+      ]
+    },
+    "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump"
+      ]
+    },
+    "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02"
+      ]
+    },
+    "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03"
+      ]
+    },
+    "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack"
+      ]
+    },
+    "/Game/Characters/Mannequins/Meshes/SKM_Manny": {
+      "present": false,
+      "referrers": [
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump"
+      ]
+    },
+    "/Game/DemoTemplate/_Core/MI_Intro_Colorway": {
+      "present": true,
+      "referrers": [
+        "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget"
+      ]
+    },
+    "repair_load": {
+      "material_class": "MaterialInstanceConstant",
+      "parent": "/Game/LevelPrototyping/Materials/MI_DefaultColorway.MI_DefaultColorway",
+      "blueprint_class": "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget.BP_WobbleTarget_C",
+      "hard_game_reference": true
+    },
+    "missing_hard_game_packages": []
+  }
+}
