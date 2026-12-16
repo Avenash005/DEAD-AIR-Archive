@@ -5,6 +5,7 @@
 __pycache__/
 *.pyc
 /evidence/
+/Content/Phase1A_QA/
 /Binaries/
 /DerivedDataCache/
 /Intermediate/
