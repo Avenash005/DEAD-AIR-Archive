@@ -1,0 +1,7 @@
+{
+  "r.Shadow.Virtual.MaxPhysicalPages": 1024,
+  "r.Streaming.PoolSize": 384,
+  "r.LumenScene.SurfaceCache.AtlasSize": 2048,
+  "r.Lumen.Reflections.Allow": 0,
+  "r.Nanite.Streaming.StreamingPoolSize": 128
+}
