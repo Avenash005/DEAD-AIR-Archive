@@ -12,3 +12,5 @@ Docs/Phase1C1-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
 Docs/Phase1C1-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2B-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2B-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text

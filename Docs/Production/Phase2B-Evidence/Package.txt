@@ -1,0 +1,11 @@
+********** BUILD COMMAND COMPLETED **********
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 2005MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 2001MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 2041MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 914MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 921MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 1340MiB is less than 2048MiB.
+  CookSettings.MemoryMinFreeVirtual: Available virtual memory 1368MiB is less than 2048MiB.
+LogShaderCompilers: Display: Shaders Compiled: 260
+LogShaderCompilers: Display: Average processing rate: 1.50 jobs/sec
+LogCook: Display: Cooked packages 673 Packages Remain 177 Total 850

@@ -71,22 +71,24 @@ void ABroadcastHUD::DrawHUD()
             auto& P=*D->Settings;
             auto On=[](bool V)->FString{return V?TEXT("ON"):TEXT("OFF");};
             auto Percent=[](int N){return FString::FromInt(N)+TEXT(" %");};
+            const bool Retro=D->ActorHasTag("Evening");
             FString Values[]={FString::Printf(TEXT("%.1f x"),P.Sensitivity*.1),On(P.Smooth),FString::FromInt(P.Fov),
                 On(P.Reduced),Percent(P.Master),Percent(P.Ambience),Percent(P.Effects),Percent(P.Dialogue),
-                P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW"),On(P.Subtitles)};
+                P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW"),On(P.Subtitles),
+                P.Picture==0?TEXT("Clean Retro"):P.Picture==1?TEXT("Classic PSX"):TEXT("Distorted Horror")};
             const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),TEXT("Reduce flashes"),
-                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles")};
+                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles"),TEXT("Picture")};
             float X=W*.5f-251*S,Y=H*.5f-294*S;
             DrawRect(Ink,X-31*S,Y-13*S,564*S,613*S);
             DrawRect(Gold,X-31*S,Y-13*S,564*S,3*S);
             Label(TEXT("DEAD AIR     /     PAUSED"),X,Y+9*S,2,Gold);
-            for (int I=0;I<(D->Home?12:11);++I)
+            for (int I=0;I<(Retro?13:D->Home?12:11);++I)
             {
-                float B=Y+(75+I*(D->Home?38:41))*S;
+                float B=Y+(75+I*(Retro?35:D->Home?38:41))*S;
                 bool Hot=D->Row==I;
                 if (Hot) DrawRect(Mint,X-10*S,B-5*S,516*S,35*S);
                 Label(Names[I],X,B,1.35f,Hot?Ink:Paper);
-                Label(Values[I],X+422*S,B,1.35f,Hot?Ink:Mint,true);
+                Label(Values[I],X+(I==12?394:422)*S,B,I==12?1.18f:1.35f,Hot?Ink:Mint,true);
             }
             Label(TEXT("UP / DOWN   Select      LEFT / RIGHT   Change      ENTER   Save & return"),X,Y+548*S,1.04f,Paper);
             return;

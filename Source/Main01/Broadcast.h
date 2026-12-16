@@ -96,6 +96,7 @@ public:
     UPROPERTY() bool Shadows=true;
     UPROPERTY() bool Detail=true;
     UPROPERTY() bool Subtitles=true;
+    UPROPERTY() int32 Picture=0;
     float Gain(bool Bed=false,bool Voice=false) const
     {
         return .0001f*Master*(Voice?Dialogue:(Bed?Ambience:Effects));
@@ -178,6 +179,8 @@ private:
     void MenuInput(FKey Key);
     void SetMenu(bool Open);
     void ApplySettings();
+    void ApplyPicture();
+    void LightStudy(int Index);
     void InitStorm();
     void Weather(float Dt);
     void Tune();

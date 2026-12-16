@@ -9,6 +9,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
 #include "UnrealClient.h"
+#include "DynamicRHI.h"
+#include "UObject/GarbageCollection.h"
 
 void UHomeOpening::Verify(float Dt)
 {
@@ -45,9 +47,85 @@ void UHomeOpening::Verify(float Dt)
         return;
     }
     auto Now=FPlatformTime::Seconds();
+    const bool Evening=D->ActorHasTag("Evening");
+    if (Evening && (D->RunMode=="Presets" || D->RunMode=="Profiles"))
+    {
+        if (Delay>0) {Delay-=Dt;return;}
+        int Index=Step/2;
+        const bool Profiles=D->RunMode=="Profiles";
+        const TCHAR* Scenes[]={TEXT("Ordinary"),TEXT("Failure"),TEXT("Lighter"),TEXT("Restored"),TEXT("Blackout"),TEXT("Escape")};
+        if (Index>=(Profiles?6:9)) {End();return;}
+        if (Step++%2==0)
+        {
+            D->Strike=10000;
+            FVector Spot(93,243,90);
+            FRotator Look(-9,-17,0);
+            if (Profiles && Index==2) {Spot={209,302,90};Look={-30,58,0};}
+            if (Profiles && Index==5) { Spot={290,237,90}; Look={-14,-157,0}; }
+            if (!Profiles && Index/3==1) {Spot={252,311,90};Look={-41,74,0};}
+            if (!Profiles && Index/3==2) {Spot={345,157,90};Look={-25,-26,0};}
+            Player->SetActorLocation(Spot,false,nullptr,ETeleportType::TeleportPhysics);
+            PC->SetControlRotation(Look);
+            if (Profiles)
+            {
+                D->LightStudy(Index);
+                Remaining=0;
+                Facts->Entered=true;
+            }
+            else
+            {
+                D->Settings->Picture=Index%3;
+                D->ApplyPicture();
+            }
+            Delay=2;
+        }
+        else
+        {
+            FString Name=Profiles?FString(Scenes[Index]):FString::Printf(TEXT("Preset%d-%d"),Index%3,Index/3);
+            FString File=FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/(Name+TEXT(".png"));
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false,false);
+            Delay=.45f;
+        }
+        return;
+    }
+    if (D->RunMode=="Gallery")
+    {
+        if (Delay>0) {Delay-=Dt;return;}
+        struct Pose {const TCHAR* Name; double X,Y,Pitch,Yaw;};
+        const Pose Views[]={
+            {TEXT("Living"),93,243,-9,-17},{TEXT("Kitchen"),744,551,-18,-4},
+            {TEXT("Table"),209,302,-30,58},{TEXT("Paper"),252,311,-41,74},
+            {TEXT("Portrait"),142,362,1,91},{TEXT("TV"),345,157,-25,-26},
+            {TEXT("Window"),274,126,-4,-100},{TEXT("Entry"),158,224,-28,-142},
+            {TEXT("Bedroom"),713,-90,-18,5},{TEXT("Hall"),606,236,-6,2}};
+        int Index=Step/2;
+        if (Index>=UE_ARRAY_COUNT(Views)) {End();return;}
+        auto V=Views[Index];
+        if (Step++%2==0)
+        {
+            Player->SetActorLocation(FVector(V.X,V.Y,90),false,nullptr,ETeleportType::TeleportPhysics);
+            PC->SetControlRotation(FRotator(V.Pitch,V.Yaw,0));
+            Delay=Index?1.1f:2.f;
+        }
+        else
+        {
+            FString File=FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/(FString(V.Name)+TEXT(".png"));
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false,false);
+            UE_LOG(LogTemp,Display,TEXT("LOOK %s %s %s"),V.Name,*Player->GetActorLocation().ToString(),*PC->GetControlRotation().ToString());
+            Delay=.3f;
+        }
+        return;
+    }
     if (Route && Step>=2)
     {
-        if (Stamp) Times.Add((Now-Stamp)*1000);
+        if (Stamp)
+        {
+            const double Ms=(Now-Stamp)*1000;
+            Times.Add(Ms);
+            if (Ms>33.33)
+                UE_LOG(LogTemp,Display,TEXT("HOME SLOW step=%d ms=%.2f gpuMs=%.2f gcAge=%.3f loading=%d"),
+                    Step,Ms,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()),Now-GetLastGCTime(),int(IsAsyncLoading()));
+        }
         Stamp=Now;
     }
     if (Record && Step>0 && Step<=35)
@@ -99,7 +177,7 @@ void UHomeOpening::Verify(float Dt)
     };
     auto Shot=[&](FString Name)
     {
-        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2A/Shots")/(Name+TEXT(".png"))),false,false,false);
+        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Aim=[&](FName Id,FVector P,float Z)
     {
@@ -123,9 +201,9 @@ void UHomeOpening::Verify(float Dt)
         Check(!F.Entered && Player->GetActorLocation().X<0 && D->Gates.IsEmpty(),TEXT("landing with observation puzzle disabled"));
         if (Record)
         {
-            UGameViewportClient::OnScreenshotCaptured().AddLambda([](int32 W,int32 H,const TArray<FColor>& Pixels){
+            UGameViewportClient::OnScreenshotCaptured().AddLambda([Evening](int32 W,int32 H,const TArray<FColor>& Pixels){
                 static int Frame=0;
-                FString File=FPaths::ProjectSavedDir()/FString::Printf(TEXT("Phase2A/Shots/home%04d.bgra"),Frame++);
+                FString File=FPaths::ProjectSavedDir()/(Evening?TEXT("Phase2B"):TEXT("Phase2A"))/FString::Printf(TEXT("Shots/home%04d.bgra"),Frame++);
                 FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Pixels.GetData()),W*H*4),*File);
             });
             Stamp=Now;
@@ -153,6 +231,18 @@ void UHomeOpening::Verify(float Dt)
             D->MenuInput(EKeys::Right);
             Check(!D->Settings->Subtitles,TEXT("subtitle toggle"));
             D->MenuInput(EKeys::Left);
+            if (Evening && !Route)
+            {
+                D->Row=12;
+                int Prior=D->Settings->Picture;
+                D->MenuInput(EKeys::Right);
+                D->MenuInput(EKeys::Enter);
+                auto* Read=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(D->SettingsSlot(),0));
+                Check(Read && Read->Picture==(Prior+1)%3 && Read->Subtitles && Read->Sensitivity==10,TEXT("picture save and reload with existing controls"));
+                D->MenuInput(EKeys::Escape);
+                D->Row=12;
+                D->MenuInput(EKeys::Left);
+            }
             D->MenuInput(EKeys::Enter);
         }
         break;
@@ -223,7 +313,7 @@ void UHomeOpening::Verify(float Dt)
     case 35:
         if (Record)
         {
-            UAudioMixerBlueprintLibrary::StopRecordingOutput(this,EAudioRecordingExportType::WavFile,TEXT("Home"),TEXT(""));
+            UAudioMixerBlueprintLibrary::StopRecordingOutput(this,EAudioRecordingExportType::WavFile,Evening?TEXT("Marina"):TEXT("Home"),TEXT(""));
             Delay=2;
         }
         if (Route)
@@ -232,6 +322,10 @@ void UHomeOpening::Verify(float Dt)
             double Sum=0;
             for (double Ms:Times) Sum+=Ms;
             int N=Times.Num();
+            int Tail=FMath::Max(1,FMath::CeilToInt(N*.01f));
+            double Slow=0;
+            for (int I=N-Tail;I<N;++I) Slow+=Times[I];
+            UE_LOG(LogTemp,Display,TEXT("HOME DETAIL medianMs=%.3f low1=%.2f"),Times[N/2],1000*Tail/Slow);
             UE_LOG(LogTemp,Display,TEXT("HOME ROUTE n=%d fps=%.2f p95=%.2f p99=%.2f max=%.2f"),N,1000*N/Sum,Times[N*95/100],Times[N*99/100],Times.Last());
         }
         break;

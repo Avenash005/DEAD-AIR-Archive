@@ -8,6 +8,7 @@
 
 FString UHomeOpening::Slot() const
 {
+    if (D->ActorHasTag("Evening")) return D->bTest?TEXT("Marina_QA_v1"):TEXT("Marina_Evening_v1");
     return D->bTest ? TEXT("Home_QA_v1") : TEXT("Home_Evening_v1");
 }
 
@@ -71,7 +72,7 @@ void UHomeOpening::Help()
         Tell(TEXT("Ravi   /   Inga kudu da, TV pakkam."),TEXT("Pass it here, by the TV."));
     else if (!Facts->Plates)
         Tell(TEXT("Meena   /   Jannal pakkam steel thattu irukku."),TEXT("Grab the steel plates by the kitchen window."));
-    else Tell(TEXT("Meena   /   Paayila vai. Naalu per dhaan."),TEXT("Set four places on the blue mat near the TV."));
+    else Tell(TEXT("Meena   /   Paayila vai. Naalu per dhaan."),TEXT("Set four places on the mat near the TV."));
 }
 
 void UHomeOpening::Use()

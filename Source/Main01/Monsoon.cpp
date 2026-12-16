@@ -55,7 +55,7 @@ void ABroadcastDirector::MenuInput(FKey Key)
     if (Key==EKeys::Enter) { SetMenu(false); return; }
     if (Key==EKeys::Down || Key==EKeys::Up)
     {
-        int Count=Home?12:11;
+        int Count=ActorHasTag("Evening")?13:Home?12:11;
         Row=(Row+(Key==EKeys::Down?1:Count-1))%Count;
         return;
     }
@@ -76,12 +76,14 @@ void ABroadcastDirector::MenuInput(FKey Key)
         case 9: S.Shadows=!S.Shadows; break;
         case 10: S.Detail=!S.Detail; break;
         case 11: S.Subtitles=!S.Subtitles; break;
+        case 12: S.Picture=(S.Picture+3+Dir)%3;break;
     }
     ApplySettings();
 }
 
 void ABroadcastDirector::ApplySettings()
 {
+    if (ActorHasTag("Evening")) ApplyPicture();
     auto* PC=GetWorld()->GetFirstPlayerController();
     if (auto* Player=Cast<AApartmentVisitor>(PC->GetPawn()))
     {
@@ -108,9 +110,9 @@ void ABroadcastDirector::Tune()
 
 void ABroadcastDirector::InitStorm()
 {
-    const FName Kinds[]={"Bead","RainA","RainB","Palm","Detail"};
+    const FName Kinds[]={"Bead","RainA","RainB","Palm","Detail","Curtain","Spinning"};
     for (TActorIterator<AActor> It(GetWorld());It;++It)
-        for (int32 K=0;K<5;++K)
+        for (int32 K=0;K<UE_ARRAY_COUNT(Kinds);++K)
             if (It->ActorHasTag(Kinds[K])) Pieces.Add({*It,It->GetActorTransform(),K});
     auto Layer=[this](FName Id,FVector P,float Gain,float Radius,float Filter)
     {
@@ -181,14 +183,19 @@ void ABroadcastDirector::Weather(float Dt)
     }
     Flash=Settings->Reduced?0:FMath::Max(0.f,Flash-Dt);
     float Pulse=FMath::Min(1.f,(.58f-Flash)*12)*FMath::Square(Flash/.58f);
-    for (auto* L:Flashes) L->SetIntensity(19.f*Gust+1800.f*Pulse);
+    for (auto* L:Flashes) L->SetIntensity(19.f*Gust+(ActorHasTag("Evening")?920.f:1800.f)*Pulse);
     Delay+=Dt*(.65f+.5f*Gust);
     for (const auto& Part:Pieces)
     {
         int K=Part.Kind;
         if (K==4 || (K==2 && !Settings->Dense)) continue;
         auto M=Part.Home;
-        if (K==3)
+        if (K==5)
+        {
+            M.AddToTranslation(M.TransformVectorNoScale(FVector(Gust*1.65*FMath::Sin(T*1.42+M.GetLocation().X),0,0)));
+        }
+        else if (K==6) M.ConcatenateRotation(FQuat(FVector::UpVector,T*2.8));
+        else if (K==3)
             M.ConcatenateRotation(FQuat(FVector::ForwardVector,.015*Gust*FMath::Sin(T*1.68f+float(M.GetLocation().X))));
         else
         {

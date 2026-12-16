@@ -1,0 +1,4 @@
+LogTemp: Display: DEADAIR PASS mouse cap=30 achieved=29.98 yaw=48.000 pitch=48.000
+LogTemp: Display: DEADAIR PASS mouse cap=60 achieved=59.27 yaw=48.000 pitch=48.000
+LogTemp: Display: DEADAIR PASS mouse cap=90 achieved=66.36 yaw=48.000 pitch=48.000
+LogTemp: Display: DEADAIR END errors=0 stage=5

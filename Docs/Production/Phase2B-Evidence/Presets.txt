@@ -1,0 +1,12 @@
+EVENING preset=0 requestedPercentage=75
+DEADAIR READY stage=0 bindings=25
+EVENING preset=0 requestedPercentage=75
+EVENING preset=1 requestedPercentage=50
+EVENING preset=2 requestedPercentage=40
+EVENING preset=0 requestedPercentage=75
+EVENING preset=1 requestedPercentage=50
+EVENING preset=2 requestedPercentage=40
+EVENING preset=0 requestedPercentage=75
+EVENING preset=1 requestedPercentage=50
+EVENING preset=2 requestedPercentage=40
+DEADAIR END errors=0 seated=0
