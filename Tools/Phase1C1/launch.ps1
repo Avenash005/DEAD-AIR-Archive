@@ -1,0 +1,58 @@
+param([ValidateSet('Author','Play','Test','Resume','Record','Before','Views','Route')][string]$Mode='Play')
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path "$PSScriptRoot\..\..").Path
+if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).AvailableFreeSpace -lt 16GB) {throw 'Disk budget'}
+$exe='D:\Unreal Engine Properties\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe'
+$scratch=Join-Path $root 'Saved\Phase1C1'
+$null=New-Item -ItemType Directory -Force -Path $scratch
+$null=New-Item -ItemType Directory -Force -Path (Join-Path $scratch 'Shots')
+$options=@(
+    ('"{0}\Main01.uproject"' -f $root)
+    '-ModelContextProtocolPort=8765','-NoLiveCoding','-NoP4','-NoAnalytics','-NoXGEController','-NoZenLoader','-NoSplash',
+    '-DDC=(EnginePak=InstalledEnginePak,Local)'
+    ('-LocalDataCachePath="{0}\DerivedDataCache"' -f $root)
+    ('-abslog="{0}\{1}.log"' -f $scratch,$Mode)
+)
+if ($Mode -eq 'Author') {
+    $options+=('-ExecutePythonScript="{0}\author.py"' -f $PSScriptRoot)
+    $options+='-Unattended','-NoAutoSave','-NoRestoreOpenAssetTabs','-RenderOffscreen','-NoSound'
+} else {
+    $map='/Game/Phase1C/L_DeadAir'
+    if ($Mode -ne 'Before') { $map='/Game/Phase1C1/L_Monsoon' }
+    if ($Mode -eq 'Resume') { $map+='?ResumeAir' }
+    $options=@($options[0],$map,'-game')+$options[1..($options.Length-1)]
+    $options+='-windowed','-ResX=1920','-ResY=1080','-ForceRes','-NoVSync','-ExecCmds="t.MaxFPS 0,r.VSync 0"'
+    if ($Mode -ne 'Play') {
+        $options+='-Unattended','-RenderOffscreen','-DeadAirQA','-AudioMixer','-AudioMixerNull'
+        $options+="-AirMode=$Mode"
+        if ($Mode -eq 'Record') {
+            $options+='-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0'
+        }
+    }
+}
+$start=@{FilePath=$exe;ArgumentList=$options;WorkingDirectory=$root;PassThru=$true}
+if ($Mode -ne 'Play') {$start.WindowStyle='Hidden'}
+$process=Start-Process @start
+Write-Output "Unreal $Mode PID $($process.Id)"
+if ($Mode -ne 'Play') {
+    $deadline=(Get-Date).AddMinutes(4)
+    $samples=Join-Path $scratch "$Mode-gpu.csv"
+    $monitor=$null
+    try {
+        if ($Mode -in 'Route','Test') {
+            # Keep a single sampler alive to avoid launching another process every second.
+            $monitor=Start-Process -FilePath nvidia-smi.exe -ArgumentList '--query-gpu=timestamp,memory.total,memory.used,utilization.gpu --format=csv,nounits -l 1' -WindowStyle Hidden -RedirectStandardOutput $samples -PassThru
+        }
+        while (-not $process.WaitForExit(1000)) {
+            if ((Get-Date) -gt $deadline) {throw 'Review the log for a stalled test'}
+        }
+    } finally {
+        if ($monitor -and !$monitor.HasExited) { $monitor.Kill(); $monitor.WaitForExit() }
+    }
+    Get-Content "$scratch\$Mode.log" | Select-String 'DEADAIR (FAIL|VIEW|TIMING|END)|PHASE1C_|LogPython: Error|Fatal error|Error: Assertion failed'
+    if ($process.ExitCode) {exit $process.ExitCode}
+    if ($Mode -eq 'Author') {
+        if (-not (Select-String -Path "$scratch\$Mode.log" -Pattern 'PHASE1C_AUTHORED' -Quiet)) {throw 'Authoring incomplete'}
+    } elseif (-not (Select-String -Path "$scratch\$Mode.log" -Pattern 'DEADAIR END errors=0' -Quiet)) {throw 'Gameplay verification failed'}
+}
+

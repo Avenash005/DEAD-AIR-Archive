@@ -1,0 +1,3 @@
+[2026.12.16-16.51.05:849][  0]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-16.51.07:082][ 55]LogTemp: Display: DEADAIR LEGACY yaw after 400 counts=3.0176
+[2026.12.16-16.51.19:352][ 70]LogTemp: Display: DEADAIR END errors=0 stage=0

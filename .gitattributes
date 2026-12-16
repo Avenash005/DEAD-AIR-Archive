@@ -8,3 +8,5 @@ ArtSource/Phase1B/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Phase1B-Evidence/**/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Phase1C-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Phase1C-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Docs/Phase1C1-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Docs/Phase1C1-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text

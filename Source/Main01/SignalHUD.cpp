@@ -8,11 +8,11 @@ FString ABroadcastDirector::Objective() const
     switch (State->Stage)
     {
     case 0:
-        if (!State->bPower) return TEXT("Find the CRT and power it on.");
+        if (!State->bPower) return TEXT("Turn on the television beside the clock.");
         return State->Channel!=2 ? TEXT("Tune channel 02. Compare its picture to the room.") :
-            TEXT("Find the radio on the dining table. Look away if it is missing.");
+            TEXT("Look away from the dining table, then check it for a radio.");
     case 1:
-        return State->bPower && State->Channel==3 ? TEXT("Inspect the cooker in the kitchen. Look away to let the signal settle.") :
+        return State->bPower && State->Channel==3 ? TEXT("Look away from the kitchen, then inspect the cooker.") :
             TEXT("Tune the living room TV to channel 03.");
     case 2: return TEXT("Find the calendar date. Fit the fuse at the corridor panel.");
     case 3: return TEXT("Open the bedroom door. Switch off the bedside lamp.");
@@ -61,7 +61,79 @@ void ABroadcastHUD::DrawHUD()
         Label(Text,W*.5f,Y,1.25f,Color,true);
     };
     const auto* Save=D->State.Get();
-    DrawRect(Ink,25*S,23*S,660*S,67*S);
+    if (D->Settings)
+    {
+        auto Veil=[&](float Alpha){DrawRect(FLinearColor(.003f,.009f,.012f,FMath::Clamp(Alpha,0.f,1.f)),0,0,W,H);};
+        if (D->Menu)
+        {
+            Veil(.58f);
+            auto& P=*D->Settings;
+            auto On=[](bool V)->FString{return V?TEXT("ON"):TEXT("OFF");};
+            auto Percent=[](int N){return FString::FromInt(N)+TEXT(" %");};
+            FString Values[]={FString::Printf(TEXT("%.1f x"),P.Sensitivity*.1),On(P.Smooth),FString::FromInt(P.Fov),
+                On(P.Reduced),Percent(P.Master),Percent(P.Ambience),Percent(P.Effects),Percent(P.Dialogue),
+                P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW")};
+            const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),TEXT("Reduce flashes"),
+                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail")};
+            float X=W*.5f-251*S,Y=H*.5f-294*S;
+            DrawRect(Ink,X-31*S,Y-13*S,564*S,613*S);
+            DrawRect(Gold,X-31*S,Y-13*S,564*S,3*S);
+            Label(TEXT("DEAD AIR     /     PAUSED"),X,Y+9*S,2,Gold);
+            for (int I=0;I<11;++I)
+            {
+                float B=Y+(75+I*41)*S;
+                bool Hot=D->Row==I;
+                if (Hot) DrawRect(Mint,X-10*S,B-5*S,516*S,35*S);
+                Label(Names[I],X,B,1.35f,Hot?Ink:Paper);
+                Label(Values[I],X+422*S,B,1.35f,Hot?Ink:Mint,true);
+            }
+            Label(TEXT("UP / DOWN   Select      LEFT / RIGHT   Change      ENTER   Save & return"),X,Y+548*S,1.04f,Paper);
+            return;
+        }
+        if (D->Title || D->Finish>0)
+        {
+            bool End=!D->Title;
+            float A=End?FMath::SmoothStep(0.f,1.1f,D->Finish):1.f;
+            Veil((End?.91f:.63f)*A);
+            if (A<.55f) return;
+            float X=W*.115f,Y=H*.32f;
+            for (int I=0;I<31;++I)
+                DrawRect(I==16?Gold:Mint,X+I*9*S,Y-(I%5?7:15)*S,2*S,(I==16?27:I%5?7:15)*S);
+            Label(TEXT("C H E N N A I     /     23 OCT 1998      +      23.10"),X,Y+27*S,1.18f,Gold);
+            // Draw the receiver lettering at screen resolution.
+            static const TMap<TCHAR,TArray<int>> Glyphs={
+                {'D',{30,17,17,17,17,17,30}}, {'E',{31,16,16,30,16,16,31}},
+                {'A',{14,17,17,31,17,17,17}}, {'I',{31,4,4,4,4,4,31}},
+                {'R',{30,17,17,30,20,18,17}}, {'L',{16,16,16,16,16,16,31}},
+                {'N',{17,25,25,21,19,19,17}}, {'C',{15,16,16,16,16,16,15}}
+            };
+            const FString Heading=End?TEXT("LINE CLEAR"):TEXT("DEAD AIR");
+            for (int I=0;I<Heading.Len();++I)
+                if (const auto* Rows=Glyphs.Find(Heading[I]))
+                    for (int J=0;J<7;++J)
+                        for (int K=0;K<5;++K)
+                            if ((*Rows)[J] & (16>>K))
+                                DrawRect(Paper,X+(I*61+K*10)*S,Y+(76+J*10)*S,9*S,9*S);
+            Label(End?TEXT("05 / 05     The transmission has ended."):TEXT("A signal in the monsoon"),X,Y+175*S,1.6f,Mint);
+            Label(End?TEXT("R    Play again                  ESC    Settings"):TEXT("ENTER    Begin                  ESC    Settings"),X,Y+277*S,1.38f,Paper);
+            return;
+        }
+        if (D->Roll>0)
+        {
+            FLinearColor Scan=Mint;
+            Scan.A=.19f*D->Roll;
+            DrawRect(Scan,0,H*(1-D->Roll),W,4*S);
+        }
+        if (D->Feedback>0)
+        {
+            float R=(6+9*(1-D->Feedback))*S;
+            DrawRect(Gold,W*.5f-R,H*.5f,2*S,2*S);
+            DrawRect(Gold,W*.5f+R,H*.5f,2*S,2*S);
+        }
+    }
+    float ObjectiveWidth, ObjectiveHeight;
+    GetTextSize(D->Objective(),ObjectiveWidth,ObjectiveHeight,Font,1.14f*S);
+    DrawRect(Ink,25*S,23*S,FMath::Max(310*S,ObjectiveWidth+40*S),67*S);
     DrawRect(Gold,25*S,23*S,3*S,67*S);
     Label(FString::Printf(TEXT("DEAD AIR    /    CHENNAI 1998      +      %02d / 05"),Save->Stage),44*S,32*S,1.07f,Gold);
     Label(D->Objective(),44*S,56*S,1.14f,Paper);
@@ -90,5 +162,7 @@ void ABroadcastHUD::DrawHUD()
         if (Save->Stage==5) Strip(TEXT("TRANSMISSION COMPLETE    /    R   Play again"),H*.30f,Gold);
     }
     if (D->NoticeTime>0 && !D->Inspecting) Strip(D->Notice,H-197*S,Gold);
-    if (!D->Busy()) Strip(TEXT("WASD   Move      Mouse   Look      F5   Save      F9   Restore      R   Restart"),H-40*S,Paper);
+    if (!D->Busy() && (!D->Settings || D->StormTime<11))
+        Strip(TEXT("WASD   Move      Mouse   Look      ESC   Settings      F5   Save      F9   Restore      R   Restart"),H-40*S,Paper);
+    if (D->Fade>0) DrawRect(FLinearColor(0,0,0,FMath::Min(1.f,D->Fade)),0,0,W,H);
 }

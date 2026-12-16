@@ -1,0 +1,11 @@
+[2026.12.16-17.17.00:167][  0]LogTemp: Display: MONSOON layers=11 pieces=21
+[2026.12.16-17.17.00:167][  0]LogTemp: Display: DEADAIR READY stage=5 bindings=25
+[2026.12.16-17.17.01:449][  1]LogTemp: Display: DEADAIR PASS saved sensitivity across processes
+[2026.12.16-17.17.01:449][  1]LogTemp: Display: DEADAIR PASS restore completion in another process
+[2026.12.16-17.17.01:701][  2]LogTemp: Display: MONSOON layers=11 pieces=21
+[2026.12.16-17.17.01:701][  2]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-17.17.01:714][  2]LogTemp: Display: DEADAIR PASS restart deterministic
+[2026.12.16-17.17.02:574][  3]LogTemp: Display: MONSOON layers=11 pieces=21
+[2026.12.16-17.17.02:574][  3]LogTemp: Display: DEADAIR READY stage=5 bindings=25
+[2026.12.16-17.17.02:588][  3]LogTemp: Display: DEADAIR PASS F9 checkpoint after reset
+[2026.12.16-17.17.02:588][  3]LogTemp: Display: DEADAIR END errors=0 stage=5

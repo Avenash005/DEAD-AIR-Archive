@@ -22,8 +22,9 @@ namespace
         return Actor->FindComponentByClass<UStaticMeshComponent>();
     }
 
-    FString Slot(bool Test)
+    FString Slot(bool Test, bool Monsoon)
     {
+        if (Monsoon) return Test ? TEXT("Monsoon_Automation") : TEXT("Monsoon_Checkpoint");
         return Test ? TEXT("DeadAir_Automation") : TEXT("DeadAir_Checkpoint");
     }
 
@@ -46,6 +47,7 @@ namespace
 
 ABroadcastMode::ABroadcastMode()
 {
+    PlayerControllerClass=AReceiverController::StaticClass();
     DefaultPawnClass=AApartmentVisitor::StaticClass();
     HUDClass=ABroadcastHUD::StaticClass();
 }
@@ -70,12 +72,30 @@ void AApartmentVisitor::Tick(float Dt)
     auto* PC=Cast<APlayerController>(GetController());
     if (!PC || !PC->IsLocalController()) return;
     auto* D=Director(this);
-    if (D && D->Busy()) return;
+    auto* Receiver=CastChecked<AReceiverController>(PC);
+    FVector2D Delta=Receiver->Pending;
+    Receiver->Pending=FVector2D::ZeroVector;
+    if (D && D->Busy()) { Tail=FVector2D::ZeroVector; return; }
     float X,Y;
-    PC->GetInputMouseDelta(X,Y);
+    if (D && D->Settings)
+    {
+        // Integrate displacement once. Only the optional filter depends on elapsed time.
+        auto* Preferences=D->Settings.Get();
+        Tail+=Delta*(Preferences->Sensitivity*.012);
+        Delta=Tail*(Preferences->Smooth?1.-FMath::Exp(-Dt/.021):1.);
+        Tail-=Delta;
+        X=Delta.X;
+        Y=Delta.Y;
+    }
+    else
+    {
+        PC->GetInputMouseDelta(X,Y);
+        X*=.115f;
+        Y*=.115f;
+    }
     FRotator R=PC->GetControlRotation();
-    R.Yaw+=X*.115f;
-    R.Pitch=FMath::Clamp(FRotator::NormalizeAxis(R.Pitch)+Y*.115,-84.,84.);
+    R.Yaw+=X;
+    R.Pitch=FMath::Clamp(FRotator::NormalizeAxis(R.Pitch)+Y,-84.,84.);
     PC->SetControlRotation(R);
     auto Axis=[PC](FKey Pos,FKey Neg){return float(PC->IsInputKeyDown(Pos))-float(PC->IsInputKeyDown(Neg));};
     AddMovementInput(GetActorForwardVector(),Axis(EKeys::W,EKeys::S));
@@ -85,6 +105,7 @@ void AApartmentVisitor::Tick(float Dt)
 ABroadcastDirector::ABroadcastDirector()
 {
     PrimaryActorTick.bCanEverTick=true;
+    PrimaryActorTick.bTickEvenWhenPaused=true;
     PrimaryActorTick.TickGroup=TG_PostUpdateWork;
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Routing")));
 }
@@ -94,13 +115,23 @@ void ABroadcastDirector::BeginPlay()
     Super::BeginPlay();
     bTest=FParse::Param(FCommandLine::Get(),TEXT("DeadAirQA"));
     const bool Resume=UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("ResumeAir"));
-    State=Resume ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest),0)) : nullptr;
+    State=Resume ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest,ActorHasTag("Monsoon")),0)) : nullptr;
     if (!State || State->Stage<0 || State->Stage>5 || State->Channel<1 || State->Channel>3)
         State=NewObject<UBroadcastSave>(this);
     Configure();
     auto* PC=GetWorld()->GetFirstPlayerController();
     PC->SetInputMode(FInputModeGameOnly());
     PC->bShowMouseCursor=false;
+    FParse::Value(FCommandLine::Get(),TEXT("AirMode="),RunMode);
+    if (ActorHasTag("Monsoon"))
+    {
+        Settings=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(SettingsSlot(),0));
+        if (!Settings || (bTest && RunMode!="Resume")) Settings=NewObject<UReceiverSettings>(this);
+        Title=!Resume && (!bTest || RunMode=="Test");
+        Fade=Title?0.f:1.f;
+        InitStorm();
+        ApplySettings();
+    }
     bArmed=true;
     UE_LOG(LogTemp,Display,TEXT("DEADAIR READY stage=%d bindings=%d"),State->Stage,Bindings.Num());
 }
@@ -150,6 +181,7 @@ void ABroadcastDirector::Configure()
     SetDoor(State->bOpen ? 1.f : 0.f);
     for (FName Key:{FName("Rain"),FName("Hiss")})
     {
+        if (Key=="Rain" && ActorHasTag("Monsoon")) continue;
         auto* Loop=NewObject<UAudioComponent>(this);
         Loop->bAutoActivate=false;
         Loop->RegisterComponent();
@@ -173,6 +205,13 @@ void ABroadcastDirector::Sound(FName Key,AActor* At,float Gain)
     Audio->SetWorldLocation(At->GetActorLocation());
     Spatial(Audio,1150);
     Audio->SetSound(Sounds.FindChecked(Key));
+    if (Settings)
+    {
+        if (Key=="Beacon" || Key=="Ring" || Key=="Voice") Duck=Key=="Voice"?12.f:2.f;
+        if (Key=="Sole" || Key=="Heel") Audio->SetPitchMultiplier(1.f+.06f*FMath::Sin(StormTime*9));
+        OneShots.Emplace(Audio,Key=="Voice"?-Gain:Gain);
+        Gain*=Settings->Gain(false,Key=="Voice");
+    }
     Audio->SetVolumeMultiplier(Gain);
     Audio->Play();
 }
@@ -209,6 +248,7 @@ void ABroadcastDirector::Observe(float Dt)
     bool Kitchen=State->bPower && State->Channel==3;
     if (Gates["Radio"]->Ready(PC,Radio,Dt))
     {
+        TransitionUntil=FPlatformTime::Seconds()+.35;
         Gates["Radio"]->Commit(Radio);
         State->bRadio=Radio;
         if (Radio) Sound("Beacon",Objects["Radio"]);
@@ -218,6 +258,7 @@ void ABroadcastDirector::Observe(float Dt)
     bool WallReady=Gates["Wall"]->Ready(PC,Kitchen,Dt);
     if (PotReady && WallReady)
     {
+        TransitionUntil=FPlatformTime::Seconds()+.35;
         Gates["Cooker"]->Commit(Kitchen);
         Gates["Wall"]->Commit(Kitchen);
         State->bKitchen=Kitchen;
@@ -257,7 +298,9 @@ void ABroadcastDirector::Inspect(AActor* Target,const FString& Caption)
 {
     Inspecting=MeshOf(Target);
     InspectText=Caption;
+    Lift=0;
     InspectAngle=0;
+    if (Settings) Sound("Snap",Target,.25f);
     GetWorld()->GetFirstPlayerController()->GetPawn()->GetMovementComponent()->StopMovementImmediately();
     Preview=NewObject<UStaticMeshComponent>(this);
     Preview->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -287,13 +330,14 @@ void ABroadcastDirector::Say(const FString& Text)
 
 void ABroadcastDirector::Checkpoint()
 {
-    if (!UGameplayStatics::SaveGameToSlot(State,Slot(bTest),0)) Say(TEXT("Save failed. The current session is still playable."));
-    else Say(TEXT("Checkpoint stored   /   F9 to return"));
+    if (bTest && RunMode=="Record") return;
+    if (!UGameplayStatics::SaveGameToSlot(State,Slot(bTest,ActorHasTag("Monsoon")),0)) Say(TEXT("Save failed. The current session is still playable."));
+    else Say(TEXT("Saved    /    F9 to restore"));
 }
 
 void ABroadcastDirector::ReloadPuzzle(bool bResume)
 {
-    if (bResume && !UGameplayStatics::DoesSaveGameExist(Slot(bTest),0))
+    if (bResume && !UGameplayStatics::DoesSaveGameExist(Slot(bTest,ActorHasTag("Monsoon")),0))
     {
         Say(TEXT("No checkpoint yet. Press F5 to save."));
         return;
@@ -305,12 +349,14 @@ void ABroadcastDirector::ReloadPuzzle(bool bResume)
 
 void ABroadcastDirector::Use()
 {
-    if (!Focus) return;
+    if (!Focus) { if (Settings) Say(TEXT("Move closer and centre the object.")); return; }
+    Feedback=1;
     const FName Id=Focus->Role;
     AActor* A=Focus->GetOwner();
     if (Id=="TV")
     {
         State->bPower=!State->bPower;
+        Tune();
         Circuit();
         Sound("Snap",A);
         Say(State->bPower ? TEXT("Q   /   Tune the next channel") : TEXT("Signal lost. Changes reverse out of sight."));
@@ -332,7 +378,7 @@ void ABroadcastDirector::Use()
             State->Stage=1;
             Checkpoint();
         }
-        Sound("Beacon",A);
+        Sound(Sounds.Contains("Voice")?FName("Voice"):FName("Beacon"),A);
         Inspect(A,TEXT("A voice in the static    /    Channel three. Check the cooker in the blue kitchen."));
     }
     else if (Id=="Cooker")
@@ -386,7 +432,8 @@ void ABroadcastDirector::Use()
 
 void ABroadcastDirector::Input(FKey Key)
 {
-    if (Key==EKeys::R) { ReloadPuzzle(false); return; }
+    if (Key==EKeys::R) { if (Settings && !bTest) Restart=true; else ReloadPuzzle(false); return; }
+    if (Settings && State->Stage==5 && Key!=EKeys::F9) return;
     if (Key==EKeys::F9) { ReloadPuzzle(true); return; }
     if (Key==EKeys::F5) { Checkpoint(); return; }
     if (Inspecting)
@@ -402,6 +449,7 @@ void ABroadcastDirector::Input(FKey Key)
                                         EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
         int32 Number=Numbers.IndexOfByKey(Key);
         if (Number<0) return;
+        if (Settings) Sound("Snap",Objects["Fuse"],.31f);
         Digits+=FString::FromInt(Number);
         if (Digits.Len()==AccessCode.Len())
         {
@@ -426,6 +474,7 @@ void ABroadcastDirector::Input(FKey Key)
     {
         if (!State->bPower) { Say(TEXT("Turn the set on first.")); return; }
         State->Channel=State->Channel%3+1;
+        Tune();
         Circuit();
         Sound("Snap",Objects["TV"]);
         Say(State->Channel==1 ? TEXT("Static   /   The apartment will return to normal.") :
@@ -439,6 +488,33 @@ void ABroadcastDirector::Tick(float Dt)
     auto* PC=GetWorld()->GetFirstPlayerController();
     if (!bArmed || bReloading || !PC || !PC->GetPawn()) return;
     const double Started=FPlatformTime::Seconds();
+    auto* Receiver=CastChecked<AReceiverController>(PC);
+    TArray<FKey> Events=MoveTemp(Receiver->MenuKeys);
+    if (Settings)
+    {
+        for (FKey K:Events) MenuInput(K);
+        if (Menu)
+        {
+            if (bTest) Test(Dt);
+            return;
+        }
+        if (Restart)
+        {
+            Fade+=Dt*3;
+            if (Fade>=1) ReloadPuzzle(false);
+            return;
+        }
+        Weather(Dt);
+        Fade=FMath::Max(0.f,Fade-Dt*1.25f);
+        Roll=FMath::Max(0.f,Roll-Dt*3.1f);
+        Feedback=FMath::Max(0.f,Feedback-Dt*3.8f);
+        if (State->Stage==5) Finish+=Dt;
+        if (Title)
+        {
+            if (bTest) Test(Dt);
+            return;
+        }
+    }
     NoticeTime-=Dt;
     if (!Busy()) Focus=UApartmentAction::Trace(PC,MaxReach);
     static const TArray<FKey> Keys={EKeys::E,EKeys::Q,EKeys::R,EKeys::F5,EKeys::F9,EKeys::BackSpace,
@@ -451,8 +527,9 @@ void ABroadcastDirector::Tick(float Dt)
         FRotator Look;
         PC->GetPlayerViewPoint(Eye,Look);
         const FBox Box=Preview->GetStaticMesh()->GetBoundingBox();
-        const float Scale=19.f/Box.GetSize().GetMax();
-        InspectAngle+=Dt*(14.f+85.f*(float(PC->IsInputKeyDown(EKeys::D))-float(PC->IsInputKeyDown(EKeys::A))));
+        Lift=FMath::Min(1.f,Lift+Dt*4);
+        const float Scale=(Settings?22.f*FMath::SmoothStep(0.f,1.f,Lift):19.f)/Box.GetSize().GetMax();
+        InspectAngle+=Dt*((Settings?0.f:14.f)+85.f*(float(PC->IsInputKeyDown(EKeys::D))-float(PC->IsInputKeyDown(EKeys::A))));
         FRotator Rotation=Look+FRotator(0,InspectAngle,0);
         Preview->SetWorldScale3D(FVector(Scale));
         Preview->SetWorldLocationAndRotation(Eye+Look.Vector()*36+FRotationMatrix(Look).GetUnitAxis(EAxis::Z)*2-Rotation.RotateVector(Box.GetCenter()*Scale),Rotation);

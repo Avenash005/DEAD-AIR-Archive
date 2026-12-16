@@ -1,0 +1,103 @@
+{
+  "rights": "Original project synthesis without third-party recordings. No external licence or purchase required.",
+  "new_32000Hz": {
+    "Downpour": {
+      "origin": "Original procedural synthesis",
+      "seconds": 10.9,
+      "loop": true,
+      "peak_dBFS": -5.14,
+      "sha256": "5d0d4a8862c9c6d63a8fd1e0517a4e378980b8467b918ffbc6abea403cf2042f"
+    },
+    "Pane": {
+      "origin": "Original procedural synthesis",
+      "seconds": 6.9,
+      "loop": true,
+      "peak_dBFS": -3.09,
+      "sha256": "e8785287c51e4b7ee3b78b72bb429b33253d39c7669a58914f65225758b2334b"
+    },
+    "Roof": {
+      "origin": "Original procedural synthesis",
+      "seconds": 8.9,
+      "loop": true,
+      "peak_dBFS": -3.16,
+      "sha256": "aa0dccc84ef84a2500f23eddc44335422e96590c79a7f37f19cc8be47c4eb231"
+    },
+    "Wind": {
+      "origin": "Original procedural synthesis",
+      "seconds": 11.9,
+      "loop": true,
+      "peak_dBFS": -5.11,
+      "sha256": "21dc30b767cb105e3381891d7231fe9f49a50c7d10a043d38b0d88e28253ace0"
+    },
+    "Drip": {
+      "origin": "Original procedural synthesis",
+      "seconds": 7.9,
+      "loop": true,
+      "peak_dBFS": -2.97,
+      "sha256": "70a1b8e9e58544c4d68c33d06ea700751997b7520627f14437c2c43ecbf810ac"
+    },
+    "Fan": {
+      "origin": "Original procedural synthesis",
+      "seconds": 5.9,
+      "loop": true,
+      "peak_dBFS": -6.83,
+      "sha256": "c223e664a180d60913f4eb208ac21082e68f4a62e859433f726a43b7be8b6032"
+    },
+    "Ballast": {
+      "origin": "Original procedural synthesis",
+      "seconds": 4.9,
+      "loop": true,
+      "peak_dBFS": -10.11,
+      "sha256": "7dddfbac9e645678a6fa936350c2426f66bb14754810bf8ddf8833433fa54301"
+    },
+    "Near": {
+      "origin": "Original procedural synthesis",
+      "seconds": 7.0,
+      "loop": false,
+      "peak_dBFS": -2.97,
+      "sha256": "497061cb1f3206a4010c2c24ccdf74a83bfff9a7db7f348b2c141a7d92492578"
+    },
+    "Far": {
+      "origin": "Original procedural synthesis",
+      "seconds": 9.0,
+      "loop": false,
+      "peak_dBFS": -2.97,
+      "sha256": "c121376ca064c9997d4bb14fd49b85ebc4a9782b844c42a3cffc0314c4da9f0b"
+    },
+    "Sole": {
+      "origin": "Original procedural synthesis",
+      "seconds": 1.0,
+      "loop": false,
+      "peak_dBFS": -2.97,
+      "sha256": "cc50ad49214fce1af634019aab200d163a19b1b80cff19956cb835f4020157cf"
+    },
+    "Heel": {
+      "origin": "Original procedural synthesis",
+      "seconds": 1.0,
+      "loop": false,
+      "peak_dBFS": -2.97,
+      "sha256": "9c6438d4e42e467b174b93b346fb223d3d7f3b06749d9f0307b245b74e9b27be"
+    },
+    "Tune": {
+      "origin": "Original procedural synthesis",
+      "seconds": 1.0,
+      "loop": false,
+      "peak_dBFS": -2.97,
+      "sha256": "a5c0732a55703e23a4438aa5dc9e1c11630f828bb015676e505baad1d496f341"
+    }
+  },
+  "inherited_24000Hz": {
+    "generator": "Tools/Phase1C/audio.py",
+    "cues": [
+      "Hiss",
+      "Snap",
+      "Hinge",
+      "Beacon",
+      "Fault",
+      "Ring"
+    ],
+    "unused": [
+      "Rain"
+    ]
+  }
+}

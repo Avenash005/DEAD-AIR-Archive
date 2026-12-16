@@ -1,4 +1,6 @@
 #include "Broadcast.h"
+#include "AudioMixerBlueprintLibrary.h"
+#include "Misc/FileHelper.h"
 #include "Components/LightComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -31,7 +33,8 @@ void ABroadcastDirector::Aim(FName Id,FVector Position,float Height)
 
 void ABroadcastDirector::Capture(const FString& Name)
 {
-    FString Path=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase1C/Shots")/(Name+TEXT(".png")));
+    if (RunMode=="Route") return;
+    FString Path=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase1C1/Shots")/(Name+TEXT(".png")));
     FScreenshotRequest::RequestScreenshot(Path,false,false,false);
 }
 
@@ -45,6 +48,15 @@ void ABroadcastDirector::Test(float Dt)
     FParse::Value(FCommandLine::Get(),TEXT("AirMode="),Mode);
     auto End=[this]()
     {
+        if (RouteTimes.Num())
+        {
+            double Total=0;
+            for (double Time:RouteTimes) Total+=Time;
+            RouteTimes.Sort();
+            int N=RouteTimes.Num();
+            UE_LOG(LogTemp,Display,TEXT("DEADAIR ROUTE frames=%d seconds=%.3f fps=%.2f p95Ms=%.3f p99Ms=%.3f maxMs=%.3f flashFrames=%d flashMaxMs=%.3f changeMaxMs=%.3f"),
+                N,Total/1000,N*1000/Total,RouteTimes[N*95/100],RouteTimes[N*99/100],RouteTimes.Last(),FlashFrames,FlashMax,ChangeMax);
+        }
         UE_LOG(LogTemp,Display,TEXT("DEADAIR END errors=%d stage=%d"),Errors,State->Stage);
         FPlatformMisc::RequestExit(false);
         bTest=false;
@@ -55,13 +67,110 @@ void ABroadcastDirector::Test(float Dt)
         Check(Focus && Focus->Role==Id,FString::Printf(TEXT("trace %s (hit %s)"),*Id.ToString(),Focus?*Focus->Role.ToString():TEXT("none")));
         Input(EKeys::E);
     };
+    if (Wait>0 && Mode!="Route") { Wait-=Dt; return; }
+    if (Mode=="Before" && TestStep==0)
+    {
+        static int Frame=0;
+        if (Frame++<40)
+        {
+            PC->InputKey(FInputKeyEventArgs(PC->GetLocalPlayer()->ViewportClient->Viewport,
+                INPUTDEVICEID_NONE,EKeys::MouseX,10.f,Dt,1,FPlatformTime::Cycles64()));
+            return;
+        }
+        if (Frame<55) return;
+        UE_LOG(LogTemp,Display,TEXT("DEADAIR LEGACY yaw after 400 counts=%.4f"),PC->GetControlRotation().Yaw);
+    }
+    if (Mode=="Before" || Mode=="Views")
+    {
+        struct Pose { double X,Y,Pitch,Yaw; };
+        static const Pose Views[]={{93,249,-5,0},{251,101,-3,-96},{898,249,-4,0},{723,561,-5,98},{650,32,-16,-30},{700,-86,-2,-90},{163,264,-9,51}};
+        const int I=TestStep/2;
+        if (I>=UE_ARRAY_COUNT(Views)) { End(); return; }
+        auto V=Views[I];
+        if (TestStep++%2==0)
+        {
+            Pawn->SetActorLocation(FVector(V.X,V.Y,90),false,nullptr,ETeleportType::TeleportPhysics);
+            PC->SetControlRotation(FRotator(V.Pitch,V.Yaw,0));
+            Wait=I==0?3:1;
+        }
+        else
+        {
+            Capture(FString::Printf(TEXT("%s-%d"),*Mode,I));
+            Wait=.24f;
+        }
+        return;
+    }
+    if (Mode=="Route" && (TestStep>1 || LastFrame>0))
+    {
+        double Now=FPlatformTime::Seconds();
+        if (LastFrame>0)
+        {
+            double Ms=(Now-LastFrame)*1000;
+            RouteTimes.Add(Ms);
+            if (Flash>0) {++FlashFrames; FlashMax=FMath::Max(FlashMax,Ms);}
+            if (Now<TransitionUntil) ChangeMax=FMath::Max(ChangeMax,Ms);
+        }
+        LastFrame=Now;
+    }
     if (Wait>0) { Wait-=Dt; return; }
+    if (Mode=="Test" && TestStep==0 && Title)
+    {
+        static int Frame=0;
+        if (Frame==60) Capture("Title");
+        if (Frame==73) MenuInput(EKeys::Escape);
+        if (Frame==75)
+        {
+            Check(Menu && UGameplayStatics::IsGamePaused(this),TEXT("settings pause"));
+            MenuInput(EKeys::Right);
+            Capture("Pause");
+        }
+        if (Frame==81)
+        {
+            MenuInput(EKeys::Enter);
+            Check(!Menu && Settings->Sensitivity==11,TEXT("live adjustment"));
+            Settings->Sensitivity=10;
+            MenuInput(EKeys::Enter);
+        }
+        ++Frame;
+        return;
+    }
+    if (Mode=="Test" && TestStep==0)
+    {
+        static int Index=0, N=0;
+        static double Start=0;
+        const int Rates[]={30,60,90};
+        if (Index<3)
+        {
+            if (!N)
+            {
+                PC->SetControlRotation(FRotator::ZeroRotator);
+                Start=FPlatformTime::Seconds();
+            }
+            double Remaining=Start+double(N)/Rates[Index]-FPlatformTime::Seconds();
+            if (Remaining>0) FPlatformProcess::SleepNoStats(float(Remaining));
+            if (N<40)
+                for (auto K:{EKeys::MouseX,EKeys::MouseY})
+                    PC->InputKey(FInputKeyEventArgs(PC->GetLocalPlayer()->ViewportClient->Viewport,
+                        INPUTDEVICEID_NONE,K,10.f,Dt,1,FPlatformTime::Cycles64()));
+            if (++N==42)
+            {
+                auto R=PC->GetControlRotation().GetNormalized();
+                Check(FMath::Abs(R.Yaw-48)<.01 && FMath::Abs(R.Pitch-48)<.01,
+                    FString::Printf(TEXT("mouse cap=%d achieved=%.2f yaw=%.3f pitch=%.3f"),Rates[Index],41/(FPlatformTime::Seconds()-Start),R.Yaw,R.Pitch));
+                N=0;
+                ++Index;
+                PC->SetControlRotation(FRotator::ZeroRotator);
+            }
+            return;
+        }
+    }
     if (Mode=="Resume")
     {
         static int32 Phase=0;
         if (Phase==0)
         {
             ++Phase;
+            if (Settings) Check(Settings->Sensitivity==11,TEXT("saved sensitivity across processes"));
             Check(State->Stage==5 && !State->bPower && State->bOpen,TEXT("restore completion in another process"));
             if (Errors) { End(); return; }
             Input(EKeys::R);
@@ -82,9 +191,27 @@ void ABroadcastDirector::Test(float Dt)
     }
     if (Mode=="Record")
     {
-        // Render a short, deterministic game-view sequence with the actual HUD.
-        if (TestStep==0) { Aim("TV",TvSpot,92); Wait=2; ++TestStep; return; }
+        if (TestStep==0) { Aim("TV",TvSpot,92); Wait=1; ++TestStep; return; }
         int32 Frame=TestStep++-1;
+        if (Frame==0)
+        {
+            // Bypass synchronous PNG compression. Only bound in the one-shot QA process.
+            UGameViewportClient::OnScreenshotCaptured().AddLambda([](int32 W,int32 H,const TArray<FColor>& Pixels)
+            {
+                static int32 Index=0;
+                FString File=FPaths::ProjectSavedDir()/FString::Printf(TEXT("Phase1C1/Shots/take%03d.bgra"),Index++);
+                FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Pixels.GetData()),W*H*4),*File);
+            });
+            StartSample=FPlatformTime::Seconds();
+            UAudioMixerBlueprintLibrary::StartRecordingOutput(this,30);
+        }
+        if (Frame==155) { End(); return; }
+        if (Frame==154)
+        {
+            UAudioMixerBlueprintLibrary::StopRecordingOutput(this,EAudioRecordingExportType::WavFile,TEXT("Monsoon"),TEXT(""));
+            Wait=2;
+            return;
+        }
         if (Frame==10) UseAt("TV");
         if (Frame==27) Input(EKeys::Q);
         if (Frame>=45 && Frame<92)
@@ -92,9 +219,12 @@ void ABroadcastDirector::Test(float Dt)
             float T=FMath::SmoothStep(45.f,91.f,float(Frame));
             PC->SetControlRotation(FRotator(-27+T*13,-10+T*97,0));
         }
-        if (Frame==115) { End(); return; }
+        if (Frame==98) Aim("Radio",Table,96);
+        if (Frame==110) UseAt("Radio");
+        if (Frame==131) { Input(EKeys::E); Pawn->SetActorLocation(FVector(251,101,90)); PC->SetControlRotation(FRotator(-3,-96,0)); }
+        UE_LOG(LogTemp,Display,TEXT("DEADAIR FRAME %d %.6f"),Frame,FPlatformTime::Seconds()-StartSample);
         Capture(FString::Printf(TEXT("frame%03d"),Frame));
-        Wait=.04f;
+        Wait=.029f;
         return;
     }
     URealityGate* Radio=Gates["Radio"];
@@ -114,6 +244,7 @@ void ABroadcastDirector::Test(float Dt)
     };
     auto Benchmark=[&](const TCHAR* Scene)
     {
+        if (Mode=="Route") return true;
         if (Samples==0)
         {
             StartSample=FPlatformTime::Seconds();
@@ -269,8 +400,8 @@ void ABroadcastDirector::Test(float Dt)
         Wait=.85f;
         break;
     case 12:
-        Check(State->bRadio && Objects["Radio"]->GetActorEnableCollision() && TVMesh->GetMaterial(3)==Feeds[2],TEXT("channel 2 radio and collision"));
         if (!Benchmark(TEXT("broadcast"))) break;
+        Check(State->bRadio && Objects["Radio"]->GetActorEnableCollision() && TVMesh->GetMaterial(3)==Feeds[2],TEXT("channel 2 radio and collision"));
         Check(Hiss && !Hiss->IsPlaying(),TEXT("static stopped on channel 2"));
         Capture("02-feed");
         break;

@@ -6,6 +6,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
 #include "GameFramework/SaveGame.h"
+#include "GameFramework/PlayerController.h"
 #include "Broadcast.generated.h"
 
 class UAudioComponent;
@@ -79,6 +80,38 @@ public:
 };
 
 UCLASS()
+class UReceiverSettings : public USaveGame
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY() int32 Sensitivity=10;
+    UPROPERTY() int32 Fov=86;
+    UPROPERTY() bool Smooth=false;
+    UPROPERTY() bool Reduced=false;
+    UPROPERTY() int32 Master=85;
+    UPROPERTY() int32 Ambience=85;
+    UPROPERTY() int32 Effects=90;
+    UPROPERTY() int32 Dialogue=95;
+    UPROPERTY() bool Dense=true;
+    UPROPERTY() bool Shadows=true;
+    UPROPERTY() bool Detail=true;
+    float Gain(bool Bed=false,bool Voice=false) const
+    {
+        return .0001f*Master*(Voice?Dialogue:(Bed?Ambience:Effects));
+    }
+};
+
+UCLASS()
+class AReceiverController : public APlayerController
+{
+    GENERATED_BODY()
+public:
+    FVector2D Pending=FVector2D::ZeroVector;
+    TArray<FKey> MenuKeys;
+    virtual bool InputKey(const FInputKeyEventArgs& Event) override;
+};
+
+UCLASS()
 class ABroadcastMode : public AGameModeBase
 {
     GENERATED_BODY()
@@ -92,6 +125,7 @@ class AApartmentVisitor : public ACharacter
     GENERATED_BODY()
 public:
     AApartmentVisitor();
+    FVector2D Tail=FVector2D::ZeroVector;
     UPROPERTY() TObjectPtr<UCameraComponent> Eye;
     virtual void Tick(float Dt) override;
 };
@@ -119,7 +153,7 @@ public:
 
     virtual void BeginPlay() override;
     virtual void Tick(float Dt) override;
-    bool Busy() const { return Inspecting || bCode; }
+    bool Busy() const { return Inspecting || bCode || Title || Menu || Restart || (Settings && State && State->Stage==5); }
     FString Objective() const;
     FString Prompt() const;
     FString InspectText, Notice, Digits;
@@ -133,6 +167,32 @@ public:
 
 private:
     friend class ABroadcastHUD;
+    friend class AApartmentVisitor;
+    UPROPERTY() TObjectPtr<UReceiverSettings> Settings;
+    bool Title=false, Menu=false;
+    float Fade=0, Roll=0, Lift=0, Finish=0, Feedback=0;
+    int32 Row=0;
+    void MenuInput(FKey Key);
+    void SetMenu(bool Open);
+    void ApplySettings();
+    void InitStorm();
+    void Weather(float Dt);
+    void Tune();
+    FString SettingsSlot() const;
+    struct FLayer { UAudioComponent* Audio; float Gain; FName Id; };
+    struct FPiece { AActor* Actor; FTransform Home; int Kind; };
+    TArray<FLayer> Layers;
+    TArray<FPiece> Pieces;
+    TArray<class UPointLightComponent*> Flashes;
+    TArray<TPair<TWeakObjectPtr<UAudioComponent>,float>> OneShots;
+    float StormTime=0, Strike=6, Thunder=-1, Flash=0, Duck=0, Foot=0, Delay=0;
+    bool NearStrike=false, LeftFoot=false, Restart=false;
+    FString RunMode;
+    TArray<double> RouteTimes;
+    double LastFrame=0;
+    int32 FlashFrames=0;
+    double FlashMax=0, ChangeMax=0, TransitionUntil=0;
+
     TMap<FName,AActor*> Objects;
     TMap<FName,URealityGate*> Gates;
     TMap<AActor*,FLinearColor> Colors;

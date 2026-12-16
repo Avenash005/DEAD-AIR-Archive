@@ -1,0 +1,95 @@
+[2026.12.16-17.16.06:938][  0]LogTemp: Display: MONSOON layers=11 pieces=21
+[2026.12.16-17.16.06:938][  0]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-17.16.09:422][ 76]LogTemp: Display: DEADAIR PASS settings pause
+[2026.12.16-17.16.09:691][ 82]LogTemp: Display: DEADAIR PASS live adjustment
+[2026.12.16-17.16.11:069][124]LogTemp: Display: DEADAIR PASS mouse cap=30 achieved=29.99 yaw=48.000 pitch=48.000
+[2026.12.16-17.16.11:754][166]LogTemp: Display: DEADAIR PASS mouse cap=60 achieved=59.98 yaw=48.000 pitch=48.000
+[2026.12.16-17.16.12:212][208]LogTemp: Display: DEADAIR PASS mouse cap=90 achieved=90.06 yaw=48.000 pitch=48.000
+[2026.12.16-17.16.14:341][433]LogTemp: Display: MONSOON lightning 6.007 delay=1.16
+[2026.12.16-17.16.15:226][524]LogTemp: Display: DEADAIR VIEW 1920x1080 fpsCap=0.0
+[2026.12.16-17.16.15:226][524]LogTemp: Display: DEADAIR PASS 1080p viewport
+[2026.12.16-17.16.15:226][524]LogTemp: Display: DEADAIR PASS initial state
+[2026.12.16-17.16.15:226][524]LogTemp: Display: DEADAIR PASS player start
+[2026.12.16-17.16.15:657][525]LogTemp: Display: MONSOON thunder 7.292
+[2026.12.16-17.16.17:943][766]LogTemp: Display: DEADAIR TIMING view=arrival frames=240 fps=105.19 meanMs=9.507 p50Ms=9.484 p95Ms=10.797 p99Ms=11.444 medianGpuMs=8.739 directorUS=250.93
+[2026.12.16-17.16.18:613][833]LogTemp: Display: DEADAIR PASS controller W movement
+[2026.12.16-17.16.18:965][868]LogTemp: Display: DEADAIR PASS outside interaction reach
+[2026.12.16-17.16.19:321][906]LogTemp: Display: DEADAIR PASS trace Phone (hit Phone)
+[2026.12.16-17.16.19:321][906]LogTemp: Display: DEADAIR PASS early phone rejected
+[2026.12.16-17.16.19:675][942]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-17.16.19:675][942]LogTemp: Display: DEADAIR PASS early door rejected
+[2026.12.16-17.16.20:031][978]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-17.16.20:031][978]LogTemp: Display: DEADAIR PASS missing fuse rejected
+[2026.12.16-17.16.20:380][  8]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.20:380][  8]LogTemp: Display: DEADAIR PASS switch off
+[2026.12.16-17.16.20:380][  8]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.20:380][  8]LogTemp: Display: DEADAIR PASS switch restore
+[2026.12.16-17.16.20:738][ 46]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.20:738][ 46]LogTemp: Display: DEADAIR PASS kitchen switch
+[2026.12.16-17.16.20:738][ 46]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.21:097][ 81]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.21:098][ 81]LogTemp: Display: DEADAIR PASS bedroom switch
+[2026.12.16-17.16.21:098][ 81]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.21:451][118]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.21:451][118]LogTemp: Display: DEADAIR PASS hall switch
+[2026.12.16-17.16.21:451][118]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-17.16.21:806][160]LogTemp: Display: DEADAIR PASS trace Exit (hit Exit)
+[2026.12.16-17.16.21:806][160]LogTemp: Display: DEADAIR PASS exit does not skip puzzle
+[2026.12.16-17.16.22:159][184]LogTemp: Display: DEADAIR PASS trace News (hit News)
+[2026.12.16-17.16.22:159][184]LogTemp: Display: DEADAIR PASS newspaper inspection
+[2026.12.16-17.16.22:924][227]LogTemp: Display: DEADAIR PASS opaque wall occlusion
+[2026.12.16-17.16.22:924][227]LogTemp: Display: DEADAIR PASS wall blocks interaction
+[2026.12.16-17.16.23:277][268]LogTemp: Display: DEADAIR PASS hidden object's incoming bounds visible
+[2026.12.16-17.16.23:277][268]LogTemp: Display: DEADAIR PASS cannot appear in sight
+[2026.12.16-17.16.23:635][296]LogTemp: Display: DEADAIR PASS partial FOV blocks transition
+[2026.12.16-17.16.23:989][330]LogTemp: Display: DEADAIR PASS off set ignores tuning
+[2026.12.16-17.16.24:354][363]LogTemp: Display: DEADAIR PASS TV static
+[2026.12.16-17.16.24:354][363]LogTemp: Display: DEADAIR PASS spatial static playing
+[2026.12.16-17.16.24:355][363]LogTemp: Display: DEADAIR PASS out of field
+[2026.12.16-17.16.24:355][363]LogTemp: Display: DEADAIR PASS distance rule
+[2026.12.16-17.16.24:355][363]LogTemp: Display: DEADAIR PASS blind dwell
+[2026.12.16-17.16.24:355][363]LogTemp: Display: DEADAIR PASS transition cooldown
+[2026.12.16-17.16.27:688][687]LogTemp: Display: MONSOON lightning 19.312 delay=3.72
+[2026.12.16-17.16.27:699][688]LogTemp: Display: DEADAIR TIMING view=broadcast frames=240 fps=96.63 meanMs=10.348 p50Ms=10.125 p95Ms=12.739 p99Ms=13.965 medianGpuMs=9.099 directorUS=370.92
+[2026.12.16-17.16.27:699][688]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-17.16.27:699][688]LogTemp: Display: DEADAIR PASS static stopped on channel 2
+[2026.12.16-17.16.29:009][784]LogTemp: Display: DEADAIR PASS swap to kitchen, remove radio collision
+[2026.12.16-17.16.29:009][784]LogTemp: Display: DEADAIR PASS kitchen surface replacement
+[2026.12.16-17.16.29:363][822]LogTemp: Display: DEADAIR PASS trace Cooker (hit Cooker)
+[2026.12.16-17.16.29:363][822]LogTemp: Display: DEADAIR PASS early inspection safe
+[2026.12.16-17.16.30:676][942]LogTemp: Display: DEADAIR PASS channel wrap restores room
+[2026.12.16-17.16.31:416][  6]LogTemp: Display: MONSOON thunder 23.040
+[2026.12.16-17.16.32:077][ 48]LogTemp: Display: DEADAIR PASS radio restored on retune
+[2026.12.16-17.16.32:448][ 82]LogTemp: Display: DEADAIR PASS observed radio cannot disappear
+[2026.12.16-17.16.32:448][ 82]LogTemp: Display: DEADAIR PASS trace Radio (hit Radio)
+[2026.12.16-17.16.32:456][ 82]LogTemp: Display: DEADAIR PASS radio pickup
+[2026.12.16-17.16.33:338][ 95]LogTemp: Display: DEADAIR PASS put back
+[2026.12.16-17.16.34:749][211]LogTemp: Display: DEADAIR PASS third feed
+[2026.12.16-17.16.37:853][490]LogTemp: Display: DEADAIR TIMING view=kitchen frames=240 fps=87.17 meanMs=11.471 p50Ms=9.348 p95Ms=21.096 p99Ms=34.161 medianGpuMs=7.943 directorUS=433.22
+[2026.12.16-17.16.37:853][490]LogTemp: Display: DEADAIR PASS kitchen light transformed
+[2026.12.16-17.16.38:241][492]LogTemp: Display: DEADAIR PASS trace Cooker (hit Cooker)
+[2026.12.16-17.16.38:241][492]LogTemp: Display: DEADAIR PASS recover fuse
+[2026.12.16-17.16.38:611][528]LogTemp: Display: DEADAIR PASS trace Date (hit Date)
+[2026.12.16-17.16.38:612][528]LogTemp: Display: DEADAIR PASS calendar clue
+[2026.12.16-17.16.38:959][544]LogTemp: Display: DEADAIR PASS hall trigger entered with fuse
+[2026.12.16-17.16.38:959][544]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-17.16.38:959][544]LogTemp: Display: DEADAIR PASS bad code recoverable
+[2026.12.16-17.16.38:959][544]LogTemp: Display: DEADAIR PASS cancel panel
+[2026.12.16-17.16.38:959][544]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-17.16.39:659][584]LogTemp: Display: DEADAIR PASS door released
+[2026.12.16-17.16.40:014][621]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-17.16.40:287][631]LogTemp: Display: DEADAIR PASS continuous swing
+[2026.12.16-17.16.41:299][717]LogTemp: Display: DEADAIR PASS door open
+[2026.12.16-17.16.41:643][719]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-17.16.43:008][826]LogTemp: Display: DEADAIR PASS door closes
+[2026.12.16-17.16.43:009][826]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-17.16.44:727][966]LogTemp: Display: DEADAIR PASS walk through open doorway
+[2026.12.16-17.16.44:729][966]LogTemp: Display: DEADAIR PASS door sweep protects player
+[2026.12.16-17.16.45:082][995]LogTemp: Display: DEADAIR PASS trace Bedside (hit Bedside)
+[2026.12.16-17.16.45:083][995]LogTemp: Display: DEADAIR PASS bedside relay
+[2026.12.16-17.16.45:433][ 32]LogTemp: Display: DEADAIR PASS trace Phone (hit Phone)
+[2026.12.16-17.16.45:434][ 32]LogTemp: Display: DEADAIR PASS completion
+[2026.12.16-17.16.45:538][ 41]LogTemp: Display: MONSOON lightning 37.027 delay=1.16
+[2026.12.16-17.16.46:450][108]LogTemp: Display: DEADAIR PASS completion restores apartment
+[2026.12.16-17.16.46:700][123]LogTemp: Display: MONSOON thunder 38.192
+[2026.12.16-17.16.46:803][134]LogTemp: Display: DEADAIR END errors=0 stage=5

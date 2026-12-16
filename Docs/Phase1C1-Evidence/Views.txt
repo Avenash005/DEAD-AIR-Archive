@@ -1,0 +1,5 @@
+[2026.12.16-17.14.30:014][  0]LogTemp: Display: MONSOON layers=11 pieces=21
+[2026.12.16-17.14.30:014][  0]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-17.14.37:506][484]LogTemp: Display: MONSOON lightning 6.235 delay=1.16
+[2026.12.16-17.14.38:833][588]LogTemp: Display: MONSOON thunder 7.561
+[2026.12.16-17.14.43:071][870]LogTemp: Display: DEADAIR END errors=0 stage=0
