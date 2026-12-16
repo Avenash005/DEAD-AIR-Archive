@@ -1,0 +1,323 @@
+[2026.12.16-16.24.29:575][  0]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-16.24.33:272][321]LogTemp: Display: DEADAIR VIEW 1920x1080 fpsCap=0.0
+[2026.12.16-16.24.33:272][321]LogTemp: Display: DEADAIR PASS 1080p viewport
+[2026.12.16-16.24.33:272][321]LogTemp: Display: DEADAIR PASS initial state
+[2026.12.16-16.24.33:272][321]LogTemp: Display: DEADAIR PASS player start
+[2026.12.16-16.24.36:416][563]LogTemp: Display: DEADAIR TIMING view=arrival frames=240 fps=110.43 meanMs=9.055 p50Ms=9.048 p95Ms=10.425 p99Ms=10.678 medianGpuMs=8.241 directorUS=17.60
+[2026.12.16-16.24.37:082][637]LogTemp: Display: DEADAIR PASS controller W movement
+[2026.12.16-16.24.37:436][674]LogTemp: Display: DEADAIR PASS outside interaction reach
+[2026.12.16-16.24.37:792][714]LogTemp: Display: DEADAIR PASS trace Phone (hit Phone)
+[2026.12.16-16.24.37:792][714]LogTemp: Display: DEADAIR PASS early phone rejected
+[2026.12.16-16.24.38:146][752]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-16.24.38:147][752]LogTemp: Display: DEADAIR PASS early door rejected
+[2026.12.16-16.24.38:497][792]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-16.24.38:497][792]LogTemp: Display: DEADAIR PASS missing fuse rejected
+[2026.12.16-16.24.38:854][833]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.38:854][833]LogTemp: Display: DEADAIR PASS switch off
+[2026.12.16-16.24.38:854][833]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.38:854][833]LogTemp: Display: DEADAIR PASS switch restore
+[2026.12.16-16.24.39:211][873]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.39:211][873]LogTemp: Display: DEADAIR PASS kitchen switch
+[2026.12.16-16.24.39:211][873]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.39:563][911]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.39:563][911]LogTemp: Display: DEADAIR PASS bedroom switch
+[2026.12.16-16.24.39:563][911]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.39:922][946]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.39:922][946]LogTemp: Display: DEADAIR PASS hall switch
+[2026.12.16-16.24.39:922][946]LogTemp: Display: DEADAIR PASS trace Switch (hit Switch)
+[2026.12.16-16.24.40:269][985]LogTemp: Display: DEADAIR PASS trace Exit (hit Exit)
+[2026.12.16-16.24.40:269][985]LogTemp: Display: DEADAIR PASS exit does not skip puzzle
+[2026.12.16-16.24.40:620][ 27]LogTemp: Display: DEADAIR PASS trace News (hit News)
+[2026.12.16-16.24.40:620][ 27]LogTemp: Display: DEADAIR PASS newspaper inspection
+[2026.12.16-16.24.41:333][ 78]LogTemp: Display: DEADAIR PASS opaque wall occlusion
+[2026.12.16-16.24.41:333][ 78]LogTemp: Display: DEADAIR PASS wall blocks interaction
+[2026.12.16-16.24.41:684][121]LogTemp: Display: DEADAIR PASS hidden object's incoming bounds visible
+[2026.12.16-16.24.41:684][121]LogTemp: Display: DEADAIR PASS cannot appear in sight
+[2026.12.16-16.24.42:038][163]LogTemp: Display: DEADAIR PASS partial FOV blocks transition
+[2026.12.16-16.24.42:389][201]LogTemp: Display: DEADAIR PASS off set ignores tuning
+[2026.12.16-16.24.42:745][238]LogTemp: Display: DEADAIR PASS TV static
+[2026.12.16-16.24.42:745][238]LogTemp: Display: DEADAIR PASS spatial static playing
+[2026.12.16-16.24.42:746][238]LogTemp: Display: DEADAIR PASS out of field
+[2026.12.16-16.24.42:746][238]LogTemp: Display: DEADAIR PASS distance rule
+[2026.12.16-16.24.42:746][238]LogTemp: Display: DEADAIR PASS blind dwell
+[2026.12.16-16.24.42:746][238]LogTemp: Display: DEADAIR PASS transition cooldown
+[2026.12.16-16.24.43:610][327]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:619][328]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:628][329]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:639][330]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:648][331]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:656][332]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:666][333]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:678][334]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:688][335]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:696][336]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:705][337]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:716][338]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:723][339]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:733][340]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:743][341]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:751][342]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:760][343]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:771][344]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:780][345]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:789][346]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:797][347]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:807][348]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:815][349]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:825][350]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:835][351]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:845][352]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:854][353]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:864][354]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:874][355]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:882][356]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:891][357]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:900][358]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:910][359]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:919][360]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:928][361]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:938][362]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:947][363]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:957][364]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:965][365]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:976][366]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:984][367]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.43:994][368]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:004][369]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:014][370]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:023][371]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:033][372]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:042][373]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:052][374]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:061][375]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:070][376]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:080][377]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:089][378]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:099][379]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:107][380]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:116][381]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:125][382]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:135][383]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:144][384]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:152][385]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:164][386]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:172][387]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:181][388]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:190][389]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:200][390]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:209][391]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:219][392]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:230][393]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:238][394]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:248][395]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:257][396]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:267][397]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:276][398]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:286][399]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:295][400]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:305][401]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:314][402]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:324][403]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:334][404]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:344][405]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:354][406]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:365][407]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:374][408]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:384][409]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:394][410]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:405][411]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:414][412]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:424][413]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:433][414]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:442][415]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:451][416]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:461][417]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:471][418]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:481][419]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:489][420]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:500][421]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:511][422]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:520][423]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:530][424]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:538][425]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:547][426]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:558][427]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:567][428]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:577][429]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:588][430]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:597][431]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:606][432]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:616][433]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:625][434]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:634][435]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:644][436]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:654][437]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:664][438]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:673][439]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:683][440]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:693][441]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:702][442]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:711][443]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:720][444]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:730][445]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:739][446]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:748][447]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:756][448]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:766][449]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:776][450]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:786][451]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:795][452]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:804][453]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:813][454]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:823][455]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:833][456]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:842][457]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:851][458]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:860][459]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:870][460]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:880][461]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:889][462]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:898][463]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:908][464]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:917][465]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:928][466]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:937][467]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:947][468]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:956][469]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:966][470]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:976][471]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:984][472]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.44:994][473]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:003][474]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:013][475]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:022][476]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:032][477]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:042][478]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:052][479]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:061][480]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:071][481]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:079][482]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:089][483]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:099][484]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:108][485]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:119][486]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:128][487]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:136][488]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:147][489]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:156][490]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:165][491]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:176][492]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:184][493]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:193][494]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:203][495]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:212][496]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:221][497]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:229][498]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:240][499]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:249][500]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:258][501]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:268][502]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:278][503]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:288][504]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:297][505]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:308][506]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:318][507]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:326][508]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:336][509]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:346][510]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:355][511]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:365][512]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:374][513]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:384][514]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:392][515]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:401][516]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:412][517]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:420][518]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:430][519]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:439][520]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:449][521]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:459][522]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:468][523]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:477][524]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:488][525]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:495][526]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:504][527]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:515][528]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:523][529]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:533][530]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:541][531]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:550][532]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:560][533]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:570][534]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:579][535]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:588][536]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:598][537]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:606][538]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:615][539]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:628][540]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:640][541]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:649][542]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:664][543]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:673][544]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:685][545]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:699][546]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:710][547]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:721][548]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:731][549]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:741][550]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:753][551]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:764][552]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:776][553]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:788][554]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:797][555]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:805][556]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:815][557]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:828][558]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:837][559]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:847][560]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:859][561]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:868][562]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:881][563]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:889][564]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:900][565]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:911][566]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:919][567]LogTemp: Display: DEADAIR PASS channel 2 radio and collision
+[2026.12.16-16.24.45:920][567]LogTemp: Display: DEADAIR TIMING view=broadcast frames=240 fps=103.93 meanMs=9.622 p50Ms=9.531 p95Ms=11.455 p99Ms=13.247 medianGpuMs=8.622 directorUS=40.66
+[2026.12.16-16.24.45:920][567]LogTemp: Display: DEADAIR PASS static stopped on channel 2
+[2026.12.16-16.24.47:238][664]LogTemp: Display: DEADAIR PASS swap to kitchen, remove radio collision
+[2026.12.16-16.24.47:238][664]LogTemp: Display: DEADAIR PASS kitchen surface replacement
+[2026.12.16-16.24.47:594][705]LogTemp: Display: DEADAIR PASS trace Cooker (hit Cooker)
+[2026.12.16-16.24.47:594][705]LogTemp: Display: DEADAIR PASS early inspection safe
+[2026.12.16-16.24.48:907][832]LogTemp: Display: DEADAIR PASS channel wrap restores room
+[2026.12.16-16.24.50:236][966]LogTemp: Display: DEADAIR PASS radio restored on retune
+[2026.12.16-16.24.50:589][999]LogTemp: Display: DEADAIR PASS observed radio cannot disappear
+[2026.12.16-16.24.50:589][999]LogTemp: Display: DEADAIR PASS trace Radio (hit Radio)
+[2026.12.16-16.24.50:591][999]LogTemp: Display: DEADAIR PASS radio pickup
+[2026.12.16-16.24.51:326][ 38]LogTemp: Display: DEADAIR PASS put back
+[2026.12.16-16.24.52:697][170]LogTemp: Display: DEADAIR PASS third feed
+[2026.12.16-16.24.55:089][449]LogTemp: Display: DEADAIR TIMING view=kitchen frames=240 fps=117.74 meanMs=8.493 p50Ms=8.475 p95Ms=9.854 p99Ms=10.266 medianGpuMs=7.551 directorUS=41.76
+[2026.12.16-16.24.55:089][449]LogTemp: Display: DEADAIR PASS kitchen light transformed
+[2026.12.16-16.24.55:444][458]LogTemp: Display: DEADAIR PASS trace Cooker (hit Cooker)
+[2026.12.16-16.24.55:446][458]LogTemp: Display: DEADAIR PASS recover fuse
+[2026.12.16-16.24.55:802][499]LogTemp: Display: DEADAIR PASS trace Date (hit Date)
+[2026.12.16-16.24.55:802][499]LogTemp: Display: DEADAIR PASS calendar clue
+[2026.12.16-16.24.56:154][532]LogTemp: Display: DEADAIR PASS hall trigger entered with fuse
+[2026.12.16-16.24.56:154][532]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-16.24.56:154][532]LogTemp: Display: DEADAIR PASS bad code recoverable
+[2026.12.16-16.24.56:154][532]LogTemp: Display: DEADAIR PASS cancel panel
+[2026.12.16-16.24.56:154][532]LogTemp: Display: DEADAIR PASS trace Fuse (hit Fuse)
+[2026.12.16-16.24.56:920][574]LogTemp: Display: DEADAIR PASS door released
+[2026.12.16-16.24.57:272][613]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-16.24.57:550][637]LogTemp: Display: DEADAIR PASS continuous swing
+[2026.12.16-16.24.58:563][734]LogTemp: Display: DEADAIR PASS door open
+[2026.12.16-16.24.58:908][736]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-16.25.00:172][858]LogTemp: Display: DEADAIR PASS door closes
+[2026.12.16-16.25.00:172][858]LogTemp: Display: DEADAIR PASS trace Door (hit Door)
+[2026.12.16-16.25.01:879][ 13]LogTemp: Display: DEADAIR PASS walk through open doorway
+[2026.12.16-16.25.01:879][ 13]LogTemp: Display: DEADAIR PASS door sweep protects player
+[2026.12.16-16.25.02:258][ 47]LogTemp: Display: DEADAIR PASS trace Bedside (hit Bedside)
+[2026.12.16-16.25.02:261][ 47]LogTemp: Display: DEADAIR PASS bedside relay
+[2026.12.16-16.25.02:607][ 75]LogTemp: Display: DEADAIR PASS trace Phone (hit Phone)
+[2026.12.16-16.25.02:607][ 75]LogTemp: Display: DEADAIR PASS completion
+[2026.12.16-16.25.03:622][175]LogTemp: Display: DEADAIR PASS completion restores apartment
+[2026.12.16-16.25.04:003][177]LogTemp: Display: DEADAIR END errors=0 stage=5

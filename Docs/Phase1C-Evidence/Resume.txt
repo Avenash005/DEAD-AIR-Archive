@@ -1,0 +1,7 @@
+[2026.12.16-16.25.48:868][  0]LogTemp: Display: DEADAIR READY stage=5 bindings=25
+[2026.12.16-16.25.49:563][  1]LogTemp: Display: DEADAIR PASS restore completion in another process
+[2026.12.16-16.25.49:728][  2]LogTemp: Display: DEADAIR READY stage=0 bindings=25
+[2026.12.16-16.25.49:735][  2]LogTemp: Display: DEADAIR PASS restart deterministic
+[2026.12.16-16.25.50:103][  3]LogTemp: Display: DEADAIR READY stage=5 bindings=25
+[2026.12.16-16.25.50:112][  3]LogTemp: Display: DEADAIR PASS F9 checkpoint after reset
+[2026.12.16-16.25.50:112][  3]LogTemp: Display: DEADAIR END errors=0 stage=5

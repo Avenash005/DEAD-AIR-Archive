@@ -1,0 +1,41 @@
+{
+  "timings": [
+    {
+      "view": "arrival",
+      "frames": 240.0,
+      "fps": 110.43,
+      "meanMs": 9.055,
+      "p50Ms": 9.048,
+      "p95Ms": 10.425,
+      "p99Ms": 10.678,
+      "medianGpuMs": 8.241,
+      "directorUS": 17.6
+    },
+    {
+      "view": "broadcast",
+      "frames": 240.0,
+      "fps": 103.93,
+      "meanMs": 9.622,
+      "p50Ms": 9.531,
+      "p95Ms": 11.455,
+      "p99Ms": 13.247,
+      "medianGpuMs": 8.622,
+      "directorUS": 40.66
+    },
+    {
+      "view": "kitchen",
+      "frames": 240.0,
+      "fps": 117.74,
+      "meanMs": 8.493,
+      "p50Ms": 8.475,
+      "p95Ms": 9.854,
+      "p99Ms": 10.266,
+      "medianGpuMs": 7.551,
+      "directorUS": 41.76
+    }
+  ],
+  "gpu_total_mib": 8188,
+  "gpu_peak_used_mib": 4822,
+  "gpu_sample_count": 45,
+  "scope": "Machine-wide during Test launch, gameplay and shutdown"
+}
