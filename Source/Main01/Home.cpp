@@ -1,0 +1,211 @@
+#include "Home.h"
+#include "Broadcast.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
+
+FString UHomeOpening::Slot() const
+{
+    return D->bTest ? TEXT("Home_QA_v1") : TEXT("Home_Evening_v1");
+}
+
+void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
+{
+    D=Owner;
+    PC=GetWorld()->GetFirstPlayerController();
+    D->Title=!Resume && !D->bTest;
+    D->Fade=1;
+    Props=D->Objects;
+    for (TActorIterator<AActor> It(GetWorld());It;++It)
+    {
+        if (It->ActorHasTag("HomeProp")) Props.Add(It->Tags[1],*It);
+        if (It->ActorHasTag("HomeStack")) Props.Add("Stack",*It);
+    }
+    for (auto& Pair:Props) Base.Add(Pair.Key,Pair.Value->GetActorTransform());
+    if (Resume) Facts=Cast<UHomeSave>(UGameplayStatics::LoadGameFromSlot(Slot(),0));
+    if (!Facts) Facts=NewObject<UHomeSave>(this);
+    else
+    {
+        PC->GetPawn()->SetActorLocation(Facts->Position,false,nullptr,ETeleportType::TeleportPhysics);
+        PC->SetControlRotation(Facts->Look);
+        Tell(TEXT("Evening restored"));
+    }
+    D->State->bPower=Facts->TV;
+    D->Circuit();
+    D->SetDoor(Facts->Open?1:0);
+    Present(0);
+}
+
+void UHomeOpening::Tell(FString Text,FString English)
+{
+    Line=Text;
+    Translation=English;
+    Remaining=English.IsEmpty()?3.5f:5.5f;
+    Quiet=0;
+}
+
+void UHomeOpening::Save()
+{
+    if (D->RunMode=="Record") return;
+    Facts->Position=PC->GetPawn()->GetActorLocation();
+    Facts->Look=PC->GetControlRotation();
+    if (!UGameplayStatics::SaveGameToSlot(Facts,Slot(),0)) Tell(TEXT("Could not save this evening."));
+}
+
+void UHomeOpening::Help()
+{
+    if (Facts->Served) Tell(TEXT("Meena   /   Saapdalaam, vaa."),TEXT("Come eat with us."));
+    else if (Facts->Prep<=EPrep::Asked)
+        Tell(TEXT("Meena   /   Kitchen-la irukken. Kaai kazhuvi thariya?"),TEXT("I'm in the kitchen. Rinse the vegetables by the window?"));
+    else if (Facts->Prep==EPrep::Washed)
+        Tell(TEXT("Meena   /   Board-la vechu narukku."),TEXT("Chop them on the board beside me."));
+    else if (Facts->Prep==EPrep::Hurt)
+        Tell(TEXT("Meena   /   Aiyo! Bedroom-la first aid box irukku."),TEXT("You're bleeding! By the bedroom lamp, there's a first-aid box."));
+    else if (Facts->Prep==EPrep::Dressing)
+        Tell(TEXT("Meena   /   Viral-la suthu da."),TEXT("Wrap it around your finger. Press F."));
+    else if (!Facts->Cable)
+        Tell(TEXT("Ravi   /   En charger enga da? Paper pakkathula paaru."),TEXT("Seen my charger? Look beside the newspaper."));
+    else if (!Facts->Delivered)
+        Tell(TEXT("Ravi   /   Inga kudu da, TV pakkam."),TEXT("Pass it here, by the TV."));
+    else if (!Facts->Plates)
+        Tell(TEXT("Meena   /   Jannal pakkam steel thattu irukku."),TEXT("Grab the steel plates by the kitchen window."));
+    else Tell(TEXT("Meena   /   Paayila vai. Naalu per dhaan."),TEXT("Set four places on the blue mat near the TV."));
+}
+
+void UHomeOpening::Use()
+{
+    if (Target.IsNone()) return;
+    auto& F=*Facts;
+    const FName Id=Target;
+    D->Sound("Snap",Props[Id],.19f);
+    if (Id=="Meena")
+    {
+        if (F.Prep==EPrep::Waiting) F.Prep=EPrep::Asked;
+        Help();
+    }
+    else if (Id=="Veg" && F.Prep==EPrep::Asked)
+    {
+        F.Prep=EPrep::Washed;
+        D->Sound("Wash",Props[Id],.47f);
+        Help();
+    }
+    else if (Id=="Prep" && F.Prep==EPrep::Washed)
+    {
+        F.Prep=EPrep::Hurt;
+        D->Sound("Chop",Props[Id],.7f);
+        Help();
+    }
+    else if (Id=="Box")
+    {
+        if (F.Prep==EPrep::Hurt) {F.Prep=EPrep::Dressing; Help();}
+        else Tell(TEXT("Cotton, iodine and a roll of gauze."));
+    }
+    else if (Id=="Wire")
+    {
+        F.Cable=true;
+        Tell(TEXT("Ravi's phone charger. He's watching TV."));
+    }
+    else if (Id=="Ravi")
+    {
+        if (F.Cable && !F.Delivered)
+        {
+            F.Delivered=true;
+            Tell(TEXT("Ravi   /   Thanks da. Oru bar dhaan irukku."),TEXT("Thanks. One bar left. Just in time."));
+        }
+        else if (!F.Delivered)
+            Tell(TEXT("Ravi   /   Charger eduthu thariya?"),TEXT("Could you fetch my charger? By the paper."));
+        else Tell(TEXT("Ravi   /   Match aarambichiduchaa?"),TEXT("Has the match started yet?"));
+    }
+    else if (Id=="Selva")
+    {
+        F.Forecast=true;
+        Tell(TEXT("Selva   /   Innum moonu naal mazhaiyaam."),TEXT("Three more days of this rain, they say."));
+    }
+    else if (Id=="Arun") Tell(TEXT("Arun   /   Konjam fever maadhiri irukku."),TEXT("I feel a little feverish. I'll lie down soon."));
+    else if (Id=="News") Tell(TEXT("MADRAS MAIL     /     MORE RAIN AHEAD     /     23 OCT 1998"));
+    else if (Id=="Portrait") Tell(TEXT("Marina Beach, May '98. All five of us."));
+    else if (Id=="Door")
+    {
+        F.Open=true;
+        D->Sound("Hinge",Props[Id]);
+        Tell(TEXT("The bedroom door swings inward."));
+    }
+    else if (Id=="TV")
+    {
+        D->State->bPower=F.TV=!F.TV;
+        D->Circuit();
+        Tell(F.TV?TEXT("Local cable   /   Marina seafront"):TEXT("The television clicks off."));
+    }
+    else if (Id=="Stack" && F.Prep==EPrep::Wrapped && F.Delivered)
+    {
+        F.Plates=true;
+        D->Sound("Dishes",Props[Id],.6f);
+        Help();
+    }
+    else if (Id=="Mat" && F.Plates && F.SleepTime>=6)
+    {
+        F.Served=true;
+        D->Sound("Dishes",Props[Id],.53f);
+        D->State->bPower=F.TV=true;
+        D->Circuit();
+        Tell(TEXT("Meena   /   Saapadu ready!"),TEXT("Dinner's ready! Leave Arun a little rice."));
+    }
+    else if (Id=="Mat" && F.Plates) Tell(TEXT("Let Arun get to bed first."));
+    else if (F.Prep==EPrep::Waiting) Tell(TEXT("Meena's cooking. I should ask if she needs help."));
+    else Help();
+    Save();
+}
+
+void UHomeOpening::Advance(float Dt)
+{
+    Age+=Dt;
+    Quiet+=Dt;
+    Remaining-=Dt;
+    auto& F=*Facts;
+    auto Press=[this](FKey K){return PC->WasInputKeyJustPressed(K);};
+    if (Press(EKeys::R)) {D->ReloadPuzzle(false); return;}
+    if (Press(EKeys::F9))
+    {
+        if (UGameplayStatics::DoesSaveGameExist(Slot(),0)) {D->ReloadPuzzle(true);return;}
+        Tell(TEXT("No saved evening yet."));
+    }
+    if (Press(EKeys::F5)) {Tell(TEXT("Evening saved"));Save();}
+    if (!F.Entered && PC->GetPawn()->GetActorLocation().X>22)
+    {
+        F.Entered=true;
+        Tell(TEXT("Meena   /   Vandhutiya? Kitchen-ku vaa, konjam help pannu."),TEXT("You're home! Come give me a hand in the kitchen."));
+        Save();
+    }
+    if (F.Entered && !F.Served)
+    {
+        Focus();
+        if (F.Prep==EPrep::Dressing)
+        {
+            Prompt=TEXT("F    Wrap finger");
+            if (Press(EKeys::F))
+            {
+                F.Prep=EPrep::Wrapped;
+                D->Sound("Snap",Props["Box"],.21f);
+                Tell(TEXT("Arun   /   Naan konjam padukkaren."),TEXT("I'm going to lie down. Eat without me."));
+                Save();
+            }
+        }
+        else if (Press(EKeys::E)) Use();
+        else if (Quiet>24 || (F.Prep==EPrep::Wrapped && Quiet>5.8f && !GuideShown))
+        {
+            GuideShown=F.Prep==EPrep::Wrapped;
+            ++Hints;
+            if (F.Prep==EPrep::Waiting) Tell(TEXT("Meena   /   Inga vaa da."),TEXT("Come to the kitchen, across the hall on your right."));
+            else if (Hints>1 && F.Prep==EPrep::Hurt)
+                Tell(TEXT("Meena   /   Hall-la left, appuram lamp pakkam."),TEXT("The bedroom is on the left from the living room. Look beside the lamp."));
+            else if (Hints>1 && F.Prep==EPrep::Wrapped && !F.Cable)
+                Tell(TEXT("Ravi   /   Table-la paaru da."),TEXT("On the dining table. Black cable, just beside the paper."));
+            else Help();
+        }
+    }
+    else Prompt.Reset();
+    Present(Dt);
+    if (D->bTest) Verify(Dt);
+}

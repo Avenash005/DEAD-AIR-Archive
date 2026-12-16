@@ -1,0 +1,7 @@
+# Horror director | Deferred specification
+
+Closed before the pointer moves. No random draws, stingers, apparitions or haunt state in the opening. Suspend scheduling during protected conversation, ritual choreography, recovery, awakening and endings. The four-second respite has exclusive ownership.
+
+After the ritual, filter candidate events by chapter, alive cast, visible bounds, player reach, room, recent history and protected paths. Use a saved random stream, per-event cooldowns, a global quiet interval and a two-event exclusion history. Count only eligible bark events. Every third may spatialize nearby. Log seed, time, rejection and choice for replay.
+
+Separate exterior barks, knocks, whispers and flicker from higher-cost window sightings, stare response and a single girl rush after silence and darkness. Approach retires a window figure. Require continuous unseen time before changing the photo, newspaper or loose objects. Never touch essential clues, lighter or telephone. Reserve chair paths and landing zones. Cap movable debris, swap to settled poses, persist damage and never allow debris to obstruct traversal.

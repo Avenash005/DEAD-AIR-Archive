@@ -48,14 +48,15 @@ void ABroadcastDirector::MenuInput(FKey Key)
             Title=false;
             Fade=1;
             Sound("Snap",Objects["TV"]);
-            Say(TEXT("Power has returned. The set in the corner is still warm."));
+            if (!Home) Say(TEXT("Power has returned. The set in the corner is still warm."));
         }
         return;
     }
     if (Key==EKeys::Enter) { SetMenu(false); return; }
     if (Key==EKeys::Down || Key==EKeys::Up)
     {
-        Row=(Row+(Key==EKeys::Down?1:10))%11;
+        int Count=Home?12:11;
+        Row=(Row+(Key==EKeys::Down?1:Count-1))%Count;
         return;
     }
     const int Dir=Key==EKeys::Right?1:-1;
@@ -74,6 +75,7 @@ void ABroadcastDirector::MenuInput(FKey Key)
         case 8: S.Dense=!S.Dense; break;
         case 9: S.Shadows=!S.Shadows; break;
         case 10: S.Detail=!S.Detail; break;
+        case 11: S.Subtitles=!S.Subtitles; break;
     }
     ApplySettings();
 }

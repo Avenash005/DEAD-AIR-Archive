@@ -1,4 +1,5 @@
 #include "Broadcast.h"
+#include "Home.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Kismet/GameplayStatics.h"
@@ -72,16 +73,16 @@ void ABroadcastHUD::DrawHUD()
             auto Percent=[](int N){return FString::FromInt(N)+TEXT(" %");};
             FString Values[]={FString::Printf(TEXT("%.1f x"),P.Sensitivity*.1),On(P.Smooth),FString::FromInt(P.Fov),
                 On(P.Reduced),Percent(P.Master),Percent(P.Ambience),Percent(P.Effects),Percent(P.Dialogue),
-                P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW")};
+                P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW"),On(P.Subtitles)};
             const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),TEXT("Reduce flashes"),
-                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail")};
+                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles")};
             float X=W*.5f-251*S,Y=H*.5f-294*S;
             DrawRect(Ink,X-31*S,Y-13*S,564*S,613*S);
             DrawRect(Gold,X-31*S,Y-13*S,564*S,3*S);
             Label(TEXT("DEAD AIR     /     PAUSED"),X,Y+9*S,2,Gold);
-            for (int I=0;I<11;++I)
+            for (int I=0;I<(D->Home?12:11);++I)
             {
-                float B=Y+(75+I*41)*S;
+                float B=Y+(75+I*(D->Home?38:41))*S;
                 bool Hot=D->Row==I;
                 if (Hot) DrawRect(Mint,X-10*S,B-5*S,516*S,35*S);
                 Label(Names[I],X,B,1.35f,Hot?Ink:Paper);
@@ -116,6 +117,21 @@ void ABroadcastHUD::DrawHUD()
                                 DrawRect(Paper,X+(I*61+K*10)*S,Y+(76+J*10)*S,9*S,9*S);
             Label(End?TEXT("05 / 05     The transmission has ended."):TEXT("A signal in the monsoon"),X,Y+175*S,1.6f,Mint);
             Label(End?TEXT("R    Play again                  ESC    Settings"):TEXT("ENTER    Begin                  ESC    Settings"),X,Y+277*S,1.38f,Paper);
+            return;
+        }
+        if (auto* Opening=D->Home.Get())
+        {
+            if (Opening->Remaining>0)
+            {
+                Strip(Opening->Line,H-153*S,Paper);
+                if (D->Settings->Subtitles) Strip(Opening->Translation,H-114*S,Gold);
+            }
+            if (!Opening->Prompt.IsEmpty())
+            {
+                DrawRect(Paper,W*.5f-1.5*S,H*.5f-1.5*S,3*S,3*S);
+                Strip(Opening->Prompt,H-57*S,Mint);
+            }
+            Veil(D->Fade);
             return;
         }
         if (D->Roll>0)

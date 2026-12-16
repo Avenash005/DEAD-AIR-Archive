@@ -1,4 +1,5 @@
 #include "Broadcast.h"
+#include "Home.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -97,6 +98,7 @@ void AApartmentVisitor::Tick(float Dt)
     R.Yaw+=X;
     R.Pitch=FMath::Clamp(FRotator::NormalizeAxis(R.Pitch)+Y,-84.,84.);
     PC->SetControlRotation(R);
+    if (D && D->Home && D->Home->Sat) return;
     auto Axis=[PC](FKey Pos,FKey Neg){return float(PC->IsInputKeyDown(Pos))-float(PC->IsInputKeyDown(Neg));};
     AddMovementInput(GetActorForwardVector(),Axis(EKeys::W,EKeys::S));
     AddMovementInput(GetActorRightVector(),Axis(EKeys::D,EKeys::A));
@@ -115,7 +117,8 @@ void ABroadcastDirector::BeginPlay()
     Super::BeginPlay();
     bTest=FParse::Param(FCommandLine::Get(),TEXT("DeadAirQA"));
     const bool Resume=UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("ResumeAir"));
-    State=Resume ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest,ActorHasTag("Monsoon")),0)) : nullptr;
+    if (ActorHasTag("Home")) Home=NewObject<UHomeOpening>(this);
+    State=Resume && !Home ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest,ActorHasTag("Monsoon")),0)) : nullptr;
     if (!State || State->Stage<0 || State->Stage>5 || State->Channel<1 || State->Channel>3)
         State=NewObject<UBroadcastSave>(this);
     Configure();
@@ -131,6 +134,11 @@ void ABroadcastDirector::BeginPlay()
         Fade=Title?0.f:1.f;
         InitStorm();
         ApplySettings();
+        if (Home)
+        {
+            Home->RegisterComponent();
+            Home->Start(this,Resume);
+        }
     }
     bArmed=true;
     UE_LOG(LogTemp,Display,TEXT("DEADAIR READY stage=%d bindings=%d"),State->Stage,Bindings.Num());
@@ -157,7 +165,7 @@ void ABroadcastDirector::Configure()
             auto* Light=A->FindComponentByClass<ULightComponent>();
             Colors.Add(A,Light->GetLightColor());
         }
-        if (B.Role=="Radio" || B.Role=="Cooker" || B.Role=="Wall")
+        if (!Home && (B.Role=="Radio" || B.Role=="Cooker" || B.Role=="Wall"))
         {
             auto* Gate=NewObject<URealityGate>(A);
             Gate->RegisterComponent();
@@ -221,7 +229,7 @@ void ABroadcastDirector::Circuit()
     MeshOf(Objects["TV"])->SetMaterial(3,Feeds[State->bPower?State->Channel:0]);
     if (State->bPower && State->Channel==1)
     {
-        if (!Hiss->IsPlaying()) Hiss->Play();
+        if (!Home && !Hiss->IsPlaying()) Hiss->Play();
     }
     else Hiss->Stop();
     for (const auto& B:Bindings)
@@ -337,7 +345,7 @@ void ABroadcastDirector::Checkpoint()
 
 void ABroadcastDirector::ReloadPuzzle(bool bResume)
 {
-    if (bResume && !UGameplayStatics::DoesSaveGameExist(Slot(bTest,ActorHasTag("Monsoon")),0))
+    if (!Home && bResume && !UGameplayStatics::DoesSaveGameExist(Slot(bTest,ActorHasTag("Monsoon")),0))
     {
         Say(TEXT("No checkpoint yet. Press F5 to save."));
         return;
@@ -495,7 +503,7 @@ void ABroadcastDirector::Tick(float Dt)
         for (FKey K:Events) MenuInput(K);
         if (Menu)
         {
-            if (bTest) Test(Dt);
+            if (bTest && !Home) Test(Dt);
             return;
         }
         if (Restart)
@@ -511,9 +519,10 @@ void ABroadcastDirector::Tick(float Dt)
         if (State->Stage==5) Finish+=Dt;
         if (Title)
         {
-            if (bTest) Test(Dt);
+            if (bTest && !Home) Test(Dt);
             return;
         }
+        if (Home) { Home->Advance(Dt); return; }
     }
     NoticeTime-=Dt;
     if (!Busy()) Focus=UApartmentAction::Trace(PC,MaxReach);

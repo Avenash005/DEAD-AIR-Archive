@@ -1,0 +1,53 @@
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=235.7
+DEADAIR PASS gain adjustment
+DEADAIR PASS ambience adjustment
+DEADAIR PASS subtitle toggle
+DEADAIR PASS kitchen round trip leg 0 at X=174.984 Y=227.529 Z=90.150
+DEADAIR PASS kitchen round trip leg 1 at X=621.733 Y=242.019 Z=90.150
+DEADAIR PASS kitchen round trip leg 2 at X=663.342 Y=411.075 Z=90.150
+DEADAIR PASS kitchen round trip leg 3 at X=777.556 Y=485.750 Z=90.150
+DEADAIR PASS kitchen round trip leg 4 at X=680.744 Y=432.119 Z=90.150
+DEADAIR PASS kitchen round trip leg 5 at X=664.341 Y=258.617 Z=90.150
+DEADAIR PASS kitchen round trip leg 6 at X=466.331 Y=241.078 Z=90.150
+DEADAIR PASS kitchen round trip leg 7 at X=178.665 Y=231.638 Z=90.150
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+DEADAIR PASS four seated places
+HOME ROUTE n=2963 fps=86.83 p95=19.14 p99=33.31 max=139.59
+DEADAIR END errors=0 seated=1
+Machine peak MiB 6119

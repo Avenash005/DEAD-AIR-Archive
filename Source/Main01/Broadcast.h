@@ -95,6 +95,7 @@ public:
     UPROPERTY() bool Dense=true;
     UPROPERTY() bool Shadows=true;
     UPROPERTY() bool Detail=true;
+    UPROPERTY() bool Subtitles=true;
     float Gain(bool Bed=false,bool Voice=false) const
     {
         return .0001f*Master*(Voice?Dialogue:(Bed?Ambience:Effects));
@@ -168,6 +169,8 @@ public:
 private:
     friend class ABroadcastHUD;
     friend class AApartmentVisitor;
+    friend class UHomeOpening;
+    UPROPERTY() TObjectPtr<class UHomeOpening> Home;
     UPROPERTY() TObjectPtr<UReceiverSettings> Settings;
     bool Title=false, Menu=false;
     float Fade=0, Roll=0, Lift=0, Finish=0, Feedback=0;

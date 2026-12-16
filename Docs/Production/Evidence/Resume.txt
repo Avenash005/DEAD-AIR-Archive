@@ -1,0 +1,7 @@
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS restore dinner in new process
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS restart clears session
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS checkpoint survives restart
+DEADAIR END errors=0 seated=1

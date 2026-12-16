@@ -1,0 +1,9 @@
+# DEAD AIR | Production direction
+
+The player learns an apartment through small acts of care. Later, the same routes become frightening. Target a 30–40 minute first-person Windows game in late-1990s Chennai. Establish believable friendships before the ritual. Preserve the ambiguity of every entity.
+
+Start with warm pools of household light, saturated oxide floors, a CRT and rain on barred windows. Retain readable silhouettes and low-resolution surfaces. Test subtle dithering and vertex instability separately in 2B. Reserve extreme distortion for exceptional movement. Keep the ordinary evening completely free of supernatural cues.
+
+Use spatial sound, glances, dialogue and a single nearby verb. No task list, minimap, arrows, glowing items or continuous score. Allow exploration, repeated questions and recovery. Preserve adjustable mouse gain, smoothing, FOV, independent sound levels, optional subtitles and reduced flashes. Keep critical actions readable without speech.
+
+The author’s eleven chapters in [canon](CANONICAL-STORY.md) supersede all prototype puzzles. The opening ends as four friends settle at dinner. No ritual, supernatural director or subsequent chapter runs in 2A.
