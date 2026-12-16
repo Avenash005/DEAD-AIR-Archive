@@ -1,0 +1,186 @@
+{
+  "UMGEditor.WidgetBlueprintEditorSubsystem.ListWidgetBlueprints": {
+    "args": {
+      "folderPath": "/Game/Input"
+    },
+    "response": {
+      "returnValue": [
+        {
+          "refPath": "/Game/Input/Touch/UI_Thumbstick.UI_Thumbstick"
+        },
+        {
+          "refPath": "/Game/Input/Touch/UI_TouchSimple.UI_TouchSimple"
+        }
+      ]
+    }
+  },
+  "EditorToolset.MaterialInstanceToolset.ListParameters": {
+    "args": {
+      "material": {
+        "refPath": "/Game/FirstPerson/MI_FirstPersonColorway.MI_FirstPersonColorway"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "name": "Metallic",
+          "type": "Scalar"
+        },
+        {
+          "name": "Roughness",
+          "type": "Scalar"
+        },
+        {
+          "name": "Base Color",
+          "type": "Vector"
+        }
+      ]
+    }
+  },
+  "NiagaraToolsets.NiagaraToolset_System.GetSystemCompileState": {
+    "args": {
+      "system": {
+        "refPath": "/Game/LevelPrototyping/Interactable/JumpPad/Assets/NS_JumpPad.NS_JumpPad"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "aggregateStatus": "Unknown",
+        "bIsCompiling": false,
+        "bIsStale": false,
+        "bHasErrors": false,
+        "bHasWarnings": false,
+        "scripts": [
+          {
+            "emitterName": "None",
+            "scriptName": "ENiagaraScriptUsage::SystemSpawnScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "None",
+            "scriptName": "ENiagaraScriptUsage::SystemUpdateScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Glow_Base",
+            "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Glow_Base",
+            "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Bands",
+            "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Bands",
+            "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Spores",
+            "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Spores",
+            "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          },
+          {
+            "emitterName": "Spores",
+            "scriptName": "ENiagaraScriptUsage::ParticleGPUComputeScript",
+            "lastCompileStatus": "Unknown",
+            "errorSummary": "",
+            "compileEvents": []
+          }
+        ]
+      }
+    }
+  },
+  "EditorToolset.ActorToolset.GetActorTransform": {
+    "args": {
+      "actor": {
+        "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson:PersistentLevel.PlayerStart_0"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 302.0126122070287
+        },
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    }
+  },
+  "EditorToolset.AssetToolset.GetDependencies": {
+    "args": {
+      "assetPath": "/Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.BP_FirstPersonCharacter"
+    },
+    "response": {
+      "returnValue": [
+        "/Script/CoreUObject.Default__VerseClass",
+        "/Game/FirstPerson/Anims/ABP_FP_Copy.ABP_FP_Copy",
+        "/Game/Input/Actions/IA_Jump.IA_Jump",
+        "/Game/Input/Actions/IA_Look.IA_Look",
+        "/Game/Input/Actions/IA_MouseLook.IA_MouseLook",
+        "/Game/Input/Actions/IA_Move.IA_Move",
+        "/Game/Input/Touch/BPI_TouchInterface.BPI_TouchInterface",
+        "/Game/Input/Touch/UI_TouchSimple.UI_TouchSimple",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+        "/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed"
+      ]
+    }
+  },
+  "EditorToolset.SkeletalMeshToolset.GetPhysicsAsset": {
+    "args": {
+      "mesh": {
+        "refPath": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "refPath": "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin"
+      }
+    }
+  },
+  "EditorToolset.AssetToolset.GetAssetClass": {
+    "args": {
+      "assetPath": "/Game/Input/Actions/IA_Move.IA_Move"
+    },
+    "response": {
+      "returnValue": "InputAction"
+    }
+  }
+}

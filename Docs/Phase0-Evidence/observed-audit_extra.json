@@ -1,0 +1,131 @@
+{
+  "AmbientSound_check": {
+    "result": "{\"bAllowSpatialization\":true,\"sound\":{\"refPath\":\"/Game/Phase0/audit/S_Tone.S_Tone\"}}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "AmbientSound_set": {
+    "result": true,
+    "tool": "ObjectToolset.SetProperties"
+  },
+  "BP_AuditSave": {
+    "result": {
+      "refPath": "/Game/Phase0/audit/BP_AuditSave.BP_AuditSave"
+    },
+    "tool": "BlueprintToolset.Create"
+  },
+  "CameraActor_check": {
+    "result": "{\"fieldOfView\":75}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "CameraActor_set": {
+    "result": true,
+    "tool": "ObjectToolset.SetProperties"
+  },
+  "DecalActor_check": {
+    "result": "{\"decalSize\":{\"x\":10,\"y\":15,\"z\":30}}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "DecalActor_set": {
+    "result": true,
+    "tool": "ObjectToolset.SetProperties"
+  },
+  "PointLight_check": {
+    "result": "{\"castShadows\":true,\"intensity\":1234}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "PointLight_set": {
+    "result": true,
+    "tool": "ObjectToolset.SetProperties"
+  },
+  "PostProcessVolume_check": {
+    "result": "{\"bUnbound\":true,\"blendWeight\":0.60000002384185791}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "PostProcessVolume_set": {
+    "result": true,
+    "tool": "ObjectToolset.SetProperties"
+  },
+  "anim_bp": {
+    "result": {
+      "dsl": "(animgraph `AnimGraph`\n  (bind CopyPoseFromMesh_0 (`CopyPoseFromMesh` :`bUseAttachedParent` true))\n  (bind ControlRig_0 (`ControlRig` :`Source` CopyPoseFromMesh_0 :`ControlRigAssetReference` (struct :`BlueprintRigClass` /Game/FirstPerson/Anims/CtrlRig_FPWarp.CtrlRig_FPWarp_C) :`AlphaBoolBlend` (struct :`BlendOption` Linear)))\n  (bind Root_0 (`Root` :`Result` ControlRig_0)))\n",
+      "revision": "334a3b7007"
+    },
+    "tool": "AnimBlueprintDslToolset.Read"
+  },
+  "bones": {
+    "result": [
+      "pelvis",
+      "spine_03",
+      "spine_04",
+      "spine_05",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "lowerarm_r",
+      "hand_r",
+      "foot_r",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "spine_02",
+      "neck_01",
+      "neck_02",
+      "head",
+      "clavicle_r",
+      "clavicle_l",
+      "upperarm_r",
+      "thigh_r",
+      "calf_r"
+    ],
+    "tool": "PhysicsAssetToolset.GetBodyNames"
+  },
+  "clip": {
+    "result": "7.566666603088379",
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "compile": {
+    "result": [],
+    "tool": "BlueprintToolset.CompileBlueprint"
+  },
+  "count": {
+    "result": null,
+    "tool": "BlueprintToolset.AddVariable"
+  },
+  "input": {
+    "error": "RuntimeError: line 9: AttributeError: 'Key' object has no attribute 'key_name'\nTraceback (script frames only):\n  File \"<script>\", line 9, in <module>",
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "input_copy": {
+    "result": true,
+    "tool": "AssetToolset.Duplicate"
+  },
+  "landscape": {
+    "result": "{\"x\": 64, \"y\": 64}",
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "map": {
+    "result": "/Game/Phase0/audit/L_Empty",
+    "tool": "LevelToolset.GetCurrentLevel"
+  },
+  "memory": {
+    "result": {
+      "availablePhysicalBytes": 8109682688,
+      "peakUsedPhysicalBytes": 3243212800,
+      "peakUsedPrivatePhysicalBytes": 0,
+      "peakUsedVirtualBytes": 3128250368,
+      "totalPhysicalBytes": 33960456192,
+      "usedPhysicalBytes": 3226607616,
+      "usedPrivatePhysicalBytes": 0,
+      "usedVirtualBytes": 2994110464
+    },
+    "tool": "MemoryToolset.GetProcessMemory"
+  },
+  "registry": {
+    "result": 238,
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "roundtrip": {
+    "error": "RuntimeError: line 7: Exception: BP_AuditSave_C: Property 'AuditValue' for attribute 'AuditValue' on 'BP_AuditSave_C' cannot be edited on instances\nTraceback (script frames only):\n  File \"<script>\", line 7, in <module>",
+    "tool": "PythonScriptingTools.execute_python"
+  }
+}

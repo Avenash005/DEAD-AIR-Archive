@@ -1,0 +1,217 @@
+{
+  "AmbientSound": {
+    "error": "Function \"AddToSceneFromClass\" was called with unrecognized key(s) inside its parameters, which would be ignored: no such field on Transform: '(...).scale'. Example: {\"rotation\":{\"x\":0,\"y\":0,\"z\":0,\"w\":1},\"translation\":{\"x\":0,\"y\":0,\"z\":0},\"scale3D\":{\"x\":1,\"y\":1,\"z\":1}}. Retry with corrected key names.",
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "BP_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/BP_Test.BP_Test"
+    },
+    "tool": "BlueprintToolset.Create"
+  },
+  "CameraActor": {
+    "error": "Function \"AddToSceneFromClass\" was called with unrecognized key(s) inside its parameters, which would be ignored: no such field on Transform: '(...).scale'. Example: {\"rotation\":{\"x\":0,\"y\":0,\"z\":0,\"w\":1},\"translation\":{\"x\":0,\"y\":0,\"z\":0},\"scale3D\":{\"x\":1,\"y\":1,\"z\":1}}. Retry with corrected key names.",
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "DecalActor": {
+    "error": "Function \"AddToSceneFromClass\" was called with unrecognized key(s) inside its parameters, which would be ignored: no such field on Transform: '(...).scale'. Example: {\"rotation\":{\"x\":0,\"y\":0,\"z\":0,\"w\":1},\"translation\":{\"x\":0,\"y\":0,\"z\":0},\"scale3D\":{\"x\":1,\"y\":1,\"z\":1}}. Retry with corrected key names.",
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "MI_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/MI_Test.MI_Test"
+    },
+    "tool": "MaterialInstanceToolset.Create"
+  },
+  "M_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/M_Test.M_Test"
+    },
+    "tool": "MaterialToolset.CreateMaterial"
+  },
+  "PointLight": {
+    "error": "Function \"AddToSceneFromClass\" was called with unrecognized key(s) inside its parameters, which would be ignored: no such field on Transform: '(...).scale'. Example: {\"rotation\":{\"x\":0,\"y\":0,\"z\":0,\"w\":1},\"translation\":{\"x\":0,\"y\":0,\"z\":0},\"scale3D\":{\"x\":1,\"y\":1,\"z\":1}}. Retry with corrected key names.",
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "PostProcessVolume": {
+    "error": "Function \"AddToSceneFromClass\" was called with unrecognized key(s) inside its parameters, which would be ignored: no such field on Transform: '(...).scale'. Example: {\"rotation\":{\"x\":0,\"y\":0,\"z\":0,\"w\":1},\"translation\":{\"x\":0,\"y\":0,\"z\":0},\"scale3D\":{\"x\":1,\"y\":1,\"z\":1}}. Retry with corrected key names.",
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "SK_Rig": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/smoke/SK_Rig_Skeleton.SK_Rig_Skeleton"
+      },
+      {
+        "refPath": "/Game/Phase0/smoke/SK_Rig.SK_Rig"
+      },
+      {
+        "refPath": "/Game/Phase0/smoke/SK_Rig_PhysicsAsset.SK_Rig_PhysicsAsset"
+      }
+    ],
+    "tool": "SkeletalMeshToolset.ImportFile"
+  },
+  "SK_Rig_class": {
+    "result": "SkeletalMesh",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "SM_Block": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/smoke/SM_Block.SM_Block"
+      }
+    ],
+    "tool": "StaticMeshToolset.ImportFile"
+  },
+  "SM_Block_class": {
+    "result": "StaticMesh",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "S_Tone": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/smoke/S_Tone.S_Tone"
+      }
+    ],
+    "tool": "SoundWaveToolset.ImportFile"
+  },
+  "S_Tone_class": {
+    "result": "SoundWave",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "T_Tile": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/smoke/T_Tile.T_Tile"
+      }
+    ],
+    "tool": "TextureToolset.ImportFile"
+  },
+  "T_Tile_class": {
+    "result": "Texture2D",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "W_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/W_Test.W_Test"
+    },
+    "tool": "WidgetBlueprintEditorSubsystem.CreateWidgetBlueprint"
+  },
+  "bones": {
+    "error": "Parameter error: /Game/Phase0/smoke/SK_Rig_Skeleton.SK_Rig_Skeleton is not valid SkeletalMesh for property 'Mesh'.",
+    "tool": "SkeletalMeshToolset.GetBoneNames"
+  },
+  "collision_check": {
+    "result": "CTF_UseSimpleAndComplex",
+    "tool": "StaticMeshToolset.GetCollisionComplexity"
+  },
+  "collision_write": {
+    "result": null,
+    "tool": "StaticMeshToolset.SetCollisionComplexity"
+  },
+  "compiled": {
+    "result": [],
+    "tool": "BlueprintToolset.CompileBlueprint"
+  },
+  "empty": {
+    "result": null,
+    "tool": "LevelToolset.CreateLevel"
+  },
+  "event": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/BP_Test.BP_Test:EventGraph.K2Node_Event_0"
+    },
+    "tool": "BlueprintToolset.AddEvent"
+  },
+  "field": {
+    "result": null,
+    "tool": "BlueprintToolset.AddVariable"
+  },
+  "graph": {
+    "result": {
+      "dsl": "(fn `UserConstructionScript`)\n",
+      "revision": "d681f68009"
+    },
+    "tool": "BlueprintDslToolset.Read"
+  },
+  "map": {
+    "result": "/Game/FirstPerson/Lvl_FirstPerson",
+    "tool": "LevelToolset.GetCurrentLevel"
+  },
+  "nav": {
+    "error": "Function \"GetNavigationSystemInfo\", input param \"bIncludeNonDefaultProperties\" is required by the function input schema Json, but is missing from the incoming function input params Json.\nFunction schema Json -\n{\"type\":\"object\",\"properties\":{\"world\":{\"type\":\"object\",\"title\":\"/Script/Engine.World\",\"required\":[\"refPath\"],\"properties\":{\"refPath\":{\"type\":\"string\",\"description\":\"The reference stored as ",
+    "tool": "NavMeshToolset.GetNavigationSystemInfo"
+  },
+  "parent": {
+    "result": [],
+    "tool": "AssetToolset.GetDependencies"
+  },
+  "python": {
+    "result": "4",
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "root": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/BT_Test.BT_Test:BehaviorTree.BehaviorTreeGraphNode_Root_0"
+    },
+    "tool": "BehaviorTreeToolset.GetRootGraphNode"
+  },
+  "size": {
+    "error": "This operation requires rendering, but this process has rendering disabled (e.g. started with -nullrhi, or running as a dedicated server).",
+    "tool": "TextureToolset.GetSize"
+  },
+  "tests": {
+    "result": {
+      "returned": 3,
+      "tests": [
+        "AI.ControlRig.PoseAsset.NullControlRig",
+        "AI.ControlRig.PoseAsset.Paste",
+        "AI.ControlRig.PoseAsset.ReplaceControlName"
+      ],
+      "total": 21782
+    },
+    "tool": "AutomationTestToolset.ListTests"
+  },
+  "text": {
+    "result": {
+      "bInherited": false,
+      "bIsVariable": false,
+      "namedSlotHost": null,
+      "parent": null,
+      "slot": null,
+      "uIComponents": [],
+      "widget": {
+        "refPath": "/Game/Phase0/smoke/W_Test.W_Test:WidgetTree.Audit"
+      },
+      "widgetClassPath": {
+        "refPath": "/Script/UMG.TextBlock"
+      },
+      "widgetName": "Audit"
+    },
+    "tool": "WidgetBlueprintEditorSubsystem.CreateAndAddWidget"
+  },
+  "timing": {
+    "result": {
+      "frameMs": 16.666799545288086,
+      "gameThreadMs": 0,
+      "gpuMs": 0,
+      "renderThreadMs": 0,
+      "rhiThreadMs": 0
+    },
+    "tool": "StatsToolset.GetFrameTimings"
+  },
+  "tree": {
+    "result": {
+      "refPath": "/Game/Phase0/smoke/BT_Test.BT_Test"
+    },
+    "tool": "BehaviorTreeToolset.CreateBehaviorTree"
+  },
+  "triangles": {
+    "result": 12,
+    "tool": "StaticMeshToolset.GetTriangleCount"
+  },
+  "widget_compiled": {
+    "result": true,
+    "tool": "WidgetBlueprintEditorSubsystem.CompileWidgetBlueprint"
+  }
+}

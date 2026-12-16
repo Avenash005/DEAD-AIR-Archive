@@ -1,0 +1,93 @@
+{
+  "UMGEditor.WidgetBlueprintEditorSubsystem.GetWidgets": {
+    "args": {
+      "widgetBlueprint": {
+        "refPath": "/Game/Phase0/audit/W_Test.W_Test"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "info": {
+          "parentClass": {
+            "refPath": "/Script/UMG.UserWidget"
+          },
+          "rootWidgetClass": {
+            "refPath": "/Script/UMG.TextBlock"
+          },
+          "widgetCount": 1,
+          "inheritedWidgetCount": 0,
+          "namedSlotCount": 0
+        },
+        "widgets": [
+          {
+            "widget": {
+              "refPath": "/Game/Phase0/audit/W_Test.W_Test:WidgetTree.Audit"
+            },
+            "parent": null,
+            "slot": null,
+            "namedSlotHost": null,
+            "widgetClassPath": {
+              "refPath": "/Script/UMG.TextBlock"
+            },
+            "widgetName": "Audit",
+            "bIsVariable": false,
+            "bInherited": false,
+            "uIComponents": []
+          }
+        ]
+      }
+    }
+  },
+  "EditorToolset.ObjectToolset.GetProperties": {
+    "args": {
+      "instance": {
+        "refPath": "/Game/Phase0/audit/MI_Test.MI_Test"
+      },
+      "properties": [
+        "Parent"
+      ]
+    },
+    "response": {
+      "returnValue": "{\"Parent\":{\"refPath\":\"/Game/Phase0/audit/M_Test.M_Test\"}}"
+    }
+  },
+  "BlueprintToolsets.BlueprintDslToolset.Read": {
+    "args": {
+      "assetPath": "/Game/Phase0/audit/BP_Test"
+    },
+    "response": {
+      "returnValue": {
+        "dsl": "(event `AuditPulse`)\n\n(fn `UserConstructionScript`)\n",
+        "revision": "383da21dc5"
+      }
+    }
+  },
+  "EditorToolset.ActorToolset.GetComponents": {
+    "args": {
+      "actor": {
+        "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.DecalActor_0"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.DecalActor_0.NewDecalComponent"
+        },
+        {
+          "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.DecalActor_0.ArrowComponent0"
+        },
+        {
+          "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.DecalActor_0.Sprite"
+        }
+      ]
+    }
+  },
+  "EditorToolset.AssetToolset.GetAssetClass": {
+    "args": {
+      "assetPath": "/Game/Phase0/audit/T_Tile"
+    },
+    "response": {
+      "returnValue": "Texture2D"
+    }
+  }
+}

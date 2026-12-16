@@ -1,0 +1,267 @@
+{
+  "EditorToolset.LevelToolset.GetCurrentLevel": {
+    "args": {},
+    "response": {
+      "returnValue": "/Game/FirstPerson/Lvl_FirstPerson"
+    }
+  },
+  "EditorToolset.EditorAppToolset.IsPIERunning": {
+    "args": {},
+    "response": {
+      "returnValue": false
+    }
+  },
+  "EditorToolset.LevelToolset.GetCollisionChannels": {
+    "args": {},
+    "response": {
+      "returnValue": [
+        "ObjectTypeQuery1",
+        "ObjectTypeQuery2",
+        "ObjectTypeQuery3",
+        "ObjectTypeQuery4",
+        "ObjectTypeQuery5",
+        "ObjectTypeQuery6",
+        "ObjectTypeQuery7"
+      ]
+    }
+  },
+  "PerfToolset.MemoryToolset.GetProcessMemory": {
+    "args": {},
+    "response": {
+      "returnValue": {
+        "usedPhysicalBytes": 3008417792,
+        "peakUsedPhysicalBytes": 3008499712,
+        "usedPrivatePhysicalBytes": 0,
+        "peakUsedPrivatePhysicalBytes": 0,
+        "usedVirtualBytes": 2826502144,
+        "peakUsedVirtualBytes": 2965536768,
+        "availablePhysicalBytes": 9193062400,
+        "totalPhysicalBytes": 33960456192
+      }
+    }
+  },
+  "NavMeshToolset.NavMeshToolset.ListWorlds": {
+    "args": {},
+    "response": {
+      "returnValue": [
+        {
+          "world": {
+            "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+          },
+          "worldName": "Lvl_FirstPerson",
+          "worldType": "Editor",
+          "netMode": "NM_Standalone",
+          "bIsAuthority": false,
+          "bHasNavigationSystem": true,
+          "navDataCount": 0,
+          "playerCount": 0
+        }
+      ]
+    }
+  },
+  "EditorToolset.AssetToolset.FindAssets": {
+    "args": {
+      "filter": {
+        "folderPath": "/Game",
+        "maxResults": 500
+      }
+    },
+    "response": {
+      "returnValue": [
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Back_01.MM_Death_Back_01",
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Front_01.MM_Death_Front_01",
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Front_02.MM_Death_Front_02",
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Front_03.MM_Death_Front_03",
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Left_01.MM_Death_Left_01",
+        "/Game/Characters/Mannequins/Anims/Death/MM_Death_Right_01.MM_Death_Right_01",
+        "/Game/Characters/Mannequins/Anims/Pistol/MF_Pistol_Idle_ADS.MF_Pistol_Idle_ADS",
+        "/Game/Characters/Mannequins/Anims/Pistol/MM_Pistol_DryFire.MM_Pistol_DryFire",
+        "/Game/Characters/Mannequins/Anims/Pistol/MM_Pistol_Equip.MM_Pistol_Equip",
+        "/Game/Characters/Mannequins/Anims/Pistol/MM_Pistol_Fire.MM_Pistol_Fire",
+        "/Game/Characters/Mannequins/Anims/Pistol/MM_Pistol_Fire_Montage.MM_Pistol_Fire_Montage",
+        "/Game/Characters/Mannequins/Anims/Pistol/MM_Pistol_Reload.MM_Pistol_Reload",
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/AO_Pistol.AO_Pistol",
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS1.MF_Pistol_Idle_ADS1",
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD.MF_Pistol_Idle_ADS_AO_CD",
+        "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU.MF_Pistol_Idle_ADS_AO_CU",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd.MF_Pistol_Jog_Bwd",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd_Left.MF_Pistol_Jog_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd_Right.MF_Pistol_Jog_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd.MF_Pistol_Jog_Fwd",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd_Left.MF_Pistol_Jog_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd_Right.MF_Pistol_Jog_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Left.MF_Pistol_Jog_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Right.MF_Pistol_Jog_Right",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_Fall_Loop.MM_Pistol_Jump_Fall_Loop",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_RecoveryAdditive.MM_Pistol_Jump_RecoveryAdditive",
+        "/Game/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_Start.MM_Pistol_Jump_Start",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd.MF_Pistol_Walk_Bwd",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd_Left.MF_Pistol_Walk_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd_Right.MF_Pistol_Walk_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd.MF_Pistol_Walk_Fwd",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd_Left.MF_Pistol_Walk_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd_Right.MF_Pistol_Walk_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Left.MF_Pistol_Walk_Left",
+        "/Game/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Right.MF_Pistol_Walk_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/MF_Rifle_Idle_ADS.MF_Rifle_Idle_ADS",
+        "/Game/Characters/Mannequins/Anims/Rifle/MM_Rifle_DryFire.MM_Rifle_DryFire",
+        "/Game/Characters/Mannequins/Anims/Rifle/MM_Rifle_Equip.MM_Rifle_Equip",
+        "/Game/Characters/Mannequins/Anims/Rifle/MM_Rifle_Fire.MM_Rifle_Fire",
+        "/Game/Characters/Mannequins/Anims/Rifle/MM_Rifle_Reload.MM_Rifle_Reload",
+        "/Game/Characters/Mannequins/Anims/Rifle/AIM/AO_Rifle.AO_Rifle",
+        "/Game/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CC.MM_Rifle_Idle_ADS_AO_CC",
+        "/Game/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CD.MM_Rifle_Idle_ADS_AO_CD",
+        "/Game/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CU.MM_Rifle_Idle_ADS_AO_CU",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Back_Med_01.MM_HitReact_Back_Med_01",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Hvy_01.MM_HitReact_Front_Hvy_01",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_01.MM_HitReact_Front_Lgt_01",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_02.MM_HitReact_Front_Lgt_02",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_03.MM_HitReact_Front_Lgt_03",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_04.MM_HitReact_Front_Lgt_04",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Med_01.MM_HitReact_Front_Med_01",
+        "/Game/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Med_02.MM_HitReact_Front_Med_02",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd.MF_Rifle_Jog_Bwd",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Left.MF_Rifle_Jog_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Right.MF_Rifle_Jog_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd.MF_Rifle_Jog_Fwd",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Left.MF_Rifle_Jog_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Right.MF_Rifle_Jog_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Left.MF_Rifle_Jog_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Right.MF_Rifle_Jog_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Apex.MM_Rifle_Jump_Apex",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Fall_Land.MM_Rifle_Jump_Fall_Land",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Fall_Loop.MM_Rifle_Jump_Fall_Loop",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_RecoveryAdditive.MM_Rifle_Jump_RecoveryAdditive",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Start.MM_Rifle_Jump_Start",
+        "/Game/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Start_Loop.MM_Rifle_Jump_Start_Loop",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd.MF_Rifle_Walk_Bwd",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd_Left.MF_Rifle_Walk_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd_Right.MF_Rifle_Walk_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd.MF_Rifle_Walk_Fwd",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd_Left.MF_Rifle_Walk_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd_Right.MF_Rifle_Walk_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Left.MF_Rifle_Walk_Left",
+        "/Game/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Right.MF_Rifle_Walk_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed",
+        "/Game/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.BS_Idle_Walk_Run",
+        "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.MM_Attack_01",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02.MM_Attack_02",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03.MM_Attack_03",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack.MM_ChargedAttack",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd.MF_Unarmed_Jog_Bwd",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Left.MF_Unarmed_Jog_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Right.MF_Unarmed_Jog_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Left.MF_Unarmed_Jog_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Right.MF_Unarmed_Jog_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Left.MF_Unarmed_Jog_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Right.MF_Unarmed_Jog_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash.MM_Dash",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump.MM_WallJump",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd.MF_Unarmed_Walk_Bwd",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Left.MF_Unarmed_Walk_Bwd_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Right.MF_Unarmed_Walk_Bwd_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.MF_Unarmed_Walk_Fwd",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Left.MF_Unarmed_Walk_Fwd_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Right.MF_Unarmed_Walk_Fwd_Right",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Left.MF_Unarmed_Walk_Left",
+        "/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Right.MF_Unarmed_Walk_Right",
+        "/Game/Characters/Mannequins/Materials/M_Mannequin.M_Mannequin",
+        "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_01_New.MI_Manny_01_New",
+        "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New.MI_Manny_02_New",
+        "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_01.MI_Quinn_01",
+        "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_02.MI_Quinn_02",
+        "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+        "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+        "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+        "/Game/Characters/Mannequins/Rigs/CR_Mannequin_Body.CR_Mannequin_Body",
+        "/Game/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.CR_Mannequin_FootIK",
+        "/Game/Characters/Mannequins/Rigs/CR_Mannequin_Procedural.CR_Mannequin_Procedural",
+        "/Game/Characters/Mannequins/Rigs/PA_Mannequin.PA_Mannequin",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_BN.T_Manny_01_BN",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_D.T_Manny_01_D",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA.T_Manny_01_MRA",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_BN.T_Manny_02_BN",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_D.T_Manny_02_D",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA.T_Manny_02_MRA",
+        "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_N.T_Manny_02_N",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D.T_Quinn_01_D",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA.T_Quinn_01_MRA",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N.T_Quinn_01_N",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.T_Quinn_02_D",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA.T_Quinn_02_MRA",
+        "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N.T_Quinn_02_N",
+        "/Game/Characters/Mannequins/Textures/Shared/T_UE_Logo_M.T_UE_Logo_M",
+        "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson",
+        "/Game/FirstPerson/MI_FirstPersonColorway.MI_FirstPersonColorway",
+        "/Game/FirstPerson/Anims/ABP_FP_Copy.ABP_FP_Copy",
+        "/Game/FirstPerson/Anims/CtrlRig_FPWarp.CtrlRig_FPWarp",
+        "/Game/FirstPerson/Blueprints/BP_FirstPersonCameraManager.BP_FirstPersonCameraManager",
+        "/Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.BP_FirstPersonCharacter",
+        "/Game/FirstPerson/Blueprints/BP_FirstPersonGameMode.BP_FirstPersonGameMode",
+        "/Game/FirstPerson/Blueprints/BP_FirstPersonPlayerController.BP_FirstPersonPlayerController",
+        "/Game/Input/IMC_Default.IMC_Default",
+        "/Game/Input/IMC_MouseLook.IMC_MouseLook",
+        "/Game/Input/Actions/IA_Jump.IA_Jump",
+        "/Game/Input/Actions/IA_Look.IA_Look",
+        "/Game/Input/Actions/IA_MouseLook.IA_MouseLook",
+        "/Game/Input/Actions/IA_Move.IA_Move",
+        "/Game/Input/Touch/BPI_TouchInterface.BPI_TouchInterface",
+        "/Game/Input/Touch/UI_Thumbstick.UI_Thumbstick",
+        "/Game/Input/Touch/UI_TouchSimple.UI_TouchSimple",
+        "/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame",
+        "/Game/LevelPrototyping/Interactable/Door/Meshes/SM_Door.SM_Door",
+        "/Game/LevelPrototyping/Interactable/Door/Meshes/SM_DoorFrame_Corner.SM_DoorFrame_Corner",
+        "/Game/LevelPrototyping/Interactable/Door/Meshes/SM_DoorFrame_Edge.SM_DoorFrame_Edge",
+        "/Game/LevelPrototyping/Interactable/JumpPad/BP_JumpPad.BP_JumpPad",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/NS_JumpPad.NS_JumpPad",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.MI_GlowNT",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/M_GradientGlow.M_GradientGlow",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Materials/M_SimpleGlow.M_SimpleGlow",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularBand.SM_CircularBand",
+        "/Game/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularGlow.SM_CircularGlow",
+        "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget.BP_WobbleTarget",
+        "/Game/LevelPrototyping/Interactable/Target/Assets/SM_TargetBaseMesh.SM_TargetBaseMesh",
+        "/Game/LevelPrototyping/Materials/MF_ProcGrid.MF_ProcGrid",
+        "/Game/LevelPrototyping/Materials/MI_DefaultColorway.MI_DefaultColorway",
+        "/Game/LevelPrototyping/Materials/MI_PrototypeGrid_Gray.MI_PrototypeGrid_Gray",
+        "/Game/LevelPrototyping/Materials/MI_PrototypeGrid_Gray_02.MI_PrototypeGrid_Gray_02",
+        "/Game/LevelPrototyping/Materials/MI_PrototypeGrid_Gray_Round.MI_PrototypeGrid_Gray_Round",
+        "/Game/LevelPrototyping/Materials/MI_PrototypeGrid_TopDark.MI_PrototypeGrid_TopDark",
+        "/Game/LevelPrototyping/Materials/M_FlatCol.M_FlatCol",
+        "/Game/LevelPrototyping/Materials/M_PrototypeGrid.M_PrototypeGrid",
+        "/Game/LevelPrototyping/Meshes/SM_ChamferCube.SM_ChamferCube",
+        "/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube",
+        "/Game/LevelPrototyping/Meshes/SM_Cylinder.SM_Cylinder",
+        "/Game/LevelPrototyping/Meshes/SM_Plane.SM_Plane",
+        "/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder",
+        "/Game/LevelPrototyping/Meshes/SM_QuarterCylinderOuter.SM_QuarterCylinderOuter",
+        "/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp",
+        "/Game/LevelPrototyping/Textures/T_GridChecker_A.T_GridChecker_A",
+        "/Game/__ExternalObjects__/FirstPerson/Lvl_FirstPerson/1/E5/IOQOGT9AJYYZQ06SOLO6RW.ActorFolder_UID_EC96274E-49AF17D4-40ED9AB3-70588C64"
+      ]
+    }
+  },
+  "SceneCaptureToolset.SceneCaptureToolset.ListEditorViewports": {
+    "args": {},
+    "response": {
+      "returnValue": []
+    }
+  },
+  "PerfToolset.StatsToolset.GetFrameTimings": {
+    "args": {},
+    "response": {
+      "returnValue": {
+        "frameMs": 16.666799545288086,
+        "gameThreadMs": 0,
+        "renderThreadMs": 0,
+        "rhiThreadMs": 0,
+        "gpuMs": 0
+      }
+    }
+  }
+}

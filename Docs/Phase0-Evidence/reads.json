@@ -1,0 +1,39 @@
+{
+  "EditorToolset.LevelToolset.GetCurrentLevel": {
+    "args": {},
+    "response": "Tool 'EditorToolset.LevelToolset.GetCurrentLevel' not found"
+  },
+  "EditorToolset.EditorAppToolset.IsPIERunning": {
+    "args": {},
+    "response": "Tool 'EditorToolset.EditorAppToolset.IsPIERunning' not found"
+  },
+  "EditorToolset.LevelToolset.GetCollisionChannels": {
+    "args": {},
+    "response": "Tool 'EditorToolset.LevelToolset.GetCollisionChannels' not found"
+  },
+  "PerfToolset.MemoryToolset.GetProcessMemory": {
+    "args": {},
+    "response": "Tool 'PerfToolset.MemoryToolset.GetProcessMemory' not found"
+  },
+  "NavMeshToolset.NavMeshToolset.ListWorlds": {
+    "args": {},
+    "response": "Tool 'NavMeshToolset.NavMeshToolset.ListWorlds' not found"
+  },
+  "EditorToolset.AssetToolset.FindAssets": {
+    "args": {
+      "filter": {
+        "folderPath": "/Game",
+        "maxResults": 500
+      }
+    },
+    "response": "Tool 'EditorToolset.AssetToolset.FindAssets' not found"
+  },
+  "SceneCaptureToolset.SceneCaptureToolset.ListEditorViewports": {
+    "args": {},
+    "response": "Tool 'SceneCaptureToolset.SceneCaptureToolset.ListEditorViewports' not found"
+  },
+  "PerfToolset.StatsToolset.GetFrameTimings": {
+    "args": {},
+    "response": "Tool 'PerfToolset.StatsToolset.GetFrameTimings' not found"
+  }
+}

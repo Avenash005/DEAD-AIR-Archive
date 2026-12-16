@@ -1,0 +1,169 @@
+{
+  "EditorToolset.LevelToolset.FindActors": {
+    "args": {
+      "filter": {
+        "name": "PlayerStart"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "guid": "d9b7949d-4da1-aed7-cf00-9198fc75d97d",
+          "instanceGuid": "d9b7949d-4da1-aed7-cf00-9198fc75d97d",
+          "parentInstanceGuid": "00000000-0000-0000-0000-000000000000",
+          "nativeClass": {
+            "refPath": "/Script/Engine.PlayerStart"
+          },
+          "class": {
+            "refPath": "/Script/Engine.PlayerStart"
+          },
+          "name": "PlayerStart_0",
+          "label": "PlayerStart",
+          "bounds": {
+            "min": {
+              "x": -40,
+              "y": -80,
+              "z": 210.01261220702872
+            },
+            "max": {
+              "x": 240,
+              "y": 80,
+              "z": 394.0126122070287
+            },
+            "isValid": true
+          },
+          "runtimeGrid": "None",
+          "bIsSpatiallyLoaded": false,
+          "bActorIsEditorOnly": false,
+          "actorPackage": "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/EG/CIZR6W2NYH4Y5P8G67XOU0",
+          "actorPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson:PersistentLevel.PlayerStart_0",
+          "folderPath": "None",
+          "dataLayerAssets": []
+        }
+      ]
+    }
+  },
+  "BlueprintToolsets.BlueprintToolset.GetGraph": {
+    "args": {
+      "blueprint": {
+        "refPath": "/Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.BP_FirstPersonCharacter"
+      },
+      "graphName": "Move"
+    },
+    "response": {
+      "returnValue": {
+        "refPath": "/Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.BP_FirstPersonCharacter:Move"
+      }
+    }
+  },
+  "BlueprintToolsets.BlueprintToolset.ListGraphs": {
+    "args": {
+      "blueprint": {
+        "refPath": "/Game/FirstPerson/Anims/ABP_FP_Copy.ABP_FP_Copy"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "refPath": "/Game/FirstPerson/Anims/ABP_FP_Copy.ABP_FP_Copy:AnimGraph"
+        },
+        {
+          "refPath": "/Game/FirstPerson/Anims/ABP_FP_Copy.ABP_FP_Copy:EventGraph"
+        }
+      ]
+    }
+  },
+  "EditorToolset.AssetToolset.GetDependencies": {
+    "args": {
+      "assetPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+    },
+    "response": {
+      "returnValue": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+        "/Game/FirstPerson/Blueprints/BP_FirstPersonGameMode.BP_FirstPersonGameMode",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/44/E30ITTGIQYU50RQY5Y9XCY.StaticMeshActor_37",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/56/I0F38RE5S8MZ8PNQ5GDDSS.StaticMeshActor_17",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/9C/F5Z2JNQMT747Y7QES5KOP7.StaticMeshActor_18",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/ER/GJUIXEEO8HUV9WZCSZR9GH.StaticMeshActor_8",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/GZ/TTBKQTM7H2HDLWB3T16ZLY.Floor_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/0/QF/0MZRSMWGNM91UYLLVJ3D8E.StaticMeshActor_31",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/1/2T/XLTJQ7V46UNMQF707MQDQK.StaticMeshActor_21",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/1/CC/0JTUNI8VQLSXUN7CSUXHGJ.SkyAtmosphere_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/1/IH/6AC5KKMX2JQTMBRMPI2QXX.StaticMeshActor_63",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/1/TT/AN7EDCE3WNBXY7C6MLPGQH.StaticMeshActor_30",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/1/WL/M7MJFQ0T76JWU6F1Z7YH8J.StaticMeshActor_68",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/1X/SN5R6LIXKDO3W51X1TVUTZ.StaticMeshActor_67",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/EG/CIZR6W2NYH4Y5P8G67XOU0.PlayerStart_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/NN/UPER9K07U6B78EE80PY058.WorldPartitionMiniMap_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/OC/XS0DUOELE7HJY3F9XZSBNV.StaticMeshActor_26",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/2/SP/2T0RTK13XAOOIQD0QTXDQ9.StaticMeshActor_64",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/3/8B/S2VB6OCHYGRYWAD0QGDM9H.StaticMeshActor_16",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/3/BN/PJBVMDVV9BICN8MLKJ849X.StaticMeshActor_15",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/3X/YJ94LSV2G9NAIYZIK96QLE.StaticMeshActor_66",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/6J/NUEDVP0K274K8FKJ6Y0WEX.StaticMeshActor_7",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/8V/Q896X99E5DMTT521YEXM9A.StaticMeshActor_54",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/IJ/E7WQWO4MJ84GWAX8H4UR84.StaticMeshActor_24",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/N3/FQV2FW1I8D4Z06TF38UTCR.StaticMeshActor_43",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/QB/9YXJRQGLS33G0BEH37USBX.StaticMeshActor_44",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/4/XL/U0BAKX7624EKY7QR8W4QDX.StaticMeshActor_42",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/5/TI/UOUH4EXJHIGJNF2D0Y7CPX.StaticMeshActor_57",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/5/UU/1ZY1QFVHRWZSP8YI4VZLMK.StaticMeshActor_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/5/V6/DING1S8EVR2AQW03U1ABGV.StaticMeshActor_55",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/6/6I/29E05UQXOAGP6TCP5CN0BQ.StaticMeshActor_27",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/6/96/JEF6NHSL8XXSCQTOUZMFM6.SkyLight_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/6/I5/5U3R0J6P3EIOET939AGA6V.StaticMeshActor_62",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/6/U8/LL0QNHFPYL403X5YW0FGG6.StaticMeshActor_61",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/7/HV/3VH3D4CLM38OC4F8ICXDVQ.StaticMeshActor_40",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/7/NI/7Z9KFUHGDC33I0LYBUUYUQ.WorldDataLayers",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/2H/HS4VI3UZJT1LNKM6HC7PL2.StaticMeshActor_20",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/7M/FNN1ELJOC3KQT4JN0YDHT6.StaticMeshActor_56",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/I3/0VVXG3S0B4RN6QSHFSGKGX.StaticMeshActor_34",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/KL/17EY7JSE7TF01OWV9LBSC1.StaticMeshActor_19",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/QY/FSMNL3KLM133J5VKZAU0BE.DirectionalLight_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/8/W2/920TYXDM12T8GKK1E0M892.StaticMeshActor_28",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/3M/CN6DASGRPPAPEICARMETU3.StaticMeshActor_38",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/8O/BVYOAIREBMOAK7193TKE2N.StaticMeshActor_9",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/9S/AT66MUZW91DYUD6WM5FH0P.StaticMeshActor_29",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/AC/RFQ7INIHB1Q1JWY7DWYQ5Y.StaticMeshActor_4",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/D2/66RZ3E9MEBJPV125V7SWQ6.StaticMeshActor_11",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/9/LJ/OQX9YN9UJ9NNRX6ERJ3PPZ.StaticMeshActor_23",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/A/2N/XWEBNOYZ7JA5DZOPBGZ71S.StaticMeshActor_32",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/A/HH/BIAWP2Z8HW32809JWMRLU3.StaticMeshActor_45",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/A/J3/JQWZC33CXMXDX87CAIWJ94.StaticMeshActor_10",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/A/U0/N7D7PHGDI2A4EOLD58TA92.StaticMeshActor_36",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/B/TG/2MDU2GF02TMAKTSII7ZI7V.StaticMeshActor_41",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/B/U9/AHG6736Q2Y3SGC1JQONLFJ.StaticMeshActor_39",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/C/0I/0PXPLZ76IWADZO9D6J4VWA.StaticMeshActor_12",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/C/GO/765U52T3ZSF8D2MPGLVRR0.StaticMeshActor_14",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/BL/WB7S47W2IE4F23EZ9SLQ1B.ExponentialHeightFog_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/C7/LHEOZ28EA00LZG55QEAGFH.VolumetricCloud_0",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/IP/FTEAYZDQR9M2KDS0TEPHA0.StaticMeshActor_35",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/LE/5ZDRK6QRB1CF1JSS3HJKPV.StaticMeshActor_22",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/R5/8FN93FIP5FEZUI0RECK61K.StaticMeshActor_6",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/TO/58Y2HCG1B7M6VAJN1E38IS.StaticMeshActor_65",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/V1/DLNCFC4C5RQ8EDPCDYCKHQ.StaticMeshActor_59",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/D/W0/RTEFXSATTAVCPYEQHKNEY1.StaticMeshActor_25",
+        "/Game/__ExternalActors__/FirstPerson/Lvl_FirstPerson/E/P7/9DOH3BZKA2A8C7ZTDWILWC.StaticMeshActor_33",
+        "/Game/__ExternalObjects__/FirstPerson/Lvl_FirstPerson/1/E5/IOQOGT9AJYYZQ06SOLO6RW.ActorFolder_UID_EC96274E-49AF17D4-40ED9AB3-70588C64"
+      ]
+    }
+  },
+  "UMGEditor.WidgetBlueprintEditorSubsystem.ListWidgetBlueprints": {
+    "args": {},
+    "response": "Function \"ListWidgetBlueprints\", input params are required by the function input schema Json, but incoming function input params Json is empty.\nFunction schema Json -\n{\"type\":\"object\",\"properties\":{\"folderPath\":{\"type\":\"string\",\"description\":\"Content folder to search, e.g. \\\"/Game/UI\\\". Searches recursively.\"}},\"required\":[\"folderPath\"],\"additionalProperties\":false}"
+  },
+  "EditorToolset.MaterialInstanceToolset.ListParameters": {
+    "args": {},
+    "response": "Function \"ListParameters\", input params are required by the function input schema Json, but incoming function input params Json is empty.\nFunction schema Json -\n{\"type\":\"object\",\"properties\":{\"material\":{\"type\":\"object\",\"title\":\"/Script/Engine.MaterialInterface\",\"required\":[\"refPath\"],\"properties\":{\"refPath\":{\"type\":\"string\",\"description\":\"The reference stored as a soft path string.\"}},\"description\":\"The Material or MaterialInstance to query.\"}},\"required\":[\"material\"],\"additionalProperties\":false}"
+  },
+  "NiagaraToolsets.NiagaraToolset_System.GetSystemCompileState": {
+    "args": {},
+    "response": "Function \"GetSystemCompileState\", input params are required by the function input schema Json, but incoming function input params Json is empty.\nFunction schema Json -\n{\"type\":\"object\",\"properties\":{\"system\":{\"type\":\"object\",\"title\":\"/Script/Niagara.NiagaraSystem\",\"required\":[\"refPath\"],\"properties\":{\"refPath\":{\"type\":\"string\",\"description\":\"The reference stored as a soft path string.\"}},\"description\":\"The Niagara System to query.\"}},\"required\":[\"system\"],\"additionalProperties\":false}"
+  },
+  "LiveCodingToolset.LiveCodingToolset.IsLiveCodingReady": {
+    "args": {},
+    "response": {
+      "returnValue": false
+    }
+  }
+}

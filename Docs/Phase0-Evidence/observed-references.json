@@ -1,0 +1,50 @@
+{
+  "/Game/Characters/Heroes/Mannequin/Meshes/SKM_Quinn": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD",
+      "/Game/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU"
+    ]
+  },
+  "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+      "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump"
+    ]
+  },
+  "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_02": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02"
+    ]
+  },
+  "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_03": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03"
+    ]
+  },
+  "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_ChargedAttack": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack"
+    ]
+  },
+  "/Game/Characters/Mannequins/Meshes/SKM_Manny": {
+    "from_startup_closure": [],
+    "soft_editor": [
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01",
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02",
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03",
+      "/Game/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack",
+      "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump"
+    ]
+  },
+  "/Game/DemoTemplate/_Core/MI_Intro_Colorway": {
+    "from_startup_closure": [],
+    "hard_game": [
+      "/Game/LevelPrototyping/Interactable/Target/BP_WobbleTarget"
+    ]
+  }
+}

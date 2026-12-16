@@ -1,0 +1,172 @@
+{
+  "after": {
+    "camera": {
+      "fOV": 90,
+      "location": {
+        "x": 161.66725990889168,
+        "y": -1.2959980298410312e-07,
+        "z": 367.76897436125034
+      },
+      "orthoWidth": 512,
+      "projectionMode": "Perspective",
+      "rotation": {
+        "pitch": 2.2821236768992314e-06,
+        "roll": 6.991568783182481e-07,
+        "yaw": 6.96944147387093e-07
+      }
+    },
+    "name": "BP_FirstPersonCharacter0",
+    "source": "PlayerCamera",
+    "sourceActor": {
+      "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson:PersistentLevel.BP_FirstPersonCharacter_C_0"
+    },
+    "sourceDimensions": {
+      "x": 0,
+      "y": 0
+    },
+    "world": {
+      "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+    }
+  },
+  "before": {
+    "camera": {
+      "fOV": 90,
+      "location": {
+        "x": -13.45615375378604,
+        "y": -1.2959980997850817e-07,
+        "z": 367.76897436125034
+      },
+      "orthoWidth": 512,
+      "projectionMode": "Perspective",
+      "rotation": {
+        "pitch": 2.2821236959825593e-06,
+        "roll": 6.991569101237954e-07,
+        "yaw": 6.969441664704218e-07
+      }
+    },
+    "name": "BP_FirstPersonCharacter0",
+    "source": "PlayerCamera",
+    "sourceActor": {
+      "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson:PersistentLevel.BP_FirstPersonCharacter_C_0"
+    },
+    "sourceDimensions": {
+      "x": 0,
+      "y": 0
+    },
+    "world": {
+      "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+    }
+  },
+  "capture": {
+    "height": 370,
+    "image": {
+      "label": "GameViewport",
+      "mimeType": "image/png",
+      "uri": "urn:toolresult:SceneCaptureToolset.SceneCaptureToolset.CaptureGameViewport:828cb0bd-4dc0-160d-96b3-1b840c5f3203:/returnValue/image"
+    },
+    "metadata": {
+      "mode": "",
+      "path": "GameViewport",
+      "requestFrameNumber": 1463,
+      "sourceDimensions": {
+        "x": 0,
+        "y": 0
+      },
+      "viewRectMax": {
+        "x": 0,
+        "y": 0
+      },
+      "viewRectMin": {
+        "x": 0,
+        "y": 0
+      },
+      "viewSource": "",
+      "visualizationSubMode": "",
+      "world": {
+        "bCanCapture": true,
+        "mapPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson",
+        "pIEInstance": 0,
+        "world": {
+          "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldType": "PIE"
+      },
+      "worldTimeSeconds": 3.4783408977091312
+    },
+    "warnings": [],
+    "width": 619
+  },
+  "frames": [
+    {
+      "frameMs": 50.00010299682617,
+      "gameThreadMs": 8.997599601745605,
+      "gpuMs": 6.052999973297119,
+      "renderThreadMs": 6.000699996948242,
+      "rhiThreadMs": 3.84689998626709
+    },
+    {
+      "frameMs": 50,
+      "gameThreadMs": 9.052200317382812,
+      "gpuMs": 8.833999633789062,
+      "renderThreadMs": 9.146499633789062,
+      "rhiThreadMs": 4.554100036621094
+    },
+    {
+      "frameMs": 50.00010299682617,
+      "gameThreadMs": 7.529900074005127,
+      "gpuMs": 8.856100082397461,
+      "renderThreadMs": 7.869900226593018,
+      "rhiThreadMs": 3.4502999782562256
+    },
+    {
+      "frameMs": 50.00010299682617,
+      "gameThreadMs": 6.71019983291626,
+      "gpuMs": 9.325799942016602,
+      "renderThreadMs": 6.093999862670898,
+      "rhiThreadMs": 3.8833999633789062
+    },
+    {
+      "frameMs": 50,
+      "gameThreadMs": 8.786700248718262,
+      "gpuMs": 10.356399536132812,
+      "renderThreadMs": 6.109399795532227,
+      "rhiThreadMs": 3.549099922180176
+    },
+    {
+      "frameMs": 50.00010299682617,
+      "gameThreadMs": 9.155200004577637,
+      "gpuMs": 9.940899848937988,
+      "renderThreadMs": 6.286399841308594,
+      "rhiThreadMs": 3.0889999866485596
+    },
+    {
+      "frameMs": 50,
+      "gameThreadMs": 8.042200088500977,
+      "gpuMs": 9.909700393676758,
+      "renderThreadMs": 6.535799980163574,
+      "rhiThreadMs": 4.296800136566162
+    },
+    {
+      "frameMs": 50.00029754638672,
+      "gameThreadMs": 9.416600227355957,
+      "gpuMs": 10.379899978637695,
+      "renderThreadMs": 7.004799842834473,
+      "rhiThreadMs": 4.141200065612793
+    }
+  ],
+  "horizontal_cm": 175.1234136626777,
+  "input": {
+    "entries": [
+      {
+        "bHasHandler": true,
+        "handledTicks": 8,
+        "heldTicks": 9,
+        "mappedTo": []
+      }
+    ],
+    "pIEInstance": 0,
+    "world": {
+      "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+    }
+  }
+}

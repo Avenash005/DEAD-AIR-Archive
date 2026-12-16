@@ -1,0 +1,93 @@
+{
+  "info": {
+    "height": 370,
+    "image": {
+      "cameraPosition": {
+        "x": -13.456154,
+        "y": 0,
+        "z": 367.768974
+      },
+      "cameraRotation": {
+        "pitch": 2.0000000556550705e-06,
+        "roll": -2.703992219009889e-22,
+        "yaw": 1.0000000278275353e-06
+      },
+      "fOVDegrees": 90,
+      "label": "Level Viewport (Perspective)",
+      "mimeType": "image/png",
+      "uri": "urn:toolresult:SceneCaptureToolset.SceneCaptureToolset.CaptureEditorViewport:a6d1c9e1-42b6-0edc-a0cb-c48184ab5ab9:/returnValue/image"
+    },
+    "metadata": {
+      "camera": {
+        "fOV": 90,
+        "location": {
+          "x": -13.456154,
+          "y": 0,
+          "z": 367.768974
+        },
+        "orthoWidth": 512,
+        "perspectiveNearClipPlane": 5,
+        "projectionMode": "Perspective",
+        "rotation": {
+          "pitch": 2.0000000556550705e-06,
+          "roll": -2.703992219009889e-22,
+          "yaw": 1.0000000278275353e-06
+        }
+      },
+      "mode": "",
+      "path": "EditorViewport",
+      "requestFrameNumber": 383,
+      "sourceDimensions": {
+        "x": 619,
+        "y": 370
+      },
+      "viewRectMax": {
+        "x": 619,
+        "y": 370
+      },
+      "viewRectMin": {
+        "x": 0,
+        "y": 0
+      },
+      "viewSource": "Level Viewport (Perspective)",
+      "visualizationSubMode": "",
+      "world": {
+        "bCanCapture": true,
+        "mapPath": "/Game/FirstPerson/Lvl_FirstPerson",
+        "pIEInstance": -1,
+        "world": {
+          "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldType": "Editor"
+      },
+      "worldTimeSeconds": 3.216695599257946
+    },
+    "warnings": [],
+    "width": 619
+  },
+  "views": [
+    {
+      "assetPath": "",
+      "bIsLastInteracted": true,
+      "bIsVisible": true,
+      "displayName": "Level Viewport (Perspective)",
+      "kind": "LevelEditor",
+      "size": {
+        "x": 619,
+        "y": 370
+      },
+      "viewportId": "9a97223a-4850-74c7-a8a7-09ae82676cf1"
+    }
+  ],
+  "worlds": [
+    {
+      "bCanCapture": true,
+      "mapPath": "/Game/FirstPerson/Lvl_FirstPerson",
+      "pIEInstance": -1,
+      "world": {
+        "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+      },
+      "worldType": "Editor"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "#include <iostream>\nint main() { static_assert(sizeof(void*)==8); std::cout << \"x64 \" << _MSC_FULL_VER << std::endl; }\n",
+  "command": "@echo off\ncall \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\"\nif errorlevel 1 exit /b 1\ncl.exe /nologo /W4 /WX /EHsc /std:c++20 compiler.cpp /Fe:output.exe\nif errorlevel 1 exit /b 2\noutput.exe\n",
+  "stdout": "**********************************************************************\n** Visual Studio 2022 Developer Command Prompt v17.14.45\n** Copyright (c) 2025 Microsoft Corporation\n**********************************************************************\n[vcvarsall.bat] Environment initialized for: 'x64'\ncompiler.cpp\nx64 194435230\n",
+  "exit": 0
+}

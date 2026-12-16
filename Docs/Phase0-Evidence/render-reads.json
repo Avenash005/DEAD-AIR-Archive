@@ -1,0 +1,36 @@
+{
+  "IsPIERunning": {
+    "returnValue": true
+  },
+  "ListWorlds": {
+    "returnValue": [
+      {
+        "world": {
+          "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldType": "Editor",
+        "mapPath": "/Game/FirstPerson/Lvl_FirstPerson",
+        "pIEInstance": -1,
+        "bCanCapture": true
+      },
+      {
+        "world": {
+          "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldType": "PIE",
+        "mapPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson",
+        "pIEInstance": 0,
+        "bCanCapture": true
+      }
+    ]
+  },
+  "GetFrameTimings": {
+    "returnValue": {
+      "frameMs": 50.00019836425781,
+      "gameThreadMs": 9.085700035095215,
+      "renderThreadMs": 7.70959997177124,
+      "rhiThreadMs": 4.093400001525879,
+      "gpuMs": 15.160200119018555
+    }
+  }
+}

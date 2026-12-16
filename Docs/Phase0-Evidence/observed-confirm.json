@@ -1,0 +1,412 @@
+{
+  "AmbientSound": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.AmbientSound_0"
+    },
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "AmbientSound_components": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.AmbientSound_0.AudioComponent0"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.AmbientSound_0.BillboardComponent_0"
+      }
+    ],
+    "tool": "ActorToolset.GetComponents"
+  },
+  "BP_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/BP_Test.BP_Test"
+    },
+    "tool": "BlueprintToolset.Create"
+  },
+  "CameraActor": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.CameraActor_0"
+    },
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "CameraActor_components": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.CameraActor_0.SceneComponent"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.CameraActor_0.CameraComponent"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.CameraActor_0.CameraProxyMeshComponent_0"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.CameraActor_0.DrawFrustumComponent_0"
+      }
+    ],
+    "tool": "ActorToolset.GetComponents"
+  },
+  "DecalActor": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.DecalActor_0"
+    },
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "DecalActor_components": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.DecalActor_0.NewDecalComponent"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.DecalActor_0.ArrowComponent0"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.DecalActor_0.Sprite"
+      }
+    ],
+    "tool": "ActorToolset.GetComponents"
+  },
+  "MI_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/MI_Test.MI_Test"
+    },
+    "tool": "MaterialInstanceToolset.Create"
+  },
+  "M_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/M_Test.M_Test"
+    },
+    "tool": "MaterialToolset.CreateMaterial"
+  },
+  "PointLight": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.PointLight_0"
+    },
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "PointLight_components": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.PointLight_0.LightComponent0"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.PointLight_0.BillboardComponent_0"
+      }
+    ],
+    "tool": "ActorToolset.GetComponents"
+  },
+  "PostProcessVolume": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.PostProcessVolume_0"
+    },
+    "tool": "LevelToolset.AddToSceneFromClass"
+  },
+  "PostProcessVolume_components": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/L_Empty.L_Empty:PersistentLevel.PostProcessVolume_0.BrushComponent0"
+      }
+    ],
+    "tool": "ActorToolset.GetComponents"
+  },
+  "SK_Rig": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/SK_Rig_Skeleton.SK_Rig_Skeleton"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/SK_Rig.SK_Rig"
+      },
+      {
+        "refPath": "/Game/Phase0/confirm/SK_Rig_PhysicsAsset.SK_Rig_PhysicsAsset"
+      }
+    ],
+    "tool": "SkeletalMeshToolset.ImportFile"
+  },
+  "SK_Rig_class": {
+    "result": "SkeletalMesh",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "SM_Block": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/SM_Block.SM_Block"
+      }
+    ],
+    "tool": "StaticMeshToolset.ImportFile"
+  },
+  "SM_Block_class": {
+    "result": "StaticMesh",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "S_Tone": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/S_Tone.S_Tone"
+      }
+    ],
+    "tool": "SoundWaveToolset.ImportFile"
+  },
+  "S_Tone_class": {
+    "result": "SoundWave",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "T_Tile": {
+    "result": [
+      {
+        "refPath": "/Game/Phase0/confirm/T_Tile.T_Tile"
+      }
+    ],
+    "tool": "TextureToolset.ImportFile"
+  },
+  "T_Tile_class": {
+    "result": "Texture2D",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "W_Test": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/W_Test.W_Test"
+    },
+    "tool": "WidgetBlueprintEditorSubsystem.CreateWidgetBlueprint"
+  },
+  "bones": {
+    "result": [
+      "Rig",
+      "Bone"
+    ],
+    "tool": "SkeletalMeshToolset.GetBoneNames"
+  },
+  "collision_check": {
+    "result": "CTF_UseSimpleAndComplex",
+    "tool": "StaticMeshToolset.GetCollisionComplexity"
+  },
+  "collision_write": {
+    "result": null,
+    "tool": "StaticMeshToolset.SetCollisionComplexity"
+  },
+  "compiled": {
+    "result": [],
+    "tool": "BlueprintToolset.CompileBlueprint"
+  },
+  "created": {
+    "result": "/Game/Phase0/confirm/L_Empty",
+    "tool": "LevelToolset.GetCurrentLevel"
+  },
+  "discover": {
+    "result": true,
+    "tool": "AutomationTestToolset.DiscoverTests"
+  },
+  "duplicate": {
+    "result": true,
+    "tool": "AssetToolset.Duplicate"
+  },
+  "duplicate_class": {
+    "result": "World",
+    "tool": "AssetToolset.GetAssetClass"
+  },
+  "empty": {
+    "result": null,
+    "tool": "LevelToolset.CreateLevel"
+  },
+  "event": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/BP_Test.BP_Test:EventGraph.K2Node_CustomEvent_0"
+    },
+    "tool": "BlueprintToolset.AddEvent"
+  },
+  "field": {
+    "result": null,
+    "tool": "BlueprintToolset.AddVariable"
+  },
+  "graph": {
+    "result": {
+      "dsl": "(event `AuditPulse`)\n\n(fn `UserConstructionScript`)\n",
+      "revision": "383da21dc5"
+    },
+    "tool": "BlueprintDslToolset.Read"
+  },
+  "load": {
+    "result": null,
+    "tool": "LevelToolset.LoadLevel"
+  },
+  "map": {
+    "result": "/Game/FirstPerson/Lvl_FirstPerson",
+    "tool": "LevelToolset.GetCurrentLevel"
+  },
+  "move": {
+    "result": null,
+    "tool": "ActorToolset.SetActorTransform"
+  },
+  "moved": {
+    "result": {
+      "rotation": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "scale3D": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "translation": {
+        "x": 100,
+        "y": 200,
+        "z": 300
+      }
+    },
+    "tool": "ActorToolset.GetActorTransform"
+  },
+  "nav": {
+    "result": {
+      "agentNames": [
+        "Default"
+      ],
+      "bBuildingLocked": false,
+      "bGenerateOnlyAroundInvokers": false,
+      "bNavigationDirty": false,
+      "bOctreeLocked": false,
+      "bPreserveTilesOutsideInvokers": false,
+      "buildLockReasons": [],
+      "dataGatheringMode": "Instant",
+      "mainNavData": null,
+      "navSystemClass": {
+        "refPath": "/Script/NavigationSystem.NavigationSystemV1"
+      },
+      "nonDefaultProperties": [],
+      "numDirtyAreas": 0,
+      "numRemainingBuildTasks": 0,
+      "numRunningBuildTasks": 0,
+      "unresolvedProperties": [],
+      "world": {
+        "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+      }
+    },
+    "tool": "NavMeshToolset.GetNavigationSystemInfo"
+  },
+  "parent": {
+    "result": "{\"Parent\":{\"refPath\":\"/Game/Phase0/confirm/M_Test.M_Test\"}}",
+    "tool": "ObjectToolset.GetProperties"
+  },
+  "play": {
+    "result": null,
+    "tool": "EditorAppToolset.StartPIE"
+  },
+  "playing": {
+    "result": true,
+    "tool": "EditorAppToolset.IsPIERunning"
+  },
+  "python": {
+    "result": "4",
+    "tool": "PythonScriptingTools.execute_python"
+  },
+  "root": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/BT_Test.BT_Test:BehaviorTree.BehaviorTreeGraphNode_Root_0"
+    },
+    "tool": "BehaviorTreeToolset.GetRootGraphNode"
+  },
+  "stop": {
+    "result": null,
+    "tool": "EditorAppToolset.StopPIE"
+  },
+  "stopped": {
+    "result": false,
+    "tool": "EditorAppToolset.IsPIERunning"
+  },
+  "switch": {
+    "result": null,
+    "tool": "LevelToolset.LoadLevel"
+  },
+  "tests": {
+    "result": {
+      "returned": 3,
+      "tests": [
+        "AI.ControlRig.PoseAsset.NullControlRig",
+        "AI.ControlRig.PoseAsset.Paste",
+        "AI.ControlRig.PoseAsset.ReplaceControlName"
+      ],
+      "total": 21782
+    },
+    "tool": "AutomationTestToolset.ListTests"
+  },
+  "text": {
+    "result": {
+      "bInherited": false,
+      "bIsVariable": false,
+      "namedSlotHost": null,
+      "parent": null,
+      "slot": null,
+      "uIComponents": [],
+      "widget": {
+        "refPath": "/Game/Phase0/confirm/W_Test.W_Test:WidgetTree.Audit"
+      },
+      "widgetClassPath": {
+        "refPath": "/Script/UMG.TextBlock"
+      },
+      "widgetName": "Audit"
+    },
+    "tool": "WidgetBlueprintEditorSubsystem.CreateAndAddWidget"
+  },
+  "timing": {
+    "result": {
+      "frameMs": 16.666799545288086,
+      "gameThreadMs": 0,
+      "gpuMs": 0,
+      "renderThreadMs": 0,
+      "rhiThreadMs": 0
+    },
+    "tool": "StatsToolset.GetFrameTimings"
+  },
+  "tree": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/BT_Test.BT_Test"
+    },
+    "tool": "BehaviorTreeToolset.CreateBehaviorTree"
+  },
+  "triangles": {
+    "result": 12,
+    "tool": "StaticMeshToolset.GetTriangleCount"
+  },
+  "variables": {
+    "result": [
+      {
+        "bWritable": true,
+        "name": "AuditCount"
+      }
+    ],
+    "tool": "BlueprintToolset.ListVariables"
+  },
+  "widget_compiled": {
+    "result": true,
+    "tool": "WidgetBlueprintEditorSubsystem.CompileWidgetBlueprint"
+  },
+  "worlds": {
+    "result": [
+      {
+        "bHasNavigationSystem": true,
+        "bIsAuthority": true,
+        "navDataCount": 0,
+        "netMode": "NM_Standalone",
+        "playerCount": 1,
+        "world": {
+          "refPath": "/Game/FirstPerson/UEDPIE_0_Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldName": "Lvl_FirstPerson",
+        "worldType": "PIE"
+      },
+      {
+        "bHasNavigationSystem": true,
+        "bIsAuthority": false,
+        "navDataCount": 0,
+        "netMode": "NM_Standalone",
+        "playerCount": 0,
+        "world": {
+          "refPath": "/Game/FirstPerson/Lvl_FirstPerson.Lvl_FirstPerson"
+        },
+        "worldName": "Lvl_FirstPerson",
+        "worldType": "Editor"
+      }
+    ],
+    "tool": "NavMeshToolset.ListWorlds"
+  }
+}

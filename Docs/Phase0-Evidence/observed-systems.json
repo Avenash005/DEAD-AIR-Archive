@@ -1,0 +1,263 @@
+{
+  "compile": {
+    "result": {
+      "aggregateStatus": "Unknown",
+      "bHasErrors": false,
+      "bHasWarnings": false,
+      "bIsCompiling": false,
+      "bIsStale": false,
+      "scripts": [
+        {
+          "compileEvents": [],
+          "emitterName": "None",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::SystemSpawnScript"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "None",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::SystemUpdateScript"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Glow_Base",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Glow_Base",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Bands",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Bands",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Spores",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Spores",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+        },
+        {
+          "compileEvents": [],
+          "emitterName": "Spores",
+          "errorSummary": "",
+          "lastCompileStatus": "Unknown",
+          "scriptName": "ENiagaraScriptUsage::ParticleGPUComputeScript"
+        }
+      ]
+    },
+    "tool": "NiagaraToolset_System.GetSystemCompileState"
+  },
+  "end": {
+    "result": 72,
+    "tool": "MovieSceneSequenceExtensions.GetPlaybackEnd"
+  },
+  "fps": {
+    "result": null,
+    "tool": "MovieSceneSequenceExtensions.SetDisplayRate"
+  },
+  "fps_check": {
+    "result": {
+      "denominator": 1,
+      "numerator": 24
+    },
+    "tool": "MovieSceneSequenceExtensions.GetDisplayRate"
+  },
+  "niagara": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/NS_Test.NS_Test"
+    },
+    "tool": "NiagaraToolset_System.CreateNiagaraSystem"
+  },
+  "pcg": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/PCG_Test.PCG_Test"
+    },
+    "tool": "PCGToolset.CreateGraph"
+  },
+  "pcg_check": {
+    "result": {
+      "description": "",
+      "edges": [],
+      "name": "PCG_Test",
+      "nodes": [
+        {
+          "bEnabled": true,
+          "comment": "",
+          "name": "DefaultInputNode",
+          "nodeType": "Input Node",
+          "paramOverrides": {
+            "pins": [
+              {
+                "allowedTypes": {
+                  "customSubtype": -1,
+                  "ids": [
+                    {
+                      "struct": {
+                        "refPath": "/Script/PCG.PCGDataTypeInfoSpatial"
+                      }
+                    }
+                  ]
+                },
+                "bAllowEditMultipleConnections": true,
+                "bAllowEditMultipleData": true,
+                "bAllowMultipleConnections": true,
+                "bAllowMultipleData": true,
+                "bInvisiblePin": false,
+                "label": "In",
+                "pinStatus": "Advanced",
+                "tooltip": "Default input pin.",
+                "usage": "Normal"
+              }
+            ]
+          },
+          "path": "/Game/Phase0/confirm/PCG_Test.PCG_Test:DefaultInputNode",
+          "position": "(0, 0)",
+          "title": "Input Node"
+        },
+        {
+          "bEnabled": true,
+          "comment": "",
+          "name": "DefaultOutputNode",
+          "nodeType": "Output Node",
+          "paramOverrides": {
+            "pins": [
+              {
+                "allowedTypes": {
+                  "customSubtype": -1,
+                  "ids": [
+                    {
+                      "struct": {
+                        "refPath": "/Script/PCG.PCGDataTypeInfo"
+                      }
+                    }
+                  ]
+                },
+                "bAllowEditMultipleConnections": true,
+                "bAllowEditMultipleData": true,
+                "bAllowMultipleConnections": true,
+                "bAllowMultipleData": true,
+                "bInvisiblePin": false,
+                "label": "Out",
+                "pinStatus": "Advanced",
+                "tooltip": "",
+                "usage": "Normal"
+              }
+            ]
+          },
+          "path": "/Game/Phase0/confirm/PCG_Test.PCG_Test:DefaultOutputNode",
+          "position": "(200, 0)",
+          "title": "Output Node"
+        }
+      ]
+    },
+    "tool": "PCGToolset.GetGraphStructure"
+  },
+  "range": {
+    "result": null,
+    "tool": "MovieSceneSequenceExtensions.SetPlaybackRange"
+  },
+  "sequence": {
+    "result": {
+      "refPath": "/Game/Phase0/confirm/LS_Test.LS_Test"
+    },
+    "tool": "LevelSequenceEditorBlueprintLibrary.CreateLevelSequence"
+  },
+  "start": {
+    "result": 0,
+    "tool": "MovieSceneSequenceExtensions.GetPlaybackStart"
+  },
+  "summary": {
+    "result": {
+      "emitters": [
+        {
+          "bEnabled": true,
+          "emitterName": "Glow_Base",
+          "rendererClasses": [
+            {
+              "refPath": "/Script/Niagara.NiagaraSpriteRendererProperties"
+            },
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "simTarget": "CPUSim"
+        },
+        {
+          "bEnabled": true,
+          "emitterName": "Bands",
+          "rendererClasses": [
+            {
+              "refPath": "/Script/Niagara.NiagaraSpriteRendererProperties"
+            },
+            {
+              "refPath": "/Script/Niagara.NiagaraMeshRendererProperties"
+            }
+          ],
+          "simTarget": "CPUSim"
+        },
+        {
+          "bEnabled": true,
+          "emitterName": "Spores",
+          "rendererClasses": [
+            {
+              "refPath": "/Script/Niagara.NiagaraSpriteRendererProperties"
+            }
+          ],
+          "simTarget": "GPUComputeSim"
+        }
+      ],
+      "systemName": "NS_Test",
+      "userVariables": [
+        {
+          "defaultValue": {
+            "struct": {
+              "refPath": "/Script/CoreUObject.LinearColor"
+            },
+            "value": {
+              "a": 2,
+              "b": 1,
+              "g": 0.4305257797241211,
+              "r": 0.125
+            }
+          },
+          "description": "",
+          "name": "User.Color",
+          "type": {
+            "bIsStatic": false,
+            "classStructOrEnum": {
+              "refPath": "/Script/CoreUObject.LinearColor"
+            }
+          }
+        }
+      ]
+    },
+    "tool": "NiagaraToolset_System.GetSystemSummary"
+  }
+}

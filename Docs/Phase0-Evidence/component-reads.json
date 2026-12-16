@@ -1,0 +1,17 @@
+{
+  "CameraActor": {
+    "returnValue": "{\"fieldOfView\":75}"
+  },
+  "PointLight": {
+    "returnValue": "{\"castShadows\":false,\"intensity\":1234}"
+  },
+  "DecalActor": {
+    "returnValue": "{\"decalSize\":{\"x\":10,\"y\":15,\"z\":30}}"
+  },
+  "AmbientSound": {
+    "returnValue": "{\"bAllowSpatialization\":true,\"sound\":{\"refPath\":\"/Game/Phase0/confirm/S_Tone.S_Tone\"}}"
+  },
+  "PostProcessVolume": {
+    "returnValue": "{\"bUnbound\":true,\"blendWeight\":0.60000002384185791}"
+  }
+}

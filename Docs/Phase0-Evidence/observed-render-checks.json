@@ -1,0 +1,150 @@
+{
+  "duplicate": {
+    "aggregateStatus": "UpToDate",
+    "bHasErrors": false,
+    "bHasWarnings": false,
+    "bIsCompiling": false,
+    "bIsStale": false,
+    "scripts": [
+      {
+        "compileEvents": [],
+        "emitterName": "None",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::SystemSpawnScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "None",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::SystemUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Glow_Base",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Glow_Base",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Bands",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Bands",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleGPUComputeScript"
+      }
+    ]
+  },
+  "template": {
+    "aggregateStatus": "UpToDate",
+    "bHasErrors": false,
+    "bHasWarnings": false,
+    "bIsCompiling": false,
+    "bIsStale": false,
+    "scripts": [
+      {
+        "compileEvents": [],
+        "emitterName": "None",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::SystemSpawnScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "None",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::SystemUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Glow_Base",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Glow_Base",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Bands",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Bands",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleSpawnScriptInterpolated"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleUpdateScript"
+      },
+      {
+        "compileEvents": [],
+        "emitterName": "Spores",
+        "errorSummary": "",
+        "lastCompileStatus": "UpToDate",
+        "scriptName": "ENiagaraScriptUsage::ParticleGPUComputeScript"
+      }
+    ]
+  },
+  "texture": {
+    "x": 512,
+    "y": 512
+  }
+}

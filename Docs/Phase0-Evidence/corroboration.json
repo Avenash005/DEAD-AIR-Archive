@@ -1,0 +1,217 @@
+{
+  "EditorToolset.LevelToolset.GetCurrentLevel": {
+    "args": {},
+    "response": {
+      "returnValue": "/Game/Phase0/audit/L_Empty"
+    }
+  },
+  "EditorToolset.EditorAppToolset.IsPIERunning": {
+    "args": {},
+    "response": {
+      "returnValue": false
+    }
+  },
+  "EditorToolset.ActorToolset.GetActorTransform": {
+    "args": {
+      "actor": {
+        "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.CameraActor_0"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "translation": {
+          "x": 100,
+          "y": 200,
+          "z": 300
+        },
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    }
+  },
+  "EditorToolset.StaticMeshToolset.GetTriangleCount": {
+    "args": {
+      "mesh": {
+        "refPath": "/Game/Phase0/audit/SM_Block.SM_Block"
+      }
+    },
+    "response": {
+      "returnValue": 12
+    }
+  },
+  "EditorToolset.SkeletalMeshToolset.GetBoneNames": {
+    "args": {
+      "mesh": {
+        "refPath": "/Game/Phase0/audit/SK_Rig.SK_Rig"
+      }
+    },
+    "response": {
+      "returnValue": [
+        "Rig",
+        "Bone"
+      ]
+    }
+  },
+  "EditorToolset.StaticMeshToolset.GetCollisionComplexity": {
+    "args": {
+      "mesh": {
+        "refPath": "/Game/Phase0/audit/SM_Block.SM_Block"
+      }
+    },
+    "response": {
+      "returnValue": "CTF_UseSimpleAndComplex"
+    }
+  },
+  "BlueprintToolsets.BlueprintToolset.ListVariables": {
+    "args": {
+      "blueprint": {
+        "refPath": "/Game/Phase0/audit/BP_Test.BP_Test"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "name": "AuditCount",
+          "bWritable": true
+        }
+      ]
+    }
+  },
+  "EditorToolset.AssetToolset.GetAssetClass": {
+    "args": {
+      "assetPath": "/Game/Phase0/audit/L_Copy"
+    },
+    "response": {
+      "returnValue": "World"
+    }
+  },
+  "AIModuleToolset.BehaviorTreeToolset.GetRootGraphNode": {
+    "args": {
+      "behaviorTree": {
+        "refPath": "/Game/Phase0/audit/BT_Test.BT_Test"
+      }
+    },
+    "response": {
+      "returnValue": {
+        "refPath": "/Game/Phase0/audit/BT_Test.BT_Test:BehaviorTree.BehaviorTreeGraphNode_Root_0"
+      }
+    }
+  },
+  "EditorToolset.ActorToolset.GetComponents": {
+    "args": {
+      "actor": {
+        "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.PointLight_0"
+      }
+    },
+    "response": {
+      "returnValue": [
+        {
+          "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.PointLight_0.LightComponent0"
+        },
+        {
+          "refPath": "/Game/Phase0/audit/L_Empty.L_Empty:PersistentLevel.PointLight_0.BillboardComponent_0"
+        }
+      ]
+    }
+  },
+  "ToolsetRegistry.AgentSkillToolset.ListSkills": {
+    "args": {},
+    "response": {
+      "returnValue": {
+        "/Script/ChaosClothAssetToolset.ChaosClothAssetConversionSkill": "Convert a legacy UClothingAssetCommon on a SkeletalMesh into a new UChaosClothAsset, then bind it to skeletal mesh sections.",
+        "/Script/DataflowAgent.DataflowGraphEditingSkill": "Creating or editing a Dataflow graph, or creating a Dataflow-hosting asset from a template (cloth, geometry collection, flesh, groom).",
+        "/Script/MutableAgentSkills.MutableGraphEditingSkill": "Creating, deleting or editing a Mutable Customizable Object (CO) and its graph: nodes, pins, parameters, UV layouts, child objects and compilation; Macro Libraries; and instances: setting their parameters, updating and baking them.",
+        "/Script/PCGToolset.PCGSkill": "Guide PCG runtime setup, validation, performance and debugging, and handle requests to edit generated output. Other offline/editor-only authoring is not yet covered.",
+        "/Script/PCGToolset.PCGRuntimeGenerationSetupSkill": "Inspect a level, identify the intended PCG targets and choose a runtime generation setup.",
+        "/Script/PCGToolset.PCGLandscapeGrassSetupSkill": "Build Landscape runtime grass with texture inputs, GPU points and primitive-table mesh spawning.",
+        "/Script/PCGToolset.PCGMeshTerrainGrassSetupSkill": "Build MeshTerrain runtime grass with GPU surface sampling, HLSL filtering and primitive-table mesh spawning.",
+        "/Script/PCGToolset.PCGRuntimeGenerationValidationSkill": "Validate existing runtime PCG setups, including manually authored graphs, and recommend configuration fixes.",
+        "/Script/PCGToolset.PCGLandscapeGrassValidationSkill": "Validate Landscape grass grid alignment, vertical bounds, density and GPU configuration.",
+        "/Script/PCGToolset.PCGMeshTerrainGrassValidationSkill": "Validate MeshTerrain grass generation range, terrain sections and channels, GPU sampling, mesh selection and cell coverage.",
+        "/Script/PCGToolset.PCGRuntimeGenerationLowEndDevicesSkill": "Configure runtime PCG for handheld and mobile memory, sampler and shader limits.",
+        "/Script/PCGToolset.PCGPerformanceSkill": "Profile PCG costs by grid, reduce repeated bounded work and minimize CPU/GPU transfers.",
+        "/Script/PCGToolset.PCGInspectDebugSkill": "Inspect PCG execution data and diagnose results through targeted queries or output-data logging.",
+        "/Script/PCGToolset.PCGManualEditSkill": "Recognize PCG-generated actors and instances, explain why direct edits to them are lost on regeneration, and direct persistent changes to manual edits or graph changes.",
+        "/PCGToolset/Skills/Skill_PCGGraphGeneration.Skill_PCGGraphGeneration_C": "Foundation skill for all PCG graph work, used for generating, editing, and using Procedural Content Generation (PCG) graphs. Use this skill whenever a task involves repeating patterns, rules, or batch operations on content in the level \u2014 such as scattering vegetation, generating roads, or populating any area following a definable system. PCG is NOT the right tool for one-off, unique placements that follow no repeatable rule. Beyond content generation, PCG is also the preferred tool for any spatial computation or organization task (distances, area subdivision, shape operations, point filtering) \u2014 its primitive nodes handle these operations natively and far more efficiently than reasoning about them manually.",
+        "/Script/SceneCaptureToolset.SceneCaptureDiagnosticsSkill": "Use when capturing scene screenshots or diagnostic views, comparing rendered appearance, or investigating lighting, materials, depth/normals, geometry/LOD, shadows, or overdraw. Covers editor, PIE and cooked scenes: choosing framebuffer versus offscreen capture, selecting cameras and modes, and troubleshooting blank or misleading captures. Not for editor UI screenshots or measuring GPU timings.",
+        "/TextureGraphToolset/Python/texturegraph_skills/texturegraph_authoring_PY.TextureGraphAuthoringSkill": "Creating, editing, wiring, baking, or inspecting a TextureGraph asset: the\nnon-obvious pin, connection, and node behaviors that cause silent failures.",
+        "/SlateInspectorToolset/Python/slate_inspector_toolset/skills/input_simulation_PY.SlateInspectorInputSimulationSkill": "Explains when to use the Slate Inspector toolset's composite input tools (Click, PressKey)\nand when the split press and release tools (MouseDown/MouseUp, KeyDown/KeyUp) are appropriate.\nApply this skill whenever simulating or testing UI input through the Slate Inspector toolset.",
+        "/WidgetStaticAnalysisToolset/Python/widget_static_analysis_toolset/skills/generate_widget_description_document_PY.GenerateWidgetDescriptionDocumentSkill": "Produce one self-contained description document of a UMG Widget Blueprint -- tree,\nproperties, bindings, view models, and property-override chains, with every composed\nchild widget expanded inline. Apply when asked to fully document or describe a widget.",
+        "/NiagaraToolsets/Python/skills/blueprint_interop_PY.NiagaraBlueprintInteropSkill": "Covers driving Niagara Systems from Blueprint at runtime -- spawn-mechanism choice, parameter binding, and pooling and lifetime.",
+        "/NiagaraToolsets/Python/skills/cleanup_PY.NiagaraCleanupSkill": "Covers inspecting a Niagara System for cleanup candidates -- orphaned modules, unused User Parameters, and leftover state after modifications -- and presenting them to the user before removal.",
+        "/NiagaraToolsets/Python/skills/custom_hlsl_PY.NiagaraCustomHLSLSkill": "Covers writing inline HLSL expressions in Niagara dynamic inputs -- single-rvalue syntax, CPU VM and GPU intrinsic compatibility, and Particle/Emitter/System scope rules.",
+        "/NiagaraToolsets/Python/skills/fundamentals_PY.NiagaraFundamentalsSkill": "Load first for any task authoring or editing a Niagara system: sim target, stack ordering, parameter namespaces, coordinate spaces, and materials.",
+        "/NiagaraToolsets/Python/skills/level_placement_PY.NiagaraLevelPlacementSkill": "Placing or spawning a gameplay VFX in a level -- smoke, fire, explosion, spark, trail, muzzle flash, impact. Searches for an existing asset and confirms with the user before placing.",
+        "/NiagaraToolsets/Python/skills/optimization_PY.NiagaraOptimizationSkill": "Reducing the CPU or GPU cost of a Niagara effect: too many emitters, wrong sim target, bounds, scalability and Effect Types, or pooling. Load when an effect is too expensive.",
+        "/NiagaraToolsets/Python/skills/renderers_PY.NiagaraRenderersSkill": "Choosing or configuring a Niagara renderer -- Sprite, Mesh, Ribbon, Light, Decal, or Component -- including source mode, visibility tags, and materials that fail silently.",
+        "/MVVMToolset/Python/mvvm_toolset/skills/widget_binding_PY.MVVMWidgetBindingSkill": "How to get ViewModel data into a UMG widget (or widget input back into a ViewModel). Apply whenever a widget should display, format,\nor react to ViewModel state, including when the value needs a cast, condition, or formatting first.",
+        "/MovieRenderPipelineToolset/Python/movie_render_pipeline_toolset/skills/movie_render_graph_PY.MovieRenderGraphSkill": "Movie Render Graph (MRG): inspect and author graphs, render layers,\ncollections, modifiers, graph variables, and evaluated settings with Python.",
+        "/MovieRenderPipelineToolset/Python/movie_render_pipeline_toolset/skills/movie_render_queue_PY.MovieRenderQueueSkill": "Movie Render Queue (MRQ): manage queue assets, jobs, shots, presets,\noutput settings, rendering, and Quick Render with Python.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/fundamentals_PY.MetaSoundFundamentalsSkill": "Load first for any task authoring, inspecting, or editing a MetaSound: builder and pin identity, preset limits, discovery discipline, and what the other MetaSound skills cover.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/workflows_PY.MetaSoundWorkflowsSkill": "Choosing between authoring a MetaSound from scratch, presetting one, inspecting one, or editing one in place -- and why building from an attached asset silently forks a duplicate.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/trigger_topology_PY.MetaSoundTriggerTopologySkill": "Wiring MetaSound triggers: breaking feedback cycles, a source's start and finish lifecycle, merging several triggers into one input, and graph variable chain pins.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/paged_graphs_PY.MetaSoundPagedGraphsSkill": "Default and Mobile pages on one MetaSound: how paging scopes every edit, diffing two pages, adding a Mobile variant, and per-page input defaults.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/recipes_PY.MetaSoundRecipesSkill": "Named multi-node MetaSound patterns worth reusing, such as random one-shot layers fired at randomised intervals over a looping ambient bed.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/performance_PY.MetaSoundPerformanceSkill": "Ship-readiness for a MetaSound: wave player counts, subgraph nesting, paging to scale for mobile, channel formats, and pre-submit cleanup. Load when auditing or optimising an asset.",
+        "/MetaSoundToolset/Python/metasound_toolset/skills/presets_PY.MetaSoundPresetSkill": "Making and retuning MetaSound presets: find a MetaSound, make a preset of it, change its input defaults, save. Use when the user wants a variation of an existing sound rather than a new graph.",
+        "/EditorToolset/Python/editor_toolset/skills/analyze_widget_navigation_PY.AnalyzeWidgetNavigationSkill": "Explain how focus and navigation move through a UMG widget or C++ UUserWidget,\nas a Mermaid flow diagram plus narrative. Triggers on: focus order, what gets focus\nfirst, why does the controller go to the wrong widget.",
+        "/EditorToolset/Python/editor_toolset/skills/blueprint_basics_PY.BlueprintBasicsSkill": "Provides guidance on creating and editing Blueprints in Unreal Engine.\nApply this skill whenever creating, modifying, or reviewing Blueprint assets.",
+        "/EditorToolset/Python/editor_toolset/skills/create_editor_utility_widget_PY.CreateEditorUtilityWidgetSkill": "Create an Editor Utility Widget (EUW), an editor-only Blueprint used to build\ndockable editor tool panels. Triggers on: create an editor utility widget, make an EUW.",
+        "/EditorToolset/Python/editor_toolset/skills/debug_runtime_ui_bug_PY.DebugRuntimeUIBugSkill": "Debug a runtime UI bug from a ticket or repro steps: reproduce it in PIE, classify it (missing, layout,\nstale, wrong content, focus/gamepad, timing, duplicate, softlock, z-order), gather live evidence and explain\nthe root cause and the fix. Triggers on: UI bug, widget not showing, focus lost, UI not updating, softlock.",
+        "/EditorToolset/Python/editor_toolset/skills/default_outdoor_lighting_PY.DefaultOutdoorLightingSkill": "Skill that is dedicated at adjusting the default outdoor lighting setup in Unreal.\nApply this skill whenever setting up or modifying outdoor lighting (sun, sky, clouds,\nfog, exposure).",
+        "/EditorToolset/Python/editor_toolset/skills/diffing_PY.DiffingSkill": "Provides guidance on diffing in the editor \u2014 assets, actors, and prior\nsource-control revisions. Apply this skill whenever diffing.",
+        "/EditorToolset/Python/editor_toolset/skills/material_basics_PY.MaterialBasicsSkill": "Provides guidance on working with Materials and MaterialInstances in Unreal Engine.\nApply this skill whenever creating, modifying, or choosing between Material assets.",
+        "/EditorToolset/Python/editor_toolset/skills/placing_actors_PY.PlacingActorsSkill": "Provides guidance on placing actors in a level, including when to snap\nthem to the ground. Apply this skill whenever spawning/adding actors.",
+        "/EditorToolset/Python/editor_toolset/skills/source_control_PY.SourceControlSkill": "Source-control work in the editor: status queries, revision history, and\nloading prior revisions of assets or OFPA actors.",
+        "/EditorToolset/Python/editor_toolset/skills/umg_basics_PY.UMGBasicsSkill": "Provides guidance on creating and editing UMG Widget Blueprints in Unreal Engine.\nApply this skill whenever building or modifying widget trees, slots, or UI components.",
+        "/EditorToolset/Python/editor_toolset/skills/unreal_skill_best_practices_PY.UnrealSkillBestPracticesSkill": "Authoring, updating, or reviewing an Unreal Agent Skill, including how to write its\ndescription and instructions.",
+        "/EditorToolset/Python/editor_toolset/skills/widget_animation_PY.WidgetAnimationSkill": "Create, list, or edit animations on a UMG Widget Blueprint -- fades, color,\nrender transform, margin, or material parameters driven by a Sequencer track.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/director_PY.SequencerDirectorSkill": "Use this skill for authoring a LevelSequence's Director Blueprint:\nevent endpoints (Event tracks) so events fire, resolver functions for\nReplaceable/Spawnable DirectorBlueprintBinding so bindings resolve to\na runtime actor (e.g. player pawn), or driving low-level node graph\nauthoring on the Director Blueprint.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_anim_tools_PY.SequencerAnimToolsSkill": "Use this skill for motion trails (show, pin actors/controls/sockets,\ntrail space and offset, display settings), Time Posing (offset animation\nover a window with falloff) and transforming actors about a pivot in\nSequencer.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_bindings_PY.SequencerBindingsSkill": "Sequencer binding types - possessable, spawnable, custom, replaceable:\nconverting, tagging, finding, runtime rebinding of preview actors to gameplay,\nand Dynamic Binding.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_camera_PY.SequencerCameraSkill": "Use this skill for Sequencer cameras: creating cameras, camera cuts,\nanimating camera movement, depth of field, and camera shakes.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_control_rig_PY.SequencerControlRigSkill": "Use this skill for Control Rig in Sequencer: adding CR tracks,\nsetting control values, space switching, masking, layering, tweening,\nsnapping, anim-layer management, FBX I/O.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_core_PY.SequencerCoreSkill": "Starting point for any Sequencer-backed animation - Level Sequences, UMG\nWidget Animations, other UMovieSceneSequences. For UMG Widget Animation also\nuse UMG animation guidance.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_gameplay_PY.SequencerGameplaySkill": "Gameplay integration for Sequencer: event tracks that fire Blueprint logic,\ntriggering sequences from gameplay, blending cinematic and AnimBP animation,\nand runtime conditions.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_import_export_PY.SequencerImportExportSkill": "Use this skill for FBX import/export of Sequencer animation,\nexporting Sequencer animation to AnimSequence assets, and querying\nAnimSequence <-> LevelSequence links.",
+        "/AnimationAssistantToolset/Python/animation_toolset/skills/sequencer_keyframing_PY.SequencerKeyframingSkill": "Keyframing on any Sequencer section (Level Sequence, UMG Widget Animation,\nor other UMovieSceneSequence): keys, defaults, interpolation, and the Curve Editor.",
+        "/PCGToolset/Skills/Skill_InstantLevelOperations.Skill_InstantLevelOperations_C": "Use for quick, fire-and-forget batch operations: spatial placement of actors, actor transforms, or batch assets creation, spline shape or lines directly in the level. No graph authoring required \u2014 results appear immediately. Use this before reaching for a full PCG graph when the task is self-contained.",
+        "/PCGToolset/Skills/Skill_PCGAssetZoo.Skill_PCGAssetZoo_C": "Skill for setting up an asset zoo (asset line-up) \u2014 a world-building workflow that places and organizes a curated set of assets in the level for environment artists to inspect, compare, and evaluate assets side by side. This skill is specifically using PCG graph template \"Asset_grid_with_Frame\"",
+        "/PCGToolset/Skills/Skill_PCGBiomeCore.Skill_PCGBiomeCore_C": "Skill for creating and configuring PCG BiomeCore biome systems, including BiomeDefinition, BiomeAsset, BiomeGenerator, BiomeFilter assets, and world actor placement, using the PCGBiomeCore plugin conventions.",
+        "/PCGToolset/Skills/Skill_PCGBiomeCoreRefinement.Skill_PCGBiomeCoreRefinement_C": "Structured debug checklist for diagnosing PCGBiomeCore silent failures \u2014 no assets spawning, zero points, or partial generation. Distilled from live debugging sessions against verified plugin internals.",
+        "/PCGToolset/Skills/Skill_PCGInstancingOnMeshActor.Skill_PCGInstancingOnMeshActor_C": "Instancing on Mesh Actors also called greeble effect. This skill is a more advanced workflow, and a guide to use the Scatter_points_onto_Mesh_Actor PCG graph template and should be used only when specifically called by the user. For regular PCG operations refer to other available PCG skills. ",
+        "/PCGToolset/Skills/Skill_PCGMeshPartition.Skill_PCGMeshPartition_C": "Skill for reading and writing PCG-driven 3D terrain (MeshPartition) \u2014 a geometry-based replacement for heightmap landscapes. Use when working with PriorityLayers, WeightChannels, or PCG graphs that deform or sample terrain topology.",
+        "/PCGToolset/Skills/Skill_PCGShapeGrammarDefinition.Skill_PCGShapeGrammarDefinition_C": "Skill for generating, editing and using the Shape Grammar Framework \u2014 PCG-driven procedural layout generation along splines using ShapeGrammarDefinition, Rule, and Module assets.",
+        "/Skills/PCG/debug-inspection": "Gather PCG configuration, execution-source and node-data evidence, including partitioned GPU generation.",
+        "/Skills/PCG/manual-edit": "Recognize PCG-generated actors and instances, explain why direct edits to them are lost on regeneration, and direct persistent changes to manual edits or graph changes instead.",
+        "/Skills/PCG/performance": "Use pcg.LogProfilingData to analyze PCG execution costs by source and grid, reduce repeated work and minimize CPU/GPU transfers.",
+        "/Skills/PCG/runtime-generation-setup/landscape": "Build a Landscape runtime grass graph using height/grass textures, GPU point generation and primitive-table mesh spawning.",
+        "/Skills/PCG/runtime-generation-setup/meshterrain": "Set up PCG runtime grass on MeshTerrain.",
+        "/Skills/PCG/runtime-generation-setup": "Inspect a level, identify what PCG should apply to, and choose a setup for the requested output.",
+        "/Skills/PCG/runtime-generation-validation/landscape": "Validate Landscape runtime grass coverage, PCG grid scale and offset, density, texture inputs and mesh selection.",
+        "/Skills/PCG/runtime-generation-validation/meshterrain": "Validate an existing PCG runtime grass setup on MeshTerrain.",
+        "/Skills/PCG/runtime-generation-validation": "Validate an existing runtime PCG setup, whether created manually or through these skills; identify issues and recommend configuration fixes.",
+        "/Skills/PCG/runtime-generation/low-end-devices": "Configure PCG runtime generation for handheld and mobile devices with limited memory, sampler budgets and shader capabilities.",
+        "/Skills/PCG": "Guide PCG runtime generation setup, validation, performance and debugging, and handle requests to edit generated output. Other offline/editor-only authoring workflows are not yet covered.",
+        "/Skills/Engine/unreal-build-diagnosis": "Build Unreal Engine 5.9 C++ (engine, programs, projects and plugins) with the cheapest check that decides, and diagnose compile, link and UnrealBuildTool failures. Use when asked to build, compile or check a C++ or .Build.cs change, when a build fails, is slow, rebuilds everything, or cannot find a module, plugin or SDK.",
+        "/Skills/Engine/unreal-headless-run": "Run the Unreal Engine 5.9 editor, a commandlet, a Python script, the game (-game) or a packaged build unattended and read the outcome reliably. Use when asked to run, boot, smoke-test or automate Unreal without a person watching, when a run hangs, shows a dialog or exits 0 without doing anything, or when you need its exit code, result file or markers.",
+        "/Skills/Engine/unreal-log-triage": "Find the real cause in an Unreal Engine 5.9 log, crash or failed run without reading 100,000 lines. Use when a build, cook, editor, commandlet or game run failed, crashed, hung or \"worked but did nothing\", when asked what went wrong in a log, or when comparing a bad run with a good one.",
+        "/Skills/Engine/unreal-trim/code": "Remove code an Unreal 5.9 game does not need from its exe or wasm - unused plugins and modules, Build.cs edges, target features, cold-code size optimisation, static destructors, the UHT reflection strip, engine feature gates and unused game features - with the checks that keep the game booting. Use after measuring code by module and plugin. Triggers on phrases such as \"remove unused plugins\", \"strip modules\", \"smaller exe\", \"smaller wasm\", \"code size\", \"disable engine plugins\".",
+        "/Skills/Engine/unreal-trim/content": "Cut an Unreal 5.9 game's cooked content to what it uses - cook scope, the exact used set from the asset read logger, never-read cuts with keep rules, redirects and stubs, and per-class levers for textures, meshes, audio, animation, effects, UI and fonts, data files and the map - with the run coverage each needs. Use after measuring content by class, folder and package. Triggers on phrases such as \"cook less content\", \"remove unused assets\", \"smaller textures\", \"audio size\", \"what does the game actually load\".",
+        "/Skills/Engine/unreal-trim/delivery": "Make an Unreal 5.9 build's bytes cheaper to deliver - container compression level, codec and padding, web transport (Brotli siblings, cache lists, raw vs compressed containers), chunking so only what play needs downloads first (late chunks, optional top mips, pack layout), and store behaviour - with the boot-time gates each needs. Use once the obvious cuts are made, or when the goal is bytes before play. Triggers on phrases such as \"faster first play\", \"bytes before play\", \"Brotli\", \"late chunks\", \"compression level\", \"patch size\".",
+        "/Skills/Engine/unreal-trim/measure": "Measure an Unreal 5.9 build on the yardstick the player downloads and attribute every byte to files, IoStore containers (chunk type, class, folder, package), pak entries, shader code, code by module and plugin (exe or wasm), and what loads before play. Use for the baseline and after every trim step. Triggers on phrases such as \"where do the bytes go\", \"size report\", \"what is in the download\", \"measure the build\", \"baseline size\".",
+        "/Skills/Engine/unreal-trim/shaders": "Cut an Unreal 5.9 game's shader bytes - shader formats per platform, project permutation switches for unused features, unused material quality levels, material usage flags, debug-view shaders, global shader permutation reach, and shader library compression for DXIL or WGSL - with the key diff, log scan and look checks each needs. Use when shader bytes are a top item. Triggers on phrases such as \"shader size\", \"too many shader permutations\", \"shrink the shader library\", \"WGSL size\".",
+        "/Skills/Engine/unreal-trim": "Shrink an Unreal Engine 5.9 game's download, install and binary size for the web (wasm + WebGPU) or desktop. Measures where the bytes go on the yardstick the player downloads, then removes what the game does not need (plugins, modules, reflection, shader permutations, textures, meshes, audio, animation, fonts, data), tunes compression, and defers what is not needed before play, verifying every cut with content checks and a run that exercises the area. Use when asked to make a build or download smaller, reduce package, install, exe or wasm size, remove unused plugins, code or content, hit a size target (\"under N MB\", \"first play under N MB\"), or explain why a build is so large. Triggers on phrases such as \"make the build smaller\", \"shrink the download\", \"trim the game\", \"reduce the wasm size\", \"cut unused plugins\", \"why is the package so big\", \"first play under N MB\", \"get the download small\".",
+        "/Skills/Engine/unreal-trim/validate": "Verify every Unreal 5.9 trim step before keeping it - the cheapest-first check ladder, the checks required per cut type (target and Build.cs edits, plugin sets, defines, reflection lists, shader switches, cook scope, redirects, textures, audio, compression, chunking), log scan patterns, coverage run design, and the look, listening and performance gates with their noise floors. Use after every cut. Triggers on phrases such as \"did the cut break anything\", \"verify the trim\", \"log scan\", \"look gate\"."
+      }
+    }
+  }
+}
