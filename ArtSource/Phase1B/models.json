@@ -1,0 +1,725 @@
+{
+  "PanelLime": {
+    "slots": [
+      "Lime"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "7e25f3d8d148ae9158584a120b38e087f56e6124eef6633f418179266a6faee8"
+  },
+  "PanelSea": {
+    "slots": [
+      "Sea"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "18ff371ff55e15d3d854da0b50c9cc007b2d0062f443fd0736ba4a244e8e78f1"
+  },
+  "PanelIndigo": {
+    "slots": [
+      "Indigo"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "44d6cf0375eb81db9ecde60b0a923cd80f868addddac4e6b11f3a128469bd053"
+  },
+  "PanelOxide": {
+    "slots": [
+      "Oxide"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "864c423cefd25ccabd90f5be27a9d85a59a67bcaabd71010f002c463c1d3948c"
+  },
+  "PanelOak": {
+    "slots": [
+      "Oak"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "33c8c6745b6a6cb61d194877688cd5ad3d7c4003a6fb45e592f4d6e0fe901d1b"
+  },
+  "PanelTeak": {
+    "slots": [
+      "Teak"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "de079271439a64504f88a3bed6d1609ed3890dba5fa9765f7fde3e2974409cbf"
+  },
+  "PanelTile": {
+    "slots": [
+      "Tile"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "b962861a24a752cf450642d02ddd95ac32cecce602d05dd1db01d5128b821e4a"
+  },
+  "PanelStone": {
+    "slots": [
+      "Stone"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "6074b63a9e78679693c97b13ea868d9ce023a8f335fb8411a5b79ce6a5723145"
+  },
+  "PanelMilk": {
+    "slots": [
+      "Milk"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "f73d35a8376bc8b2b7b22b35892bd7b6d7cdaffa2a3469d8cd6e07e4d49b3410"
+  },
+  "PanelIron": {
+    "slots": [
+      "Iron"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "7eb5c3b502ed916d5b5095212be37aacdfec0234d5c3d23e5a3fd74b4a96b969"
+  },
+  "PanelBrass": {
+    "slots": [
+      "Brass"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "b1906bf87611772a486462a26a33189ef3548de0efe6a7951bb3994095978667"
+  },
+  "PanelCharcoal": {
+    "slots": [
+      "Charcoal"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "7aad1b64373d1d84f5c65980c16409e58b681333173cd0223a677d6a05fd1a16"
+  },
+  "PanelCotton": {
+    "slots": [
+      "Cotton"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "942f2ff120f672edd47f8e28f3d1553bb4094bcdd46a37edb326fb2ca36086e6"
+  },
+  "PanelRain": {
+    "slots": [
+      "Rain"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "1786bf4d58e898b81417eb4d79584f9846c5b8ee4eef2eec33b197012286e3df"
+  },
+  "PanelLagoon": {
+    "slots": [
+      "Lagoon"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "sha256": "036386971447cd8f043c4a8e8649f6ceb573ed3c4f2559eb3b6325e9c6c95aeb"
+  },
+  "Sill": {
+    "slots": [
+      "Oak"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      100.0,
+      20.0,
+      50.0
+    ],
+    "sha256": "f8791079930e05af1bdb52adacdc1001f2ff208b2b8a71b75f154a3e60865c56"
+  },
+  "Door": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Brass"
+    ],
+    "triangles": 1472,
+    "size_cm": [
+      15.14,
+      105.0,
+      214.0
+    ],
+    "sha256": "cd6fecd40329488b6ba4e3063dcf00a2bd6ee3162121d33907bd7ae0abafc5c2"
+  },
+  "Grille": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Iron",
+      "Stone"
+    ],
+    "triangles": 2724,
+    "size_cm": [
+      29.0,
+      177.0,
+      134.5
+    ],
+    "sha256": "48cad1e89812b34e6578d48bc544b209cbcf37bcc3b99a7e7f1f07ffaef2f267"
+  },
+  "Curtain": {
+    "slots": [
+      "Drape",
+      "Teak",
+      "Brass"
+    ],
+    "triangles": 2548,
+    "size_cm": [
+      8.13,
+      46.96,
+      155.97
+    ],
+    "sha256": "cdd8d66089c42f9aac949a3a523c68b450b9c4983bf4bb5cacdcdb57f5304ae6"
+  },
+  "Television": {
+    "slots": [
+      "Teak",
+      "Charcoal",
+      "Iron",
+      "Static",
+      "Alloy",
+      "Signal"
+    ],
+    "triangles": 1776,
+    "size_cm": [
+      49.85,
+      73.0,
+      85.0
+    ],
+    "sha256": "c8bf626e3e880aa081c89bcd586c98a0386b389b5330a3d62635f43bbd09ebc3"
+  },
+  "Stand": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Brass",
+      "Iron",
+      "Charcoal",
+      "Milk",
+      "Cane",
+      "Sea"
+    ],
+    "triangles": 1632,
+    "size_cm": [
+      57.0,
+      122.0,
+      65.0
+    ],
+    "sha256": "6759ca47b26c500a218b2f98f73f88c2b070702fa1ef3752be074247922c60d1"
+  },
+  "Chair": {
+    "slots": [
+      "Milk"
+    ],
+    "triangles": 1652,
+    "size_cm": [
+      55.13,
+      49.13,
+      88.15
+    ],
+    "sha256": "dd3d80073e78c90b8cd0b69d01d2f9e423184323608e95e0b2279f1d97a47a23"
+  },
+  "Table": {
+    "slots": [
+      "Teak",
+      "Oak"
+    ],
+    "triangles": 1252,
+    "size_cm": [
+      86.0,
+      134.0,
+      78.0
+    ],
+    "sha256": "e0ea76251c1e55cc473c28543a1bbb14566d866be0da030eb4e7dfdfeb28eeed"
+  },
+  "Paper": {
+    "slots": [
+      "Daily"
+    ],
+    "triangles": 44,
+    "size_cm": [
+      42.0,
+      33.0,
+      1.0
+    ],
+    "sha256": "0f9882082e3286a2779f7c9ebc8a7f8340ddaddae372dba55f9f1fac1e6f6ea9"
+  },
+  "Rug": {
+    "slots": [
+      "Mat"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      150.0,
+      215.0,
+      0.7
+    ],
+    "sha256": "d036dfca2a13728c43222178b06c32e95943b00bc32d205bd38f0d64fea1b15e"
+  },
+  "Cot": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Cotton",
+      "Quilt",
+      "Drape"
+    ],
+    "triangles": 968,
+    "size_cm": [
+      201.0,
+      156.0,
+      99.0
+    ],
+    "sha256": "88426a71f204bcdc2bf412be128bebba79214c609cd2049566d8bcb60119a968"
+  },
+  "Pillow": {
+    "slots": [
+      "Cotton"
+    ],
+    "triangles": 44,
+    "size_cm": [
+      40.0,
+      62.0,
+      14.0
+    ],
+    "sha256": "944fc478dee96177a812f6aa4d09e3c0a5652298a04a8ceaf5da549d08358ad6"
+  },
+  "Almirah": {
+    "slots": [
+      "Sea",
+      "Lagoon",
+      "Iron",
+      "Brass",
+      "Indigo"
+    ],
+    "triangles": 704,
+    "size_cm": [
+      65.5,
+      124.0,
+      194.5
+    ],
+    "sha256": "9b023cc243a449b6beb776e7ccb8e591334f3ac7db30601efe07636f8f6fce02"
+  },
+  "Shelf": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Brass"
+    ],
+    "triangles": 440,
+    "size_cm": [
+      34.25,
+      128.0,
+      111.0
+    ],
+    "sha256": "368044a551f2ae3052d4a727901c13b98dda5235a779a80c32377873d61d4e00"
+  },
+  "Pot": {
+    "slots": [
+      "Alloy",
+      "Iron"
+    ],
+    "triangles": 1472,
+    "size_cm": [
+      29.94,
+      41.0,
+      25.0
+    ],
+    "sha256": "b02619af993273ef9d9f1abee60e056a2eb491e9b41d18cda16e1266dcc867c9"
+  },
+  "Tumbler": {
+    "slots": [
+      "Alloy"
+    ],
+    "triangles": 876,
+    "size_cm": [
+      15.09,
+      15.09,
+      16.0
+    ],
+    "sha256": "633669c198af208b48bf50474636f57082df530e5a3d2608d4c10618e09bb0aa"
+  },
+  "Plates": {
+    "slots": [
+      "Alloy"
+    ],
+    "triangles": 2864,
+    "size_cm": [
+      26.84,
+      26.84,
+      12.0
+    ],
+    "sha256": "93c0a361b6d30909da23dca6a3261be6dccaa3017d2fdc248f6ab3e7bb4b1605"
+  },
+  "Kudam": {
+    "slots": [
+      "Lagoon",
+      "Cane"
+    ],
+    "triangles": 1788,
+    "size_cm": [
+      38.66,
+      38.66,
+      47.0
+    ],
+    "sha256": "1be9df0f28f996996bfe85ef9b5e392aa75dbed996c6734a173efb227daf3191"
+  },
+  "Tin": {
+    "slots": [
+      "Brass",
+      "Teak",
+      "Milk"
+    ],
+    "triangles": 420,
+    "size_cm": [
+      16.86,
+      16.71,
+      23.0
+    ],
+    "sha256": "5f48df5bba671f032562c5ac54be5699a9b32717af44db8dad26c6759740e62e"
+  },
+  "Hob": {
+    "slots": [
+      "Alloy",
+      "Iron",
+      "Charcoal"
+    ],
+    "triangles": 1052,
+    "size_cm": [
+      46.0,
+      74.0,
+      16.5
+    ],
+    "sha256": "c8d67cdc5c71d8d0d798078b35bee83313f25d308609c1dd512c00d9134715b6"
+  },
+  "Clock": {
+    "slots": [
+      "Teak",
+      "Brass",
+      "Dial"
+    ],
+    "triangles": 1428,
+    "size_cm": [
+      7.3,
+      41.99,
+      41.99
+    ],
+    "sha256": "5ab086b06862087e0096e31aaa5d41ce1dc693da3dcc00a636d5416b12893722"
+  },
+  "Calendar": {
+    "slots": [
+      "Cotton",
+      "Date",
+      "Iron"
+    ],
+    "triangles": 132,
+    "size_cm": [
+      2.8,
+      40.0,
+      51.0
+    ],
+    "sha256": "2e91f75502130b87eb3908f194a44cc0a84077d5c089bb09c82c82a59b9835c3"
+  },
+  "Switch": {
+    "slots": [
+      "Teak",
+      "Milk",
+      "Charcoal"
+    ],
+    "triangles": 440,
+    "size_cm": [
+      5.25,
+      21.0,
+      14.0
+    ],
+    "sha256": "c0d8ea713a0120da6c45769532d71f1029ee1038470d1e4bca4c7d887efc7413"
+  },
+  "Tube": {
+    "slots": [
+      "Milk",
+      "Fluor"
+    ],
+    "triangles": 184,
+    "size_cm": [
+      10.16,
+      125.0,
+      7.0
+    ],
+    "sha256": "5f1ef341ec059552481ef2c6731bfc482a80dd5ac19156106293f1954b8c9b6a"
+  },
+  "Fan": {
+    "slots": [
+      "Teak",
+      "Iron",
+      "Brass"
+    ],
+    "triangles": 1384,
+    "size_cm": [
+      117.84,
+      115.47,
+      46.0
+    ],
+    "sha256": "e9830ae4f96647423bb2d2898ddb621580f28b1aba63464e7faa4e634f6f815f"
+  },
+  "Print": {
+    "slots": [
+      "Teak",
+      "Brass",
+      "Cotton",
+      "Marina"
+    ],
+    "triangles": 176,
+    "size_cm": [
+      6.0,
+      86.0,
+      65.0
+    ],
+    "sha256": "626bb305c60d6ac0ff53075a4b1c594f9655ed9eb6a355d44024af21950140b1"
+  },
+  "Threshold": {
+    "slots": [
+      "Kolam"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      94.0,
+      94.0,
+      0.2
+    ],
+    "sha256": "f78c80fbb0054ef3020b6d219d669745985ad38b3bc3c5c4f89ca9daee75c384"
+  },
+  "Palm": {
+    "slots": [
+      "Cane",
+      "Teak",
+      "Sea",
+      "Leaf"
+    ],
+    "triangles": 764,
+    "size_cm": [
+      92.36,
+      99.07,
+      92.0
+    ],
+    "sha256": "cc67ead5c95aaa8faf8d4b1b1d9f6e26e2cb30129e1adfe961bc2f21f896c653"
+  },
+  "Sideboard": {
+    "slots": [
+      "Oak",
+      "Teak",
+      "Brass"
+    ],
+    "triangles": 500,
+    "size_cm": [
+      50.5,
+      51.0,
+      55.5
+    ],
+    "sha256": "75f01acca98c53466bc159ea15afc944e0992c046619baa8e5e9e0901ef42b2b"
+  },
+  "Lamp": {
+    "slots": [
+      "Brass",
+      "Lamp"
+    ],
+    "triangles": 940,
+    "size_cm": [
+      28.52,
+      28.52,
+      40.0
+    ],
+    "sha256": "1a3f9e61ad05fb4065654b4a48f93150861a64f002a4b4ea1b4c4dc0caca6288"
+  },
+  "Phone": {
+    "slots": [
+      "Enamel",
+      "Milk",
+      "Charcoal"
+    ],
+    "triangles": 3272,
+    "size_cm": [
+      28.74,
+      34.76,
+      15.54
+    ],
+    "sha256": "a31839c3cf1e13363604a4dc17770a76fc230db8f2ea24f6bb13259ee7a948fb"
+  },
+  "Cylinder": {
+    "slots": [
+      "Enamel",
+      "Brass"
+    ],
+    "triangles": 2692,
+    "size_cm": [
+      33.94,
+      33.94,
+      64.0
+    ],
+    "sha256": "0683e4e954571110cd3117220d598017f3d29a938efb6bbaa92e4b762d762201"
+  },
+  "Vent": {
+    "slots": [
+      "Teak",
+      "Oak",
+      "Iron"
+    ],
+    "triangles": 704,
+    "size_cm": [
+      7.0,
+      76.0,
+      27.0
+    ],
+    "sha256": "5fd26f11ea748876ccd41191795457cd49208c9628c3657482a20d40643703f0"
+  },
+  "Wire": {
+    "slots": [
+      "Milk",
+      "Iron"
+    ],
+    "triangles": 176,
+    "size_cm": [
+      2.75,
+      3.0,
+      126.0
+    ],
+    "sha256": "3f9d2b3cb402cf84fda2ab410c98a53ac5e485bb14ac000c8f844cfcaec75650"
+  },
+  "RainFigure": {
+    "slots": [
+      "Watcher"
+    ],
+    "triangles": 12,
+    "size_cm": [
+      1.0,
+      146.0,
+      130.0
+    ],
+    "sha256": "6fa537e6ecdb53887c74d70db89f172822ff433db239c23b2471d06c2dc1d62f"
+  },
+  "VHS": {
+    "slots": [
+      "Charcoal",
+      "Iron",
+      "Milk",
+      "Cotton",
+      "Enamel"
+    ],
+    "triangles": 1260,
+    "size_cm": [
+      10.5,
+      18.8,
+      3.19
+    ],
+    "sha256": "ebda80d5e795e41b8e250aa5184a1ab2e312ee328cbcab18d2392709786c06b2"
+  },
+  "Radio": {
+    "slots": [
+      "Teak",
+      "Iron",
+      "Charcoal",
+      "Milk",
+      "Alloy"
+    ],
+    "triangles": 1716,
+    "size_cm": [
+      16.5,
+      44.68,
+      44.11
+    ],
+    "sha256": "0f9031895c30d1e920bdccf66f68e7b8a6a58b8326986650aa7cddc6a4660ad1"
+  },
+  "Utensils": {
+    "slots": [
+      "Oak",
+      "Brass",
+      "Alloy"
+    ],
+    "triangles": 1148,
+    "size_cm": [
+      8.5,
+      67.0,
+      40.96
+    ],
+    "sha256": "0d94a443070cedd6e2b7c227beedc50f47bc5ae8d57ee9e08661e764a6fb5cc0"
+  },
+  "FuseBox": {
+    "slots": [
+      "Iron",
+      "Lagoon",
+      "Charcoal",
+      "Milk",
+      "Enamel",
+      "Cotton"
+    ],
+    "triangles": 616,
+    "size_cm": [
+      18.0,
+      53.0,
+      45.0
+    ],
+    "sha256": "1d1d8a273c02df22f0836ca75f9dfd7e6740ebadf88fd9b51ccd9e97ed52ef49"
+  }
+}
