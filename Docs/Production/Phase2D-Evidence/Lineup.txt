@@ -1,0 +1,11 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS studio rig load
+CAST still=Lineup time=0.8841
+DEADAIR END errors=0 seated=0

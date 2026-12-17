@@ -50,6 +50,6 @@ def gallery(names,save):
 if __name__=='__main__':
     if sys.argv[1]=='film':film()
     elif sys.argv[1]=='gallery':gallery(sys.argv[2:],False)
-    elif sys.argv[1]=='save':gallery('Lineup Dinner Board Retreat Flight Fire Arrow Relief Blackout Lighter Dance Drag Aftermath Photo Warning Bedroom Locked'.split(),True)
+    elif sys.argv[1]=='save':gallery('Lineup Dinner Board Touch Retreat Flight Fire Arrow Relief Blackout Lighter Dance Drag Aftermath Photo Warning Bedroom Locked'.split(),True)
     else:
         for k in sys.argv[1:]:read(k)

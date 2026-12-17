@@ -1,0 +1,14 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=103860
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=109340
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95636
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95676
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=94172
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=44408
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS locked ending restored
+DEADAIR PASS lighter restored
+DEADAIR PASS clues restored
+DEADAIR PASS death and damage restored
+DEADAIR END errors=0 seated=1

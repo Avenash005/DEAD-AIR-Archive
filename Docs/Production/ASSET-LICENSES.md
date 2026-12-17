@@ -9,3 +9,7 @@ The apartment, weather and audio use project-authored procedural sources. Retain
 Tools/Phase2A/models.py builds the cast, dinner, portrait and household props with Blender and the existing procedural kit. paper.py uses the kit's original bitmap alphabet. sounds.py synthesizes Wash, Chop and Dishes at 32 kHz mono with NumPy. [Wave hashes](Evidence/sounds.json) identify these original sources. No samples or external licenses were introduced. The CRT uses the existing Marina art.
 
 Unreal Engine and template assets remain subject to their own terms. Keep engine files, development archives, credentials and private logs out of public artifacts. Review every dependency and the actual competition terms before distribution. Maintain source, author, license, permission evidence and intended usage for any external voice, music or texture.
+
+## Phase 2D
+
+The original project mesh and bitmap generators supply the apartment kit, lettering and rig proportions. Tools/Phase2D authors Mani, the new print, board and pointer, ash, ceramic plate and pieces, flame, lighter and stylized blood. [Source hashes](Phase2D-Evidence/SourceHashes.json) cover the local exports. audio.py synthesizes 15 mono 48 kHz PCM effects with a fixed NumPy seed, including abstract breath and reaction sounds. No sampled performances, licensed songs, paid services, downloaded assets or voice clones were added. Dialogue remains a recording script. Existing engine and template terms continue to apply.

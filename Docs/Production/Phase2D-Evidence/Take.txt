@@ -1,0 +1,5 @@
+320 viewport samples, 64.152 s to last request, 64.149 s stereo, peak 9870/32768, decode passed
+1920x1080 H.264, 1540 frames, 24 fps with repeats. AAC 48000 Hz, 2 channels.
+Source PCM normalized RMS left 0.027271, right 0.026761, channel difference 0.015328.
+Automated continuous game viewport, from mat clearing to aftermath. No position resets in the exported window.
+SHA-256 ea3dac095962cc7e0e8097e7f23e1cb3e0a82a51fff721c5b8a638a3f3b6b36e

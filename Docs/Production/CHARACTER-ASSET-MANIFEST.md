@@ -18,3 +18,7 @@ A single 256² T_Cloth palette serves all rigs. T_Beach is a 512² print generat
 ## Rebuild
 
 Run Python on Tools/Phase2C/art.py, then Blender 5.3 in background mode with --factory-startup --python-exit-code 1 -P Tools/Phase2C/rig.py. Run art.py proof to project the meshes and print the photo. Preserve ArtSource/Phase2C in Git LFS. The editor Author mode creates missing FBXs as skeletal mesh packages from those exports and saves both skeletons. Existing mesh packages are reused. Use explicit reimport for edited geometry. Start from the tracked maps for routine play.
+
+## Current cast in Phase 2D
+
+[Unreal lineup](Phase2D-Evidence/Lineup.jpg) reads from left to right as Karthik, Arun, Selva, Ravi and Mani. The print uses the reverse order. All five roles are young adult Indian men. The Phase 2C table above is historical. Mani replaces the earlier companion for all current gameplay, portrait, dialogue and planned recording. He has short hair, a moustache, a saffron pocket shirt and dark trousers. The shared rig uses Mani_Skeleton. His mesh has 2,556 triangles and 1,380 vertices. The wrist rig is separate. See [source counts](../../ArtSource/Phase2D/stats.json) and [the new blend file](../../ArtSource/Phase2D/Friends.blend).

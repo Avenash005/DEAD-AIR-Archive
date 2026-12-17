@@ -1,0 +1,195 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=103860
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=109340
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95636
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95676
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=94172
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=44408
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+IRAVU slow stage=0 ms=86.096 gcAge=2.217 loading=0
+IRAVU slow stage=0 ms=294.787 gcAge=2.511 loading=0
+IRAVU slow stage=0 ms=59.478 gcAge=2.571 loading=0
+IRAVU slow stage=0 ms=42.024 gcAge=2.613 loading=0
+IRAVU slow stage=0 ms=45.756 gcAge=2.659 loading=0
+IRAVU slow stage=0 ms=49.667 gcAge=2.708 loading=0
+IRAVU slow stage=0 ms=49.829 gcAge=2.819 loading=0
+IRAVU slow stage=0 ms=144.612 gcAge=3.007 loading=0
+IRAVU slow stage=0 ms=33.212 gcAge=3.041 loading=0
+DEADAIR PASS walk leg 0 X=88.814 Y=123.000 Z=90.150
+IRAVU slow stage=0 ms=88.657 gcAge=3.420 loading=0
+DEADAIR PASS walk leg 1 X=161.350 Y=229.397 Z=90.150
+IRAVU slow stage=0 ms=49.010 gcAge=5.337 loading=0
+IRAVU slow stage=0 ms=40.448 gcAge=5.377 loading=0
+DEADAIR PASS walk leg 2 X=651.890 Y=243.688 Z=90.150
+DEADAIR PASS walk leg 3 X=666.961 Y=409.179 Z=90.150
+IRAVU slow stage=0 ms=69.125 gcAge=7.566 loading=0
+DEADAIR PASS walk leg 4 X=752.701 Y=461.513 Z=90.150
+DEADAIR PASS walk leg 5 X=828.238 Y=549.764 Z=90.150
+DEADAIR PASS walk leg 6 X=834.384 Y=528.505 Z=90.150
+DEADAIR PASS walk leg 7 X=670.802 Y=435.696 Z=90.150
+IRAVU slow stage=0 ms=63.105 gcAge=11.897 loading=0
+IRAVU slow stage=0 ms=36.950 gcAge=11.934 loading=0
+DEADAIR PASS walk leg 8 X=662.467 Y=266.346 Z=90.150
+DEADAIR PASS walk leg 9 X=662.975 Y=-14.650 Z=90.150
+DEADAIR PASS walk leg 10 X=703.036 Y=-40.162 Z=90.150
+IRAVU slow stage=0 ms=70.234 gcAge=15.830 loading=0
+IRAVU slow stage=0 ms=46.407 gcAge=15.876 loading=0
+DEADAIR PASS walk leg 11 X=674.703 Y=-30.384 Z=90.150
+IRAVU slow stage=0 ms=37.355 gcAge=17.493 loading=0
+DEADAIR PASS walk leg 12 X=663.411 Y=231.493 Z=90.150
+DEADAIR PASS walk leg 13 X=426.720 Y=238.589 Z=90.150
+DEADAIR PASS walk leg 14 X=230.328 Y=242.722 Z=90.150
+IRAVU slow stage=0 ms=85.760 gcAge=20.746 loading=0
+IRAVU slow stage=0 ms=57.489 gcAge=20.804 loading=0
+DEADAIR PASS walk leg 15 X=219.270 Y=289.312 Z=90.150
+IRAVU slow stage=0 ms=42.068 gcAge=21.206 loading=0
+IRAVU slow stage=0 ms=71.128 gcAge=21.277 loading=0
+IRAVU slow stage=0 ms=42.225 gcAge=21.716 loading=0
+IRAVU slow stage=0 ms=61.165 gcAge=21.777 loading=0
+DEADAIR PASS walk leg 16 X=250.805 Y=213.490 Z=90.150
+DEADAIR PASS walk leg 17 X=422.478 Y=237.137 Z=90.150
+DEADAIR PASS walk leg 18 X=650.457 Y=243.631 Z=90.150
+DEADAIR PASS walk leg 19 X=665.964 Y=420.787 Z=90.150
+DEADAIR PASS walk leg 20 X=815.439 Y=569.652 Z=90.150
+IRAVU slow stage=0 ms=54.784 gcAge=27.094 loading=0
+IRAVU slow stage=0 ms=40.526 gcAge=27.134 loading=0
+IRAVU slow stage=0 ms=49.560 gcAge=27.481 loading=0
+IRAVU slow stage=0 ms=80.182 gcAge=27.562 loading=0
+DEADAIR PASS walk leg 21 X=677.661 Y=434.478 Z=90.150
+IRAVU slow stage=0 ms=45.637 gcAge=28.332 loading=0
+IRAVU slow stage=0 ms=50.402 gcAge=28.383 loading=0
+DEADAIR PASS walk leg 22 X=665.764 Y=256.378 Z=90.150
+DEADAIR PASS walk leg 23 X=418.040 Y=244.473 Z=90.150
+DEADAIR PASS walk leg 24 X=239.345 Y=247.749 Z=90.150
+IRAVU slow stage=0 ms=50.044 gcAge=35.618 loading=0
+IRAVU slow stage=0 ms=48.476 gcAge=35.666 loading=0
+DEADAIR PASS continuous arrival to dinner
+DEADAIR PASS ordinary dinner without disturbances
+IRAVU slow stage=0 ms=78.808 gcAge=41.359 loading=0
+IRAVU slow stage=0 ms=77.109 gcAge=41.436 loading=0
+IRAVU slow stage=0 ms=88.341 gcAge=41.805 loading=0
+IRAVU slow stage=0 ms=100.157 gcAge=41.906 loading=0
+IRAVU slow stage=0 ms=34.544 gcAge=41.940 loading=0
+IRAVU slow stage=0 ms=115.754 gcAge=42.367 loading=0
+IRAVU slow stage=0 ms=40.733 gcAge=42.407 loading=0
+IRAVU slow stage=0 ms=33.687 gcAge=42.778 loading=0
+IRAVU slow stage=0 ms=93.665 gcAge=42.872 loading=0
+IRAVU slow stage=0 ms=39.805 gcAge=42.912 loading=0
+IRAVU slow stage=0 ms=55.065 gcAge=43.307 loading=0
+IRAVU slow stage=0 ms=104.367 gcAge=43.411 loading=0
+IRAVU slow stage=0 ms=110.229 gcAge=43.905 loading=0
+IRAVU slow stage=0 ms=67.516 gcAge=44.390 loading=0
+IRAVU slow stage=0 ms=91.580 gcAge=44.482 loading=0
+IRAVU slow stage=0 ms=66.484 gcAge=44.938 loading=0
+IRAVU slow stage=0 ms=62.757 gcAge=45.000 loading=0
+IRAVU slow stage=0 ms=36.297 gcAge=47.624 loading=0
+IRAVU slow stage=0 ms=34.739 gcAge=47.659 loading=0
+IRAVU slow stage=0 ms=41.716 gcAge=50.739 loading=0
+IRAVU slow stage=0 ms=76.470 gcAge=50.815 loading=0
+DEADAIR PASS block rumour
+IRAVU slow stage=0 ms=38.959 gcAge=53.819 loading=0
+IRAVU slow stage=0 ms=36.170 gcAge=56.480 loading=0
+DEADAIR PASS fatal fall
+IRAVU slow stage=0 ms=42.664 gcAge=0.975 loading=0
+IRAVU slow stage=0 ms=37.208 gcAge=1.012 loading=0
+IRAVU slow stage=0 ms=41.699 gcAge=1.394 loading=0
+IRAVU slow stage=0 ms=37.187 gcAge=1.432 loading=0
+IRAVU slow stage=0 ms=35.228 gcAge=3.813 loading=0
+IRAVU slow stage=0 ms=40.504 gcAge=5.348 loading=0
+IRAVU slow stage=0 ms=51.142 gcAge=5.399 loading=0
+IRAVU slow stage=0 ms=33.162 gcAge=5.860 loading=0
+IRAVU slow stage=0 ms=41.904 gcAge=5.902 loading=0
+IRAVU slow stage=0 ms=34.683 gcAge=8.491 loading=0
+IRAVU stage=1 age=71.955688 residual=0.003148
+IRAVU slow stage=1 ms=35.347 gcAge=12.764 loading=0
+IRAVU slow stage=1 ms=33.979 gcAge=12.798 loading=0
+IRAVU stage=2 age=73.677589 residual=0.000000
+DEADAIR PASS contextual board interaction
+IRAVU slow stage=2 ms=42.778 gcAge=24.017 loading=0
+IRAVU slow stage=2 ms=43.001 gcAge=24.060 loading=0
+IRAVU slow stage=2 ms=33.349 gcAge=24.093 loading=0
+DEADAIR PASS pointer travels hands free
+IRAVU stage=3 age=84.681015 residual=0.003379
+DEADAIR PASS board rotates and movement returns
+IRAVU slow stage=3 ms=52.445 gcAge=28.355 loading=0
+IRAVU slow stage=3 ms=98.448 gcAge=28.453 loading=0
+DEADAIR PASS three distinct retreat positions
+IRAVU slow stage=3 ms=33.333 gcAge=28.815 loading=0
+IRAVU slow stage=3 ms=123.947 gcAge=28.939 loading=0
+IRAVU slow stage=3 ms=43.363 gcAge=28.982 loading=0
+IRAVU stage=4 age=88.679741 residual=0.002083
+IRAVU slow stage=4 ms=34.737 gcAge=29.363 loading=0
+IRAVU slow stage=4 ms=119.253 gcAge=29.482 loading=0
+IRAVU slow stage=4 ms=34.111 gcAge=29.516 loading=0
+IRAVU slow stage=4 ms=83.373 gcAge=29.945 loading=0
+IRAVU slow stage=4 ms=70.572 gcAge=30.016 loading=0
+IRAVU slow stage=4 ms=33.719 gcAge=30.401 loading=0
+IRAVU slow stage=4 ms=115.237 gcAge=30.517 loading=0
+IRAVU slow stage=4 ms=39.489 gcAge=30.556 loading=0
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU slow stage=4 ms=73.713 gcAge=32.966 loading=0
+IRAVU slow stage=4 ms=39.770 gcAge=33.006 loading=0
+IRAVU slow stage=4 ms=81.313 gcAge=33.437 loading=0
+IRAVU slow stage=4 ms=57.961 gcAge=33.494 loading=0
+IRAVU slow stage=4 ms=33.650 gcAge=33.528 loading=0
+IRAVU slow stage=4 ms=107.959 gcAge=33.994 loading=0
+IRAVU slow stage=4 ms=36.739 gcAge=34.031 loading=0
+IRAVU slow stage=4 ms=107.196 gcAge=34.538 loading=0
+IRAVU slow stage=4 ms=49.228 gcAge=34.588 loading=0
+IRAVU slow stage=4 ms=42.594 gcAge=35.054 loading=0
+IRAVU slow stage=4 ms=34.251 gcAge=35.088 loading=0
+IRAVU slow stage=4 ms=56.414 gcAge=36.039 loading=0
+IRAVU stage=5 age=95.678230 residual=0.000542
+IRAVU slow stage=5 ms=34.284 gcAge=36.074 loading=0
+IRAVU slow stage=5 ms=57.752 gcAge=36.484 loading=0
+IRAVU slow stage=5 ms=44.937 gcAge=36.529 loading=0
+IRAVU slow stage=5 ms=42.353 gcAge=37.038 loading=0
+IRAVU slow stage=5 ms=33.190 gcAge=37.071 loading=0
+IRAVU slow stage=5 ms=35.823 gcAge=37.509 loading=0
+IRAVU slow stage=5 ms=60.036 gcAge=37.569 loading=0
+DEADAIR PASS arrow targets Ravi
+IRAVU stage=6 age=100.878906 residual=0.001222
+IRAVU slow stage=6 ms=58.423 gcAge=41.438 loading=0
+IRAVU slow stage=6 ms=64.035 gcAge=41.502 loading=0
+DEADAIR PASS normal power and joke
+IRAVU slow stage=6 ms=41.855 gcAge=42.925 loading=0
+IRAVU slow stage=6 ms=107.992 gcAge=43.033 loading=0
+IRAVU slow stage=6 ms=35.070 gcAge=43.448 loading=0
+IRAVU slow stage=6 ms=56.488 gcAge=43.505 loading=0
+IRAVU slow stage=6 ms=53.658 gcAge=44.012 loading=0
+IRAVU slow stage=6 ms=86.049 gcAge=44.098 loading=0
+IRAVU slow stage=6 ms=81.450 gcAge=44.532 loading=0
+IRAVU slow stage=6 ms=82.389 gcAge=44.614 loading=0
+IRAVU slow stage=6 ms=96.682 gcAge=45.066 loading=0
+IRAVU slow stage=6 ms=59.978 gcAge=45.126 loading=0
+IRAVU stage=7 age=104.886856 residual=0.009139
+IRAVU slow stage=7 ms=43.301 gcAge=45.562 loading=0
+IRAVU slow stage=7 ms=99.989 gcAge=45.662 loading=0
+IRAVU slow stage=7 ms=37.372 gcAge=45.699 loading=0
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+IRAVU slow stage=7 ms=59.643 gcAge=46.179 loading=0
+IRAVU stage=8 age=108.913811 residual=0.000000
+DEADAIR PASS working pocket lighter
+IRAVU stage=9 age=112.398293 residual=0.000000
+IRAVU stage=10 age=120.398750 residual=0.000000
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU stage=11 age=122.055252 residual=0.000000
+IRAVU stage=12 age=125.461716 residual=0.006470
+DEADAIR PASS death and lasting damage
+DEADAIR PASS walk leg 61 X=649.659 Y=244.367 Z=90.000
+DEADAIR PASS walk leg 62 X=469.641 Y=244.026 Z=90.000
+DEADAIR PASS walk leg 63 X=218.736 Y=235.475 Z=90.000
+DEADAIR PASS walk leg 64 X=160.282 Y=332.557 Z=90.000
+DEADAIR PASS walk leg 65 X=208.051 Y=308.914 Z=90.000
+DEADAIR PASS walk leg 66 X=162.460 Y=237.659 Z=90.000
+DEADAIR PASS walk leg 67 X=129.765 Y=137.076 Z=90.000
+IRAVU stage=13 age=139.483459 residual=0.000000
+DEADAIR PASS continuous traversal through both locks
+CAST updates=12106 poses=48412 poseUs=152.51 behaviourUs=12.22 gpuMeanMs=0.000 contacts=0
+IRAVU workUs=103.55 peakOneShots=5
+IRAVU ritual n=2471 fps=70.13 low1=12.10 p95=23.64 p99=56.41 worst=123.95
+IRAVU death n=2008 fps=133.36 low1=67.71 p95=10.44 p99=13.23 worst=18.95
+IRAVU route n=12104 fps=83.75 low1=16.71 p95=21.15 p99=32.45 worst=294.79
+DEADAIR END errors=0 seated=1

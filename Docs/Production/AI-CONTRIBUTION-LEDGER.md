@@ -15,3 +15,7 @@ The human director specified the three presets, visual references, authenticity,
 ## Phase 2C
 
 The human brief specified the four personalities, first-person continuity, provisional budgets, isolated rehearsal and scope. Codex generated the Blender sources and rig projections, authored pose and behaviour code, integrated derived maps and created the dialogue export, capture scripts and regression tests. Render review led to changes to sleeves and bed placement. The capsule sweep exposed a kitchen jamb collision. Codex also retried and tested the previous Windows opening. See the Phase 2C report for measured limits. Human performance, local language and animation approval remain pending. No external inference or purchased voice service runs in game.
+
+## Phase 2D
+
+The author specified the all-male group, sequence, constraints and ending point. Codex chose the working name Mani, adapted the cast and generator scripts, authored C++ staging, synthetic sounds and Tanglish placeholders, generated the two maps, ran automated tests and reviewed game captures. Image review caught a reversed face index and a headline assigned to the lower paper layer. The tests now check placement and the printed material. No human playthrough, voice recording, language approval or external inference service is represented.

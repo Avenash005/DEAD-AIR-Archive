@@ -1,0 +1,421 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS companion begins cooking
+DEADAIR PASS Ravi seated and Selva at window
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=237.8
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS cook conversation and speaker
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS companion followed to kitchen threshold
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS visible bandage bone after restore or application
+DEADAIR PASS Arun crossed bedroom threshold and lay down
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+DEADAIR PASS three eating after kitchen walk
+DEADAIR PASS four seated places
+DEADAIR PASS ordinary dinner without disturbances
+IRAVU slow stage=0 ms=56.429 gcAge=39.476 loading=0
+IRAVU slow stage=0 ms=101.064 gcAge=39.577 loading=0
+IRAVU slow stage=0 ms=63.881 gcAge=40.227 loading=0
+IRAVU slow stage=0 ms=101.349 gcAge=40.328 loading=0
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+IRAVU slow stage=0 ms=34.491 gcAge=58.690 loading=0
+IRAVU slow stage=0 ms=83.880 gcAge=0.006 loading=0
+IRAVU slow stage=0 ms=1104.720 gcAge=7.729 loading=0
+IRAVU slow stage=0 ms=170.686 gcAge=7.899 loading=0
+IRAVU slow stage=0 ms=178.645 gcAge=8.078 loading=0
+IRAVU slow stage=0 ms=197.112 gcAge=8.275 loading=0
+IRAVU slow stage=0 ms=202.904 gcAge=8.478 loading=0
+IRAVU slow stage=0 ms=196.832 gcAge=8.675 loading=0
+IRAVU slow stage=0 ms=184.914 gcAge=8.860 loading=0
+IRAVU slow stage=0 ms=197.157 gcAge=9.057 loading=0
+IRAVU slow stage=0 ms=189.755 gcAge=9.247 loading=0
+IRAVU slow stage=0 ms=195.716 gcAge=9.442 loading=0
+IRAVU slow stage=0 ms=209.188 gcAge=9.651 loading=0
+IRAVU slow stage=0 ms=195.400 gcAge=9.847 loading=0
+IRAVU slow stage=0 ms=200.305 gcAge=10.047 loading=0
+IRAVU slow stage=0 ms=231.344 gcAge=10.279 loading=0
+IRAVU stage=1 age=71.044121 residual=0.232485
+IRAVU slow stage=1 ms=275.684 gcAge=10.554 loading=0
+IRAVU slow stage=1 ms=203.563 gcAge=10.758 loading=0
+IRAVU slow stage=1 ms=202.916 gcAge=10.961 loading=0
+IRAVU slow stage=1 ms=206.932 gcAge=11.168 loading=0
+IRAVU slow stage=1 ms=218.192 gcAge=11.386 loading=0
+IRAVU slow stage=1 ms=220.217 gcAge=11.606 loading=0
+IRAVU slow stage=1 ms=211.717 gcAge=11.818 loading=0
+IRAVU slow stage=1 ms=214.376 gcAge=12.032 loading=0
+IRAVU stage=2 age=72.741745 residual=0.000000
+IRAVU slow stage=2 ms=219.581 gcAge=12.252 loading=0
+DEADAIR PASS contextual board interaction
+IRAVU slow stage=2 ms=217.099 gcAge=12.469 loading=0
+IRAVU slow stage=2 ms=231.895 gcAge=12.701 loading=0
+IRAVU slow stage=2 ms=225.344 gcAge=12.926 loading=0
+IRAVU slow stage=2 ms=222.573 gcAge=13.149 loading=0
+IRAVU slow stage=2 ms=224.340 gcAge=13.373 loading=0
+IRAVU slow stage=2 ms=252.575 gcAge=13.626 loading=0
+IRAVU slow stage=2 ms=252.009 gcAge=13.878 loading=0
+IRAVU slow stage=2 ms=252.765 gcAge=14.130 loading=0
+IRAVU slow stage=2 ms=205.364 gcAge=14.336 loading=0
+IRAVU slow stage=2 ms=206.967 gcAge=14.543 loading=0
+IRAVU slow stage=2 ms=238.155 gcAge=14.781 loading=0
+IRAVU slow stage=2 ms=224.603 gcAge=15.005 loading=0
+IRAVU slow stage=2 ms=209.331 gcAge=15.215 loading=0
+IRAVU slow stage=2 ms=210.092 gcAge=15.425 loading=0
+IRAVU slow stage=2 ms=205.675 gcAge=15.630 loading=0
+IRAVU slow stage=2 ms=210.490 gcAge=15.841 loading=0
+IRAVU slow stage=2 ms=268.311 gcAge=16.109 loading=0
+IRAVU slow stage=2 ms=205.800 gcAge=16.315 loading=0
+IRAVU slow stage=2 ms=207.616 gcAge=16.523 loading=0
+IRAVU slow stage=2 ms=216.155 gcAge=16.739 loading=0
+IRAVU slow stage=2 ms=211.995 gcAge=16.951 loading=0
+IRAVU slow stage=2 ms=213.852 gcAge=17.165 loading=0
+IRAVU slow stage=2 ms=224.006 gcAge=17.389 loading=0
+IRAVU slow stage=2 ms=207.049 gcAge=17.596 loading=0
+IRAVU slow stage=2 ms=225.972 gcAge=17.822 loading=0
+IRAVU slow stage=2 ms=297.036 gcAge=18.119 loading=0
+IRAVU slow stage=2 ms=228.000 gcAge=18.347 loading=0
+IRAVU slow stage=2 ms=210.638 gcAge=18.557 loading=0
+IRAVU slow stage=2 ms=208.907 gcAge=18.766 loading=0
+IRAVU slow stage=2 ms=226.736 gcAge=18.993 loading=0
+IRAVU slow stage=2 ms=211.477 gcAge=19.205 loading=0
+IRAVU slow stage=2 ms=216.966 gcAge=19.422 loading=0
+IRAVU slow stage=2 ms=213.932 gcAge=19.635 loading=0
+IRAVU slow stage=2 ms=206.721 gcAge=19.842 loading=0
+IRAVU slow stage=2 ms=261.021 gcAge=20.103 loading=0
+IRAVU slow stage=2 ms=237.683 gcAge=20.341 loading=0
+IRAVU slow stage=2 ms=207.898 gcAge=20.549 loading=0
+IRAVU slow stage=2 ms=217.872 gcAge=20.767 loading=0
+IRAVU slow stage=2 ms=202.519 gcAge=20.969 loading=0
+IRAVU slow stage=2 ms=214.348 gcAge=21.183 loading=0
+IRAVU slow stage=2 ms=229.918 gcAge=21.413 loading=0
+IRAVU slow stage=2 ms=211.628 gcAge=21.625 loading=0
+IRAVU slow stage=2 ms=207.395 gcAge=21.832 loading=0
+IRAVU slow stage=2 ms=256.049 gcAge=22.088 loading=0
+IRAVU slow stage=2 ms=203.535 gcAge=22.292 loading=0
+DEADAIR PASS pointer travels hands free
+IRAVU slow stage=2 ms=204.994 gcAge=22.497 loading=0
+IRAVU slow stage=2 ms=210.161 gcAge=22.707 loading=0
+IRAVU slow stage=2 ms=205.963 gcAge=22.913 loading=0
+IRAVU slow stage=2 ms=205.446 gcAge=23.119 loading=0
+IRAVU stage=3 age=83.817528 residual=0.075798
+IRAVU slow stage=3 ms=208.923 gcAge=23.328 loading=0
+IRAVU slow stage=3 ms=206.977 gcAge=23.534 loading=0
+IRAVU slow stage=3 ms=228.432 gcAge=23.763 loading=0
+IRAVU slow stage=3 ms=218.439 gcAge=23.981 loading=0
+IRAVU slow stage=3 ms=271.152 gcAge=24.253 loading=0
+IRAVU slow stage=3 ms=268.699 gcAge=24.521 loading=0
+IRAVU slow stage=3 ms=233.255 gcAge=24.754 loading=0
+IRAVU slow stage=3 ms=216.407 gcAge=24.971 loading=0
+IRAVU slow stage=3 ms=217.754 gcAge=25.189 loading=0
+IRAVU slow stage=3 ms=222.229 gcAge=25.411 loading=0
+DEADAIR PASS board rotates and movement returns
+IRAVU slow stage=3 ms=211.255 gcAge=25.622 loading=0
+IRAVU slow stage=3 ms=207.478 gcAge=25.830 loading=0
+IRAVU slow stage=3 ms=210.751 gcAge=26.040 loading=0
+IRAVU slow stage=3 ms=208.681 gcAge=26.249 loading=0
+IRAVU slow stage=3 ms=258.397 gcAge=26.507 loading=0
+IRAVU slow stage=3 ms=222.591 gcAge=26.730 loading=0
+DEADAIR PASS three distinct retreat positions
+IRAVU slow stage=3 ms=228.352 gcAge=26.958 loading=0
+IRAVU slow stage=3 ms=217.425 gcAge=27.176 loading=0
+IRAVU stage=4 age=87.892281 residual=0.150542
+IRAVU slow stage=4 ms=226.398 gcAge=27.402 loading=0
+IRAVU slow stage=4 ms=215.229 gcAge=27.617 loading=0
+IRAVU slow stage=4 ms=218.665 gcAge=27.836 loading=0
+IRAVU slow stage=4 ms=219.945 gcAge=28.056 loading=0
+IRAVU slow stage=4 ms=216.100 gcAge=28.272 loading=0
+IRAVU slow stage=4 ms=257.130 gcAge=28.529 loading=0
+IRAVU slow stage=4 ms=243.065 gcAge=28.772 loading=0
+IRAVU slow stage=4 ms=219.259 gcAge=28.992 loading=0
+IRAVU slow stage=4 ms=197.522 gcAge=29.189 loading=0
+IRAVU slow stage=4 ms=242.372 gcAge=29.431 loading=0
+IRAVU slow stage=4 ms=228.178 gcAge=29.660 loading=0
+IRAVU slow stage=4 ms=218.344 gcAge=29.878 loading=0
+IRAVU slow stage=4 ms=248.748 gcAge=30.127 loading=0
+IRAVU slow stage=4 ms=256.806 gcAge=30.384 loading=0
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU slow stage=4 ms=285.159 gcAge=30.669 loading=0
+IRAVU slow stage=4 ms=273.133 gcAge=30.942 loading=0
+IRAVU slow stage=4 ms=261.768 gcAge=31.204 loading=0
+IRAVU slow stage=4 ms=266.044 gcAge=31.470 loading=0
+IRAVU slow stage=4 ms=221.886 gcAge=31.692 loading=0
+IRAVU slow stage=4 ms=224.671 gcAge=31.916 loading=0
+IRAVU slow stage=4 ms=218.378 gcAge=32.135 loading=0
+IRAVU slow stage=4 ms=219.787 gcAge=32.354 loading=0
+IRAVU slow stage=4 ms=212.171 gcAge=32.567 loading=0
+IRAVU slow stage=4 ms=216.751 gcAge=32.783 loading=0
+IRAVU slow stage=4 ms=223.507 gcAge=33.007 loading=0
+IRAVU slow stage=4 ms=212.553 gcAge=33.219 loading=0
+IRAVU slow stage=4 ms=218.584 gcAge=33.438 loading=0
+IRAVU slow stage=4 ms=206.286 gcAge=33.644 loading=0
+IRAVU slow stage=4 ms=252.576 gcAge=33.897 loading=0
+IRAVU slow stage=4 ms=270.671 gcAge=34.167 loading=0
+IRAVU stage=5 age=94.875519 residual=0.133780
+IRAVU slow stage=5 ms=217.838 gcAge=34.385 loading=0
+IRAVU slow stage=5 ms=218.488 gcAge=34.604 loading=0
+IRAVU slow stage=5 ms=224.264 gcAge=34.828 loading=0
+IRAVU slow stage=5 ms=213.498 gcAge=35.042 loading=0
+IRAVU slow stage=5 ms=225.900 gcAge=35.267 loading=0
+IRAVU slow stage=5 ms=220.930 gcAge=35.488 loading=0
+IRAVU slow stage=5 ms=209.105 gcAge=35.697 loading=0
+IRAVU slow stage=5 ms=207.251 gcAge=35.905 loading=0
+IRAVU slow stage=5 ms=252.122 gcAge=36.157 loading=0
+IRAVU slow stage=5 ms=207.057 gcAge=36.364 loading=0
+IRAVU slow stage=5 ms=210.258 gcAge=36.574 loading=0
+IRAVU slow stage=5 ms=209.062 gcAge=36.783 loading=0
+IRAVU slow stage=5 ms=209.083 gcAge=36.992 loading=0
+IRAVU slow stage=5 ms=208.988 gcAge=37.201 loading=0
+IRAVU slow stage=5 ms=228.364 gcAge=37.430 loading=0
+DEADAIR PASS arrow targets Ravi
+IRAVU slow stage=5 ms=212.833 gcAge=37.643 loading=0
+IRAVU slow stage=5 ms=208.718 gcAge=37.851 loading=0
+IRAVU slow stage=5 ms=257.749 gcAge=38.109 loading=0
+IRAVU slow stage=5 ms=218.341 gcAge=38.327 loading=0
+IRAVU slow stage=5 ms=215.052 gcAge=38.542 loading=0
+IRAVU slow stage=5 ms=215.256 gcAge=38.758 loading=0
+IRAVU slow stage=5 ms=213.040 gcAge=38.971 loading=0
+IRAVU slow stage=5 ms=213.773 gcAge=39.184 loading=0
+IRAVU slow stage=5 ms=219.343 gcAge=39.404 loading=0
+IRAVU stage=6 age=100.114212 residual=0.172450
+IRAVU slow stage=6 ms=220.147 gcAge=39.624 loading=0
+IRAVU slow stage=6 ms=212.110 gcAge=39.836 loading=0
+IRAVU slow stage=6 ms=286.768 gcAge=40.123 loading=0
+IRAVU slow stage=6 ms=220.886 gcAge=40.344 loading=0
+IRAVU slow stage=6 ms=251.158 gcAge=40.595 loading=0
+DEADAIR PASS normal power and joke
+IRAVU slow stage=6 ms=239.406 gcAge=40.834 loading=0
+IRAVU slow stage=6 ms=241.566 gcAge=41.076 loading=0
+IRAVU slow stage=6 ms=212.590 gcAge=41.288 loading=0
+IRAVU slow stage=6 ms=217.647 gcAge=41.506 loading=0
+IRAVU slow stage=6 ms=219.907 gcAge=41.726 loading=0
+IRAVU slow stage=6 ms=216.709 gcAge=41.943 loading=0
+IRAVU slow stage=6 ms=261.340 gcAge=42.204 loading=0
+IRAVU slow stage=6 ms=275.863 gcAge=42.480 loading=0
+IRAVU slow stage=6 ms=217.444 gcAge=42.697 loading=0
+IRAVU slow stage=6 ms=220.552 gcAge=42.918 loading=0
+IRAVU slow stage=6 ms=216.534 gcAge=43.134 loading=0
+IRAVU slow stage=6 ms=228.273 gcAge=43.363 loading=0
+IRAVU stage=7 age=104.076904 residual=0.135142
+IRAVU slow stage=7 ms=224.100 gcAge=43.587 loading=0
+IRAVU slow stage=7 ms=186.139 gcAge=43.773 loading=0
+IRAVU slow stage=7 ms=189.214 gcAge=43.962 loading=0
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+IRAVU slow stage=7 ms=184.670 gcAge=44.147 loading=0
+IRAVU slow stage=7 ms=211.426 gcAge=44.358 loading=0
+IRAVU slow stage=7 ms=266.263 gcAge=44.624 loading=0
+IRAVU slow stage=7 ms=216.862 gcAge=44.841 loading=0
+IRAVU slow stage=7 ms=225.171 gcAge=45.067 loading=0
+IRAVU slow stage=7 ms=213.899 gcAge=45.280 loading=0
+IRAVU slow stage=7 ms=209.898 gcAge=45.490 loading=0
+IRAVU slow stage=7 ms=207.515 gcAge=45.698 loading=0
+IRAVU slow stage=7 ms=211.338 gcAge=45.909 loading=0
+IRAVU slow stage=7 ms=220.977 gcAge=46.130 loading=0
+IRAVU slow stage=7 ms=210.644 gcAge=46.341 loading=0
+IRAVU slow stage=7 ms=213.555 gcAge=46.554 loading=0
+IRAVU slow stage=7 ms=214.584 gcAge=46.769 loading=0
+IRAVU slow stage=7 ms=209.660 gcAge=46.979 loading=0
+IRAVU slow stage=7 ms=203.922 gcAge=47.183 loading=0
+IRAVU slow stage=7 ms=215.203 gcAge=47.398 loading=0
+IRAVU slow stage=7 ms=220.190 gcAge=47.618 loading=0
+IRAVU stage=8 age=108.320557 residual=0.000000
+IRAVU slow stage=8 ms=212.460 gcAge=47.830 loading=0
+IRAVU slow stage=8 ms=216.847 gcAge=48.047 loading=0
+IRAVU slow stage=8 ms=213.867 gcAge=48.261 loading=0
+IRAVU slow stage=8 ms=206.462 gcAge=48.468 loading=0
+IRAVU slow stage=8 ms=208.037 gcAge=48.676 loading=0
+DEADAIR PASS working pocket lighter
+IRAVU slow stage=8 ms=212.741 gcAge=48.888 loading=0
+IRAVU slow stage=8 ms=220.426 gcAge=49.109 loading=0
+IRAVU slow stage=8 ms=202.601 gcAge=49.311 loading=0
+IRAVU slow stage=8 ms=201.963 gcAge=49.513 loading=0
+IRAVU slow stage=8 ms=213.032 gcAge=49.726 loading=0
+IRAVU slow stage=8 ms=200.469 gcAge=49.927 loading=0
+IRAVU slow stage=8 ms=201.875 gcAge=50.129 loading=0
+IRAVU slow stage=8 ms=197.993 gcAge=50.327 loading=0
+IRAVU slow stage=8 ms=195.139 gcAge=50.522 loading=0
+IRAVU slow stage=8 ms=216.766 gcAge=50.739 loading=0
+IRAVU slow stage=8 ms=200.944 gcAge=50.940 loading=0
+IRAVU slow stage=8 ms=188.855 gcAge=51.128 loading=0
+IRAVU slow stage=8 ms=186.666 gcAge=51.315 loading=0
+IRAVU stage=9 age=111.986755 residual=0.000000
+IRAVU slow stage=9 ms=181.552 gcAge=51.497 loading=0
+IRAVU slow stage=9 ms=206.364 gcAge=51.703 loading=0
+IRAVU slow stage=9 ms=188.319 gcAge=51.891 loading=0
+IRAVU slow stage=9 ms=195.277 gcAge=52.087 loading=0
+IRAVU slow stage=9 ms=171.040 gcAge=52.258 loading=0
+IRAVU slow stage=9 ms=166.118 gcAge=52.424 loading=0
+IRAVU slow stage=9 ms=183.254 gcAge=52.607 loading=0
+IRAVU slow stage=9 ms=189.444 gcAge=52.796 loading=0
+IRAVU slow stage=9 ms=184.981 gcAge=52.981 loading=0
+IRAVU slow stage=9 ms=191.240 gcAge=53.173 loading=0
+IRAVU slow stage=9 ms=195.070 gcAge=53.368 loading=0
+IRAVU slow stage=9 ms=179.677 gcAge=53.547 loading=0
+IRAVU slow stage=9 ms=189.403 gcAge=53.737 loading=0
+IRAVU slow stage=9 ms=176.582 gcAge=53.913 loading=0
+IRAVU slow stage=9 ms=177.419 gcAge=54.091 loading=0
+IRAVU slow stage=9 ms=173.633 gcAge=54.264 loading=0
+IRAVU slow stage=9 ms=174.140 gcAge=54.439 loading=0
+IRAVU slow stage=9 ms=177.384 gcAge=54.616 loading=0
+IRAVU slow stage=9 ms=173.359 gcAge=54.789 loading=0
+IRAVU slow stage=9 ms=177.410 gcAge=54.967 loading=0
+IRAVU slow stage=9 ms=195.028 gcAge=55.162 loading=0
+IRAVU slow stage=9 ms=186.281 gcAge=55.348 loading=0
+IRAVU slow stage=9 ms=172.815 gcAge=55.521 loading=0
+IRAVU slow stage=9 ms=205.372 gcAge=55.726 loading=0
+IRAVU slow stage=9 ms=174.543 gcAge=55.901 loading=0
+IRAVU slow stage=9 ms=179.193 gcAge=56.080 loading=0
+IRAVU slow stage=9 ms=176.690 gcAge=56.257 loading=0
+IRAVU slow stage=9 ms=182.661 gcAge=56.439 loading=0
+IRAVU slow stage=9 ms=194.102 gcAge=56.633 loading=0
+IRAVU slow stage=9 ms=181.877 gcAge=56.815 loading=0
+IRAVU slow stage=9 ms=178.651 gcAge=56.994 loading=0
+IRAVU slow stage=9 ms=174.955 gcAge=57.169 loading=0
+IRAVU slow stage=9 ms=189.355 gcAge=57.358 loading=0
+IRAVU slow stage=9 ms=178.179 gcAge=57.536 loading=0
+IRAVU slow stage=9 ms=187.722 gcAge=57.724 loading=0
+IRAVU slow stage=9 ms=181.161 gcAge=57.905 loading=0
+IRAVU slow stage=9 ms=178.497 gcAge=58.084 loading=0
+IRAVU slow stage=9 ms=193.349 gcAge=58.277 loading=0
+IRAVU slow stage=9 ms=189.777 gcAge=58.467 loading=0
+IRAVU slow stage=9 ms=178.630 gcAge=58.646 loading=0
+IRAVU slow stage=9 ms=187.720 gcAge=58.833 loading=0
+IRAVU slow stage=9 ms=185.874 gcAge=59.019 loading=0
+IRAVU slow stage=9 ms=174.257 gcAge=59.193 loading=0
+IRAVU slow stage=9 ms=184.676 gcAge=59.378 loading=0
+IRAVU stage=10 age=120.046806 residual=0.000000
+IRAVU slow stage=10 ms=178.629 gcAge=59.557 loading=0
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU slow stage=10 ms=175.585 gcAge=59.732 loading=0
+IRAVU slow stage=10 ms=178.636 gcAge=59.911 loading=0
+IRAVU slow stage=10 ms=171.364 gcAge=60.082 loading=0
+IRAVU slow stage=10 ms=175.750 gcAge=60.258 loading=0
+IRAVU slow stage=10 ms=168.687 gcAge=60.427 loading=0
+IRAVU slow stage=10 ms=169.004 gcAge=60.596 loading=0
+IRAVU slow stage=10 ms=171.179 gcAge=60.767 loading=0
+IRAVU slow stage=10 ms=168.493 gcAge=60.935 loading=0
+IRAVU slow stage=10 ms=170.313 gcAge=61.106 loading=0
+IRAVU stage=11 age=121.764572 residual=0.000000
+IRAVU slow stage=11 ms=168.880 gcAge=0.150 loading=0
+IRAVU slow stage=11 ms=148.341 gcAge=0.299 loading=0
+IRAVU slow stage=11 ms=148.242 gcAge=0.447 loading=0
+IRAVU slow stage=11 ms=146.864 gcAge=0.594 loading=0
+IRAVU slow stage=11 ms=153.772 gcAge=0.748 loading=0
+IRAVU slow stage=11 ms=151.482 gcAge=0.899 loading=0
+IRAVU slow stage=11 ms=141.081 gcAge=1.040 loading=0
+IRAVU slow stage=11 ms=122.038 gcAge=1.162 loading=0
+IRAVU slow stage=11 ms=127.578 gcAge=1.290 loading=0
+IRAVU slow stage=11 ms=128.655 gcAge=1.418 loading=0
+IRAVU slow stage=11 ms=144.737 gcAge=1.563 loading=0
+IRAVU slow stage=11 ms=160.042 gcAge=1.723 loading=0
+IRAVU slow stage=11 ms=186.124 gcAge=1.909 loading=0
+IRAVU slow stage=11 ms=176.541 gcAge=2.086 loading=0
+IRAVU slow stage=11 ms=183.882 gcAge=2.270 loading=0
+IRAVU slow stage=11 ms=172.821 gcAge=2.443 loading=0
+IRAVU slow stage=11 ms=170.314 gcAge=2.613 loading=0
+IRAVU slow stage=11 ms=164.106 gcAge=2.777 loading=0
+IRAVU slow stage=11 ms=159.994 gcAge=2.937 loading=0
+IRAVU slow stage=11 ms=158.712 gcAge=3.096 loading=0
+IRAVU slow stage=11 ms=157.552 gcAge=3.253 loading=0
+IRAVU slow stage=11 ms=151.598 gcAge=3.405 loading=0
+IRAVU stage=12 age=125.181290 residual=0.016711
+IRAVU slow stage=12 ms=161.852 gcAge=3.567 loading=0
+IRAVU slow stage=12 ms=154.711 gcAge=3.721 loading=0
+IRAVU slow stage=12 ms=154.543 gcAge=3.876 loading=0
+IRAVU slow stage=12 ms=133.878 gcAge=4.010 loading=0
+IRAVU slow stage=12 ms=132.309 gcAge=4.142 loading=0
+IRAVU slow stage=12 ms=138.131 gcAge=4.280 loading=0
+IRAVU slow stage=12 ms=159.711 gcAge=4.440 loading=0
+IRAVU slow stage=12 ms=158.797 gcAge=4.599 loading=0
+IRAVU slow stage=12 ms=130.925 gcAge=4.730 loading=0
+IRAVU slow stage=12 ms=141.367 gcAge=4.871 loading=0
+IRAVU slow stage=12 ms=133.376 gcAge=5.005 loading=0
+IRAVU slow stage=12 ms=132.992 gcAge=5.138 loading=0
+IRAVU slow stage=12 ms=132.728 gcAge=5.270 loading=0
+IRAVU slow stage=12 ms=140.838 gcAge=5.411 loading=0
+IRAVU slow stage=12 ms=184.505 gcAge=5.596 loading=0
+DEADAIR PASS death and lasting damage
+IRAVU slow stage=12 ms=133.134 gcAge=5.729 loading=0
+IRAVU slow stage=12 ms=141.392 gcAge=5.870 loading=0
+IRAVU slow stage=12 ms=132.817 gcAge=6.003 loading=0
+IRAVU slow stage=12 ms=129.462 gcAge=6.132 loading=0
+IRAVU slow stage=12 ms=131.485 gcAge=6.264 loading=0
+IRAVU slow stage=12 ms=142.502 gcAge=6.406 loading=0
+IRAVU slow stage=12 ms=170.251 gcAge=6.577 loading=0
+IRAVU slow stage=12 ms=137.077 gcAge=6.714 loading=0
+IRAVU slow stage=12 ms=130.995 gcAge=6.845 loading=0
+IRAVU slow stage=12 ms=136.532 gcAge=6.981 loading=0
+IRAVU slow stage=12 ms=132.625 gcAge=7.114 loading=0
+IRAVU slow stage=12 ms=130.557 gcAge=7.244 loading=0
+IRAVU slow stage=12 ms=130.601 gcAge=7.375 loading=0
+IRAVU slow stage=12 ms=133.475 gcAge=7.508 loading=0
+IRAVU slow stage=12 ms=132.546 gcAge=7.641 loading=0
+IRAVU slow stage=12 ms=128.116 gcAge=7.769 loading=0
+IRAVU slow stage=12 ms=133.919 gcAge=7.903 loading=0
+IRAVU slow stage=12 ms=133.706 gcAge=8.037 loading=0
+IRAVU slow stage=12 ms=130.245 gcAge=8.167 loading=0
+IRAVU slow stage=12 ms=129.822 gcAge=8.297 loading=0
+IRAVU slow stage=12 ms=159.724 gcAge=8.457 loading=0
+IRAVU slow stage=12 ms=168.830 gcAge=8.625 loading=0
+IRAVU slow stage=12 ms=164.135 gcAge=8.790 loading=0
+IRAVU slow stage=12 ms=151.651 gcAge=8.941 loading=0
+IRAVU slow stage=12 ms=134.779 gcAge=9.076 loading=0
+IRAVU slow stage=12 ms=154.712 gcAge=9.231 loading=0
+IRAVU slow stage=12 ms=146.795 gcAge=9.377 loading=0
+IRAVU slow stage=12 ms=142.263 gcAge=9.520 loading=0
+IRAVU slow stage=12 ms=131.508 gcAge=9.651 loading=0
+IRAVU slow stage=12 ms=146.760 gcAge=9.798 loading=0
+DEADAIR PASS cross covers second face from left
+DEADAIR PASS warning on top printed sheet
+DEADAIR PASS only Ravi marked and warning present
+DEADAIR PASS target Portrait hit Portrait
+DEADAIR PASS target News hit News
+DEADAIR PASS target Door hit Door
+DEADAIR PASS bedroom locked first
+DEADAIR PASS target Exit hit Exit
+IRAVU stage=13 age=138.923386 residual=0.000000
+DEADAIR PASS locked entrance ends slice
+CAST updates=8758 poses=35032 poseUs=115.01 behaviourUs=11.40 gpuMeanMs=0.000 contacts=0
+IRAVU workUs=80.97 peakOneShots=7
+IRAVU ritual n=159 fps=4.47 low1=3.43 p95=268.70 p99=286.77 worst=297.04
+IRAVU death n=90 fps=5.91 low1=4.85 p95=195.03 p99=206.36 worst=206.36
+IRAVU route n=5217 fps=48.94 low1=3.78 p95=168.49 p99=224.34 worst=1104.72
+DEADAIR END errors=0 seated=1

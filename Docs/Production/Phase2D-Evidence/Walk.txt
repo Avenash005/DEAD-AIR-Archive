@@ -1,0 +1,111 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS walk leg 0 X=88.375 Y=123.000 Z=90.150
+DEADAIR PASS walk leg 1 X=161.441 Y=229.319 Z=90.150
+DEADAIR PASS walk leg 2 X=651.176 Y=243.692 Z=90.150
+DEADAIR PASS walk leg 3 X=667.070 Y=409.229 Z=90.150
+DEADAIR PASS walk leg 4 X=752.439 Y=461.579 Z=90.150
+DEADAIR PASS walk leg 5 X=828.316 Y=549.893 Z=90.150
+DEADAIR PASS walk leg 6 X=834.403 Y=528.588 Z=90.150
+DEADAIR PASS walk leg 7 X=671.070 Y=435.853 Z=90.150
+DEADAIR PASS walk leg 8 X=662.415 Y=266.873 Z=90.150
+DEADAIR PASS walk leg 9 X=662.972 Y=-14.286 Z=90.150
+DEADAIR PASS walk leg 10 X=702.774 Y=-40.321 Z=90.150
+DEADAIR PASS walk leg 11 X=674.837 Y=-30.509 Z=90.150
+DEADAIR PASS walk leg 12 X=663.407 Y=231.124 Z=90.150
+DEADAIR PASS walk leg 13 X=426.758 Y=238.820 Z=90.150
+DEADAIR PASS walk leg 14 X=230.852 Y=242.724 Z=90.150
+DEADAIR PASS walk leg 15 X=219.062 Y=288.569 Z=90.150
+DEADAIR PASS walk leg 16 X=250.916 Y=213.052 Z=90.150
+DEADAIR PASS walk leg 17 X=422.349 Y=237.086 Z=90.150
+DEADAIR PASS walk leg 18 X=650.173 Y=243.632 Z=90.150
+DEADAIR PASS walk leg 19 X=666.091 Y=420.030 Z=90.150
+DEADAIR PASS walk leg 20 X=815.559 Y=569.801 Z=90.150
+DEADAIR PASS walk leg 21 X=677.774 Y=434.592 Z=90.150
+DEADAIR PASS walk leg 22 X=665.732 Y=256.918 Z=90.150
+DEADAIR PASS walk leg 23 X=418.578 Y=244.469 Z=90.150
+DEADAIR PASS walk leg 24 X=239.390 Y=247.739 Z=90.150
+DEADAIR PASS continuous arrival to dinner
+DEADAIR PASS ordinary dinner without disturbances
+IRAVU slow stage=0 ms=37.400 gcAge=38.010 loading=0
+IRAVU slow stage=0 ms=41.091 gcAge=38.051 loading=0
+IRAVU slow stage=0 ms=70.548 gcAge=40.491 loading=0
+IRAVU slow stage=0 ms=54.792 gcAge=40.546 loading=0
+IRAVU slow stage=0 ms=34.901 gcAge=41.935 loading=0
+IRAVU slow stage=0 ms=85.265 gcAge=42.020 loading=0
+IRAVU slow stage=0 ms=37.168 gcAge=42.057 loading=0
+IRAVU slow stage=0 ms=33.712 gcAge=46.891 loading=0
+IRAVU slow stage=0 ms=60.748 gcAge=47.354 loading=0
+IRAVU slow stage=0 ms=43.841 gcAge=47.442 loading=0
+IRAVU slow stage=0 ms=97.135 gcAge=47.539 loading=0
+IRAVU slow stage=0 ms=35.361 gcAge=49.994 loading=0
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+IRAVU slow stage=0 ms=59.002 gcAge=56.956 loading=0
+IRAVU slow stage=0 ms=71.217 gcAge=57.028 loading=0
+IRAVU slow stage=0 ms=44.751 gcAge=0.003 loading=0
+IRAVU slow stage=0 ms=33.835 gcAge=4.112 loading=0
+IRAVU slow stage=0 ms=34.405 gcAge=4.146 loading=0
+IRAVU slow stage=0 ms=39.864 gcAge=4.186 loading=0
+IRAVU slow stage=0 ms=34.739 gcAge=4.221 loading=0
+IRAVU slow stage=0 ms=38.155 gcAge=5.449 loading=0
+IRAVU slow stage=0 ms=36.212 gcAge=5.486 loading=0
+IRAVU stage=1 age=71.611992 residual=0.003372
+IRAVU stage=2 age=73.329590 residual=0.000000
+DEADAIR PASS contextual board interaction
+IRAVU slow stage=2 ms=46.324 gcAge=16.057 loading=0
+IRAVU slow stage=2 ms=95.496 gcAge=16.153 loading=0
+IRAVU slow stage=2 ms=36.392 gcAge=16.189 loading=0
+DEADAIR PASS pointer travels hands free
+IRAVU stage=3 age=84.330132 residual=0.000619
+DEADAIR PASS board rotates and movement returns
+DEADAIR PASS three distinct retreat positions
+IRAVU stage=4 age=88.336975 residual=0.007372
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU slow stage=4 ms=36.215 gcAge=32.984 loading=0
+IRAVU slow stage=4 ms=41.827 gcAge=33.026 loading=0
+IRAVU slow stage=4 ms=41.734 gcAge=33.067 loading=0
+IRAVU stage=5 age=95.329971 residual=0.000314
+DEADAIR PASS arrow targets Ravi
+IRAVU stage=6 age=100.545845 residual=0.016199
+DEADAIR PASS normal power and joke
+IRAVU stage=7 age=104.534225 residual=0.004576
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+IRAVU slow stage=7 ms=45.400 gcAge=45.626 loading=0
+IRAVU slow stage=7 ms=56.681 gcAge=47.227 loading=0
+IRAVU slow stage=7 ms=52.489 gcAge=47.280 loading=0
+IRAVU stage=8 age=108.545219 residual=0.000000
+DEADAIR PASS working pocket lighter
+IRAVU stage=9 age=112.029968 residual=0.000000
+IRAVU slow stage=9 ms=90.675 gcAge=52.715 loading=0
+IRAVU slow stage=9 ms=45.518 gcAge=52.761 loading=0
+IRAVU slow stage=9 ms=40.209 gcAge=57.444 loading=0
+IRAVU stage=10 age=120.034042 residual=0.000000
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU stage=11 age=121.688316 residual=0.000000
+IRAVU slow stage=11 ms=40.589 gcAge=0.003 loading=0
+IRAVU stage=12 age=125.095039 residual=0.006713
+DEADAIR PASS death and lasting damage
+DEADAIR PASS walk leg 61 X=649.964 Y=244.356 Z=90.000
+DEADAIR PASS walk leg 62 X=469.862 Y=244.025 Z=90.000
+DEADAIR PASS walk leg 63 X=218.399 Y=235.463 Z=90.000
+DEADAIR PASS walk leg 64 X=160.346 Y=332.537 Z=90.000
+DEADAIR PASS walk leg 65 X=208.335 Y=308.776 Z=90.000
+DEADAIR PASS walk leg 66 X=162.519 Y=237.669 Z=90.000
+DEADAIR PASS walk leg 67 X=129.999 Y=137.768 Z=90.000
+IRAVU stage=13 age=139.146774 residual=0.000000
+DEADAIR PASS continuous traversal through both locks
+CAST updates=14747 poses=58988 poseUs=121.36 behaviourUs=10.87 gpuMeanMs=0.000 contacts=0
+IRAVU workUs=105.46 peakOneShots=5
+IRAVU ritual n=3186 fps=90.46 low1=29.96 p95=19.34 p99=24.16 worst=95.50
+IRAVU death n=1450 fps=96.22 low1=31.28 p95=18.81 p99=22.90 worst=90.68
+IRAVU route n=14745 fps=102.04 low1=32.60 p95=17.12 p99=22.49 worst=97.14
+DEADAIR END errors=0 seated=1

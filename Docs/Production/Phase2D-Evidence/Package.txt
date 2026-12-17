@@ -1,0 +1,8 @@
+Build command time: 79.01 s
+LogCook: Display: Found 907 cooked package(s) in package store.
+LogCook: Display: Cooked packages 893 Packages Remain 0 Total 893
+Cook command time: 60.41 s
+Stage command time: 10.99 s
+BuildCookRun time: 152.98 s
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)

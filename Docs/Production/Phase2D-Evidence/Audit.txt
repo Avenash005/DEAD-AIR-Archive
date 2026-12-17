@@ -1,0 +1,17 @@
+PASS cook = Mani, mesh loaded and recording cues assigned
+PASS humorous friend = Ravi, mesh loaded and recording cues assigned
+PASS frightened friend = Selva, mesh loaded and recording cues assigned
+PASS sick friend = Arun, mesh loaded and recording cues assigned
+PASS player = Karthik, mesh loaded and recording cues assigned
+PASS roster matches the five male roles in CHARACTER-DESIGN. Appearance checked separately in Lineup.jpg.
+PASS Home HUD returns after caption, contextual prompt and fade
+PASS Test all 13 transitions in order once, relief 4.000048 s from float age less residual
+PASS Walk all 13 transitions in order once, relief 4.000003 s from float age less residual
+PASS Record all 13 transitions in order once, relief 4.000000 s from float age less residual
+PASS StandaloneWalk all 13 transitions in order once, relief 4.000033 s from float age less residual
+Walk audio underrun messages 0, frames over 33 ms 34, within 50 ms after GC 2, loading flag 0
+Record audio underrun messages 1, frames over 33 ms 326, within 50 ms after GC 1, loading flag 0
+StandaloneWalk audio underrun messages 5, frames over 33 ms 118, within 50 ms after GC 0, loading flag 0
+PASS prior tracked maps, assets and configuration match phase2d-start
+Walk peak machine GPU memory 4734 MiB, 154 one-second samples
+Test peak machine GPU memory 4731 MiB, 148 one-second samples

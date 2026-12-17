@@ -1,0 +1,231 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS companion begins cooking
+DEADAIR PASS Ravi seated and Selva at window
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=151.3
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS gain adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS ambience adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS subtitle toggle
+EVENING preset=0 requestedPercentage=75
+EVENING preset=1 requestedPercentage=50
+DEADAIR PASS picture save and reload with existing controls
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS cook conversation and speaker
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS companion followed to kitchen threshold
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS midpoint bandage restored
+DEADAIR PASS visible bandage bone after restore or application
+DEADAIR PASS Arun crossed bedroom threshold and lay down
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+DEADAIR PASS three eating after kitchen walk
+DEADAIR PASS clear character capsule sweeps
+DEADAIR PASS four seated places
+DEADAIR PASS ordinary dinner without disturbances
+IRAVU slow stage=0 ms=96.579 gcAge=15.983 loading=0
+IRAVU slow stage=0 ms=82.299 gcAge=16.066 loading=0
+IRAVU slow stage=0 ms=34.061 gcAge=16.100 loading=0
+IRAVU slow stage=0 ms=61.002 gcAge=16.797 loading=0
+IRAVU slow stage=0 ms=79.329 gcAge=16.876 loading=0
+IRAVU slow stage=0 ms=33.340 gcAge=16.909 loading=0
+IRAVU slow stage=0 ms=265.223 gcAge=20.153 loading=0
+IRAVU slow stage=0 ms=35.764 gcAge=20.816 loading=0
+IRAVU slow stage=0 ms=99.339 gcAge=20.915 loading=0
+IRAVU slow stage=0 ms=61.151 gcAge=20.976 loading=0
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+IRAVU stage=1 age=50.630039 residual=0.010218
+IRAVU slow stage=1 ms=244.040 gcAge=51.737 loading=0
+IRAVU slow stage=1 ms=56.902 gcAge=52.339 loading=0
+IRAVU slow stage=1 ms=96.465 gcAge=52.436 loading=0
+IRAVU slow stage=1 ms=42.717 gcAge=52.479 loading=0
+IRAVU stage=2 age=52.336948 residual=0.000000
+DEADAIR PASS contextual board interaction
+IRAVU slow stage=2 ms=319.210 gcAge=54.929 loading=0
+IRAVU slow stage=2 ms=91.568 gcAge=55.425 loading=0
+IRAVU slow stage=2 ms=127.215 gcAge=55.552 loading=0
+IRAVU slow stage=2 ms=46.931 gcAge=55.599 loading=0
+IRAVU slow stage=2 ms=33.005 gcAge=56.419 loading=0
+IRAVU slow stage=2 ms=34.246 gcAge=56.453 loading=0
+IRAVU slow stage=2 ms=41.537 gcAge=56.495 loading=0
+IRAVU slow stage=2 ms=60.557 gcAge=57.348 loading=0
+IRAVU slow stage=2 ms=114.571 gcAge=57.462 loading=0
+IRAVU slow stage=2 ms=47.090 gcAge=57.510 loading=0
+IRAVU slow stage=2 ms=34.071 gcAge=58.056 loading=0
+IRAVU slow stage=2 ms=108.500 gcAge=58.165 loading=0
+IRAVU slow stage=2 ms=34.768 gcAge=58.200 loading=0
+IRAVU slow stage=2 ms=44.779 gcAge=58.938 loading=0
+IRAVU slow stage=2 ms=63.768 gcAge=59.002 loading=0
+IRAVU slow stage=2 ms=35.361 gcAge=59.603 loading=0
+IRAVU slow stage=2 ms=45.113 gcAge=59.648 loading=0
+IRAVU slow stage=2 ms=35.024 gcAge=60.242 loading=0
+IRAVU slow stage=2 ms=42.717 gcAge=60.318 loading=0
+IRAVU slow stage=2 ms=53.070 gcAge=60.371 loading=0
+IRAVU slow stage=2 ms=40.714 gcAge=60.412 loading=0
+IRAVU slow stage=2 ms=38.943 gcAge=60.451 loading=0
+IRAVU slow stage=2 ms=80.156 gcAge=0.007 loading=0
+DEADAIR PASS pointer travels hands free
+IRAVU stage=3 age=63.342487 residual=0.005570
+CAST path contact StaticMeshActor_731 at X=392.104 Y=76.515 Z=0.039
+DEADAIR PASS board rotates and movement returns
+IRAVU slow stage=3 ms=248.971 gcAge=4.924 loading=0
+IRAVU slow stage=3 ms=46.642 gcAge=5.317 loading=0
+IRAVU slow stage=3 ms=124.458 gcAge=5.441 loading=0
+IRAVU slow stage=3 ms=61.794 gcAge=5.503 loading=0
+DEADAIR PASS three distinct retreat positions
+IRAVU slow stage=3 ms=86.045 gcAge=6.263 loading=0
+IRAVU slow stage=3 ms=38.659 gcAge=6.301 loading=0
+IRAVU stage=4 age=67.344421 residual=0.007518
+IRAVU slow stage=4 ms=41.112 gcAge=6.940 loading=0
+IRAVU slow stage=4 ms=46.969 gcAge=6.987 loading=0
+IRAVU slow stage=4 ms=33.963 gcAge=7.021 loading=0
+IRAVU slow stage=4 ms=78.778 gcAge=9.034 loading=0
+IRAVU slow stage=4 ms=37.616 gcAge=9.071 loading=0
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU slow stage=4 ms=417.213 gcAge=9.855 loading=0
+IRAVU slow stage=4 ms=62.171 gcAge=10.205 loading=0
+IRAVU slow stage=4 ms=118.872 gcAge=10.323 loading=0
+IRAVU slow stage=4 ms=93.375 gcAge=10.417 loading=0
+DEADAIR PASS reduced flashes
+IRAVU slow stage=4 ms=36.872 gcAge=10.978 loading=0
+IRAVU slow stage=4 ms=34.814 gcAge=11.013 loading=0
+IRAVU slow stage=4 ms=36.932 gcAge=11.050 loading=0
+IRAVU stage=5 age=74.346245 residual=0.009330
+IRAVU slow stage=5 ms=236.625 gcAge=14.770 loading=0
+IRAVU slow stage=5 ms=41.570 gcAge=15.213 loading=0
+IRAVU slow stage=5 ms=95.919 gcAge=15.309 loading=0
+IRAVU slow stage=5 ms=105.702 gcAge=15.415 loading=0
+DEADAIR PASS arrow targets Ravi
+IRAVU slow stage=5 ms=226.889 gcAge=16.765 loading=0
+IRAVU slow stage=5 ms=47.914 gcAge=17.258 loading=0
+IRAVU slow stage=5 ms=102.373 gcAge=17.361 loading=0
+IRAVU slow stage=5 ms=106.529 gcAge=17.467 loading=0
+IRAVU stage=6 age=79.543968 residual=0.007009
+DEADAIR PASS normal power and joke
+IRAVU slow stage=6 ms=288.021 gcAge=20.025 loading=0
+IRAVU slow stage=6 ms=73.555 gcAge=20.537 loading=0
+IRAVU slow stage=6 ms=115.668 gcAge=20.653 loading=0
+IRAVU slow stage=6 ms=43.828 gcAge=20.697 loading=0
+IRAVU slow stage=6 ms=95.134 gcAge=21.629 loading=0
+IRAVU slow stage=6 ms=38.763 gcAge=21.668 loading=0
+IRAVU slow stage=6 ms=43.875 gcAge=22.458 loading=0
+IRAVU slow stage=6 ms=84.447 gcAge=22.543 loading=0
+IRAVU stage=7 age=83.539711 residual=0.002704
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+IRAVU slow stage=7 ms=427.883 gcAge=23.569 loading=0
+IRAVU stage=8 age=87.556015 residual=0.000000
+DEADAIR PASS working pocket lighter
+IRAVU slow stage=8 ms=261.769 gcAge=27.694 loading=0
+IRAVU slow stage=8 ms=53.099 gcAge=28.222 loading=0
+IRAVU slow stage=8 ms=75.185 gcAge=28.297 loading=0
+IRAVU slow stage=8 ms=36.171 gcAge=28.334 loading=0
+DEADAIR PASS lighter off
+IRAVU stage=9 age=91.037323 residual=0.000000
+DEADAIR PASS looking away holds witness clock
+IRAVU slow stage=9 ms=214.551 gcAge=36.332 loading=0
+IRAVU slow stage=9 ms=83.512 gcAge=36.935 loading=0
+IRAVU slow stage=9 ms=112.947 gcAge=37.048 loading=0
+IRAVU slow stage=9 ms=35.263 gcAge=37.083 loading=0
+IRAVU slow stage=9 ms=61.138 gcAge=37.689 loading=0
+IRAVU slow stage=9 ms=49.219 gcAge=37.738 loading=0
+IRAVU slow stage=9 ms=36.820 gcAge=37.775 loading=0
+IRAVU stage=10 age=100.545601 residual=0.000000
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU stage=11 age=102.198753 residual=0.000000
+IRAVU slow stage=11 ms=155.592 gcAge=42.407 loading=0
+IRAVU slow stage=11 ms=66.139 gcAge=42.994 loading=0
+IRAVU slow stage=11 ms=92.720 gcAge=43.087 loading=0
+IRAVU slow stage=11 ms=38.062 gcAge=43.125 loading=0
+IRAVU slow stage=11 ms=38.853 gcAge=43.910 loading=0
+IRAVU slow stage=11 ms=47.115 gcAge=43.957 loading=0
+IRAVU slow stage=11 ms=37.043 gcAge=43.994 loading=0
+IRAVU stage=12 age=105.608360 residual=0.009633
+IRAVU slow stage=12 ms=36.063 gcAge=46.128 loading=0
+DEADAIR PASS death and lasting damage
+IRAVU slow stage=12 ms=208.152 gcAge=47.033 loading=0
+DEADAIR PASS cross covers second face from left
+DEADAIR PASS warning on top printed sheet
+DEADAIR PASS only Ravi marked and warning present
+DEADAIR PASS target Portrait hit Portrait
+IRAVU slow stage=12 ms=283.023 gcAge=53.611 loading=0
+DEADAIR PASS target News hit News
+IRAVU slow stage=12 ms=176.456 gcAge=55.013 loading=0
+IRAVU slow stage=12 ms=41.006 gcAge=55.667 loading=0
+IRAVU slow stage=12 ms=33.642 gcAge=55.729 loading=0
+IRAVU slow stage=12 ms=56.751 gcAge=55.786 loading=0
+IRAVU slow stage=12 ms=55.537 gcAge=55.841 loading=0
+IRAVU slow stage=12 ms=38.380 gcAge=55.879 loading=0
+IRAVU slow stage=12 ms=43.274 gcAge=55.923 loading=0
+DEADAIR PASS target Door hit Door
+DEADAIR PASS bedroom locked first
+IRAVU slow stage=12 ms=189.544 gcAge=57.287 loading=0
+DEADAIR PASS target Exit hit Exit
+IRAVU stage=13 age=119.386101 residual=0.000000
+DEADAIR PASS locked entrance ends slice
+IRAVU slow stage=13 ms=164.849 gcAge=59.525 loading=0
+IRAVU slow stage=13 ms=86.538 gcAge=60.250 loading=0
+IRAVU slow stage=13 ms=37.266 gcAge=60.287 loading=0
+IRAVU slow stage=13 ms=79.369 gcAge=0.004 loading=0
+CAST updates=11543 poses=46164 poseUs=134.01 behaviourUs=36.98 gpuMeanMs=0.000 contacts=372
+IRAVU workUs=106.03 peakOneShots=6
+IRAVU ritual n=2919 fps=82.78 low1=7.03 p95=21.33 p99=53.07 worst=427.88
+IRAVU death n=1774 fps=107.09 low1=15.03 p95=17.23 p99=28.73 worst=214.55
+IRAVU route n=10108 fps=93.10 low1=10.62 p95=18.91 p99=33.96 worst=427.88
+DEADAIR END errors=0 seated=1
