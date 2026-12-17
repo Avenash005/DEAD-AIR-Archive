@@ -1,0 +1,8 @@
+********** BUILD COMMAND COMPLETED **********
+LogCook: Display: INCREMENTAL COOK: Global settings are still valid. Keeping previously cooked packages for platform Windows and cooking only packages that have been modified.
+LogCook: Display: Found 851 cooked package(s) in package store.
+LogCook: Display: Cooked packages 863 Packages Remain 0 Total 863
+********** STAGE COMMAND COMPLETED **********
+BuildCookRun time: 172.14 s
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)

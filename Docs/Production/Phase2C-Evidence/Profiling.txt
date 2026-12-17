@@ -11,3 +11,16 @@ Route longest step 31 frame 42.07 GPU 8.45 game 13.35 render 40.73 RHI 24.78 ms
 Bare PSO wait notices 0 max reported ms 0
 Bare frames above 33.33 ms 20 render counter over 30 ms 19 loading samples 0 minimum GC age 14.067
 Bare longest step 31 frame 97.29 GPU 7.99 game 37.97 render 116.32 RHI 62.87 ms
+Marina PSO wait notices 0 max reported ms 0
+Marina frames above 33.33 ms 1 render counter over 30 ms 0 loading samples 0 minimum GC age 11.023
+Marina longest step 3 frame 82.25 GPU 7.31 game 2.01 render 7.42 RHI 3.66 ms
+Route battery status 1 remaining 30
+Bare battery status 2 remaining 27
+Route start status 2 remaining 30
+Route end status 2
+Bare start status 2 remaining 33
+Bare end status 2
+Marina start status 2 remaining 35
+Marina restart status 2
+Marina recovered start status 2
+Marina end status 2

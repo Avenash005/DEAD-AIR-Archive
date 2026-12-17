@@ -90,7 +90,9 @@ def archive():
             observations.append(f'{name} frames above 33.33 ms {len(stalls)} render counter over 30 ms {sum(float(r[6])>30 for r in stalls)} loading samples {sum(int(r[4]) for r in stalls)} minimum GC age {min(float(r[3]) for r in stalls)}')
             observations.append(f'{name} longest step {slow[0]} frame {slow[1]} GPU {slow[2]} game {slow[5]} render {slow[6]} RHI {slow[7]} ms')
     if (work/'power.txt').exists():
-        observations.extend(l for l in (work/'power.txt').read_text().splitlines() if re.fullmatch(r'[A-Za-z0-9 ]+',l))
+        power=(work/'power.txt').read_bytes()
+        encoding='utf-16' if power.startswith(b'\xff\xfe') else 'utf-8-sig'
+        observations.extend(l for l in power.decode(encoding).splitlines() if re.fullmatch(r'[A-Za-z0-9 ]+',l))
     (out/'Profiling.txt').write_text('\n'.join(observations)+'\n')
     for p in shots.glob('*.png'):
         if p.stem.startswith('Lab'):continue
@@ -100,7 +102,11 @@ def archive():
     for logname in ('UAT','CastUAT'):
         if not (work/(logname+'.log')).exists():continue
         lines=logtext(logname).splitlines()
-        (out/(logname+'.txt')).write_text('\n'.join(l for l in lines if l.startswith(('LogCook: Display: FULL COOK:', 'BuildCookRun time:', 'BUILD SUCCESSFUL','AutomationTool exiting with ExitCode=', '********** STAGE COMMAND COMPLETED')) or 'Packages Remain 0 Total' in l)+'\n')
+        markers=('LogCook: Display: FULL COOK:', 'LogCook: Display: INCREMENTAL COOK:',
+                 'BuildCookRun time:', 'BUILD SUCCESSFUL','AutomationTool exiting with ExitCode=',
+                 '********** STAGE COMMAND COMPLETED','********** BUILD COMMAND COMPLETED')
+        selected=[l for l in lines if l.startswith(markers) or 'Packages Remain 0 Total' in l or 'cooked package(s) in package store' in l]
+        (out/(logname+'.txt')).write_text('\n'.join(selected)+'\n')
 if __name__=='__main__':
     if 'review' in sys.argv:review()
     elif 'lab' in sys.argv:film(True)
