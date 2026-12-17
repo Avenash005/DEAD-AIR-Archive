@@ -25,6 +25,7 @@ public:
     UPROPERTY() bool TV=true;
     UPROPERTY() float SleepTime=0;
     UPROPERTY() float DinnerTime=0;
+    UPROPERTY() float GuideDistance=0;
     UPROPERTY() FVector Position=FVector::ZeroVector;
     UPROPERTY() FRotator Look=FRotator::ZeroRotator;
 };
@@ -42,6 +43,8 @@ public:
     bool Seated() const {return Facts && Facts->DinnerTime>=5;}
 private:
     UPROPERTY() TObjectPtr<UHomeSave> Facts;
+    friend struct FFriends;
+    TSharedPtr<struct FFriends> CastTeam;
     ABroadcastDirector* D=nullptr;
     APlayerController* PC=nullptr;
     TMap<FName,AActor*> Props;

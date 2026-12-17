@@ -1,0 +1,80 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Meena bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=257526
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS Meena begins cooking
+DEADAIR PASS Ravi seated and Selva at window
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=236.5
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS gain adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS ambience adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS subtitle toggle
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS kitchen round trip leg 0 at X=174.250 Y=228.736 Z=90.150
+DEADAIR PASS kitchen round trip leg 1 at X=622.741 Y=242.069 Z=90.150
+DEADAIR PASS kitchen round trip leg 2 at X=663.250 Y=410.364 Z=90.150
+DEADAIR PASS kitchen round trip leg 3 at X=776.928 Y=485.394 Z=90.150
+DEADAIR PASS kitchen round trip leg 4 at X=681.710 Y=432.650 Z=90.150
+DEADAIR PASS kitchen round trip leg 5 at X=664.397 Y=258.498 Z=90.150
+DEADAIR PASS kitchen round trip leg 6 at X=467.153 Y=241.036 Z=90.150
+DEADAIR PASS kitchen round trip leg 7 at X=178.587 Y=231.633 Z=90.150
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS cook conversation and speaker
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS companion followed to kitchen threshold
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS visible bandage bone after restore or application
+DEADAIR PASS Arun crossed bedroom threshold and lay down
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+HOME SLOW step=31 ms=42.07 gpuMs=8.45 gcAge=35.245 loading=0 gameMs=13.35 renderMs=40.73 rhiMs=24.78
+HOME SLOW step=31 ms=35.72 gpuMs=8.45 gcAge=35.280 loading=0 gameMs=16.64 renderMs=37.64 rhiMs=19.81
+DEADAIR PASS three eating after kitchen walk
+DEADAIR PASS four seated places
+HOME SLOW step=35 ms=38.71 gpuMs=8.87 gcAge=37.370 loading=0 gameMs=10.97 renderMs=35.59 rhiMs=15.64
+CAST updates=3665 poses=14660 poseUs=119.50 behaviourUs=15.26 gpuMeanMs=7.695 contacts=0
+HOME DETAIL medianMs=9.030 low1=37.42
+HOME ROUTE n=3518 fps=103.85 p95=13.34 p99=22.58 max=42.07
+DEADAIR END errors=0 seated=1
+Peak machine GPU MiB 2894

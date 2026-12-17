@@ -1,0 +1,60 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Meena bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=257526
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS studio rig load
+CAST still=Lab0001 time=0.6505
+CAST still=Lab0002 time=1.8698
+CAST still=Lab0003 time=2.0407
+CAST still=Lab0004 time=2.2181
+CAST still=Lab0005 time=2.4286
+CAST still=Lab0006 time=2.6679
+CAST still=Lab0007 time=2.8435
+CAST still=Lab0008 time=3.0270
+CAST still=Lab0009 time=3.2325
+CAST still=Lab0010 time=3.4560
+CAST still=Lab0011 time=3.6904
+CAST still=Lab0012 time=3.8880
+CAST still=Lab0013 time=4.1197
+CAST still=Lab0014 time=4.3833
+CAST still=Lab0015 time=4.5949
+CAST still=Lab0016 time=4.7883
+CAST still=Lab0017 time=5.0163
+CAST still=Lab0018 time=5.3054
+CAST still=Lab0019 time=5.4837
+CAST still=Lab0020 time=5.6643
+CAST still=Lab0021 time=5.8660
+CAST still=Lab0022 time=6.0850
+CAST still=Lab0023 time=6.3461
+CAST still=Lab0024 time=6.5574
+CAST still=Lab0025 time=6.7443
+CAST still=Lab0026 time=6.9509
+CAST still=Lab0027 time=7.1676
+CAST still=Lab0028 time=7.4061
+CAST still=Lab0029 time=7.6531
+CAST still=Lab0030 time=7.9002
+CAST still=Lab0031 time=8.1771
+CAST still=Lab0032 time=8.5453
+CAST still=Lab0033 time=8.7482
+CAST still=Lab0034 time=9.0165
+CAST still=Lab0035 time=9.3414
+CAST still=Lab0036 time=9.5908
+CAST still=Lab0037 time=9.8216
+CAST still=Lab0038 time=10.1240
+CAST still=Lab0039 time=10.4394
+CAST still=Lab0040 time=10.6462
+CAST still=Lab0041 time=10.8507
+CAST still=Lab0042 time=11.0525
+CAST still=Lab0043 time=11.2658
+CAST still=Lab0044 time=11.4895
+CAST still=Lab0045 time=11.7058
+CAST still=Lab0046 time=11.9565
+CAST still=Lab0047 time=12.1961
+CAST still=Lab0048 time=12.4345
+CAST still=Lab0049 time=12.7369
+CAST still=Lab0050 time=12.9313
+DEADAIR END errors=0 seated=0

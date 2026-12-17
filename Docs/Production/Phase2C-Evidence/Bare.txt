@@ -1,0 +1,90 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Meena bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=257526
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=235.8
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS gain adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS ambience adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS subtitle toggle
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS kitchen round trip leg 0 at X=174.685 Y=227.932 Z=90.150
+DEADAIR PASS kitchen round trip leg 1 at X=622.933 Y=242.005 Z=90.150
+DEADAIR PASS kitchen round trip leg 2 at X=663.564 Y=411.605 Z=90.150
+DEADAIR PASS kitchen round trip leg 3 at X=776.998 Y=485.507 Z=90.150
+DEADAIR PASS kitchen round trip leg 4 at X=680.710 Y=432.099 Z=90.150
+DEADAIR PASS kitchen round trip leg 5 at X=664.340 Y=259.544 Z=90.150
+DEADAIR PASS kitchen round trip leg 6 at X=467.617 Y=241.270 Z=90.150
+DEADAIR PASS kitchen round trip leg 7 at X=177.219 Y=231.589 Z=90.150
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+HOME SLOW step=5 ms=36.45 gpuMs=8.22 gcAge=14.067 loading=0 gameMs=9.90 renderMs=32.41 rhiMs=13.44
+HOME SLOW step=5 ms=66.61 gpuMs=8.14 gcAge=14.134 loading=0 gameMs=15.95 renderMs=70.07 rhiMs=39.14
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+HOME SLOW step=12 ms=88.07 gpuMs=6.52 gcAge=17.173 loading=0 gameMs=12.59 renderMs=75.18 rhiMs=24.38
+HOME SLOW step=12 ms=35.35 gpuMs=7.29 gcAge=17.208 loading=0 gameMs=40.70 renderMs=49.76 rhiMs=47.01
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+HOME SLOW step=15 ms=71.69 gpuMs=7.73 gcAge=18.504 loading=0 gameMs=13.15 renderMs=58.50 rhiMs=26.51
+HOME SLOW step=15 ms=63.02 gpuMs=8.08 gcAge=18.567 loading=0 gameMs=29.40 renderMs=76.97 rhiMs=61.24
+DEADAIR PASS aim Door hit Door
+HOME SLOW step=16 ms=40.47 gpuMs=7.74 gcAge=19.873 loading=0 gameMs=13.07 renderMs=39.44 rhiMs=22.01
+DEADAIR PASS bedroom unlocked
+HOME SLOW step=17 ms=41.80 gpuMs=7.85 gcAge=19.915 loading=0 gameMs=15.42 renderMs=42.86 rhiMs=26.33
+DEADAIR PASS walk through bedroom
+HOME SLOW step=18 ms=86.03 gpuMs=7.89 gcAge=21.135 loading=0 gameMs=7.82 renderMs=59.62 rhiMs=17.62
+HOME SLOW step=18 ms=63.47 gpuMs=8.38 gcAge=21.199 loading=0 gameMs=37.98 renderMs=88.13 rhiMs=58.15
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+HOME SLOW step=23 ms=34.35 gpuMs=7.79 gcAge=28.734 loading=0 gameMs=13.07 renderMs=34.86 rhiMs=18.96
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+HOME SLOW step=28 ms=84.70 gpuMs=7.70 gcAge=30.708 loading=0 gameMs=12.28 renderMs=80.56 rhiMs=39.70
+HOME SLOW step=28 ms=36.40 gpuMs=8.15 gcAge=30.745 loading=0 gameMs=24.92 renderMs=41.93 rhiMs=36.59
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+HOME SLOW step=30 ms=44.04 gpuMs=7.86 gcAge=31.463 loading=0 gameMs=9.21 renderMs=29.88 rhiMs=11.77
+HOME SLOW step=30 ms=96.05 gpuMs=8.01 gcAge=31.560 loading=0 gameMs=26.89 renderMs=107.26 rhiMs=48.67
+HOME SLOW step=30 ms=33.88 gpuMs=8.04 gcAge=31.593 loading=0 gameMs=27.36 renderMs=35.03 rhiMs=36.08
+HOME SLOW step=30 ms=58.27 gpuMs=7.50 gcAge=32.249 loading=0 gameMs=8.04 renderMs=30.36 rhiMs=11.25
+HOME SLOW step=31 ms=97.29 gpuMs=7.99 gcAge=32.346 loading=0 gameMs=37.97 renderMs=116.32 rhiMs=62.87
+HOME SLOW step=31 ms=37.99 gpuMs=8.24 gcAge=32.384 loading=0 gameMs=30.29 renderMs=44.30 rhiMs=40.30
+HOME SLOW step=31 ms=36.83 gpuMs=7.42 gcAge=33.022 loading=0 gameMs=9.79 renderMs=32.71 rhiMs=15.45
+DEADAIR PASS four seated places
+CAST updates=0 poses=0 poseUs=0.00 behaviourUs=0.00 gpuMeanMs=7.239 contacts=0
+HOME DETAIL medianMs=9.400 low1=21.17
+HOME ROUTE n=3210 fps=93.95 p95=18.56 p99=29.59 max=97.29
+DEADAIR END errors=0 seated=1
+Peak machine GPU MiB 2895

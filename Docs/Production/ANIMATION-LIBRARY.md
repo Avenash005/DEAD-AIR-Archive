@@ -1,0 +1,29 @@
+# Phase 2C | Motion and behaviour
+
+[Ordinary showcase](Phase2C-Evidence/Showcase.mp4) • [Cooking](Phase2C-Evidence/Cooking.mp4) • [Companion movement](Phase2C-Evidence/Companion.mp4) • [Rehearsal](Phase2C-Evidence/Rehearsal.mp4)
+
+## Runtime
+
+L_Kootam retains the Home facts, interaction anchors, subtitle controls and transition clock. The Cast tag enables FFriends in Source/Main01/Friends.cpp. The original rigid actors provide focus targets and save compatibility while their mesh components are hidden. Six placed rig sources provide hard package references. The runtime creates poseable meshes with no blocking collision. A rehearsal flag and the development Lab mode are both required for the abnormal movement.
+
+Each update combines a shared bind pose with local rotation deltas and offsets about each joint. The skeleton hierarchy carries chest motion into the shoulders and head. Walking and sitting use the same skeleton. Far or recently invisible subjects can skip pose submission for up to 90 ms while route clocks keep advancing. Locomotion is independent of the pawn and does not require an animation service, an AI service or a Level Blueprint.
+
+| Situation | Implemented presentation | Limit |
+|---|---|---|
+| Ordinary idle and wait | Distinct breathing phase, weight and head motion, eye blinks | Similar base proportions and idle loops |
+| Talk, listen and look | Read the active speaker, ease head and chest toward a nearby player or speaker, shift pupils and pulse mouth | Text-driven cadence, no phonemes or performance audio |
+| Stove | Meena leans, works a spoon, looks up while talking and stops to react to the cut | Spoon and wrist use approximate contact |
+| Movement | Turn toward each leg, vary foot swing and body rise, ease into sitting, return to the stove after the injury | Authored routes, no foot planting or general obstacle avoidance |
+| Follow and sound | Meena follows within a short kitchen lane. TV, bedroom door and prep actions cue glances | Event cues, no general acoustic perception or unrestricted follow |
+| Window and TV | Selva faces the rain, Ravi sits cross-legged facing the set, turns toward dinner | TV attention uses the authored location |
+| Sleep | Arun walks through the bedroom opening, pivots and reclines, closes eyes and breathes | Stylized slide onto mattress, no mattress deformation |
+| Dinner | Meena and Selva lower to sit. Three NPCs lift their hands from the steel plates at staggered intervals | No food transfer or finger IK |
+| First person | Reach, chop and recoil, carry the real charger or plate mesh, move the other hand across the injury, retain the index wrap and inspect with I | No individually articulated fingers or grasp constraints |
+
+During development Test, moving routes use an independent swept 19 cm radius, 82 cm half-height clearance check against the pawn channel. It catches blocked segments in this layout. A player can still overlap an NPC. Inspect corners, joint seams and extreme FOV play in person before approving.
+
+## Rehearsal
+
+L_Rehearsal stages the same rigs away from the playable rooms using an ACameraActor, warm face light and blue backlight. In the Lab pass Meena backs up, lifts her arms and crouches with a tremor. Ravi moves asymmetrically, Selva turns abruptly over his shoulder and Arun rises and lowers. The defensive gesture only approximates covering the face. Crouching is tested against a backdrop, without a furnished corner. No death, ritual or narrative trigger is present. The single camera establishes basic framing. Sequencer cuts and animation retargeting remain untested.
+
+Run Tools/Phase2C/launch.ps1 with Lineup for an ordinary studio still or Lab for low-light poses. Run Tools/Phase2C/evidence.py lab after Lab. The rehearsal video uses timestamps and repeated stills with no audio. Its low sampling rate limits assessment of rapid transitions.

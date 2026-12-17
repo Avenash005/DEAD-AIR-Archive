@@ -1,0 +1,53 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Meena bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=257526
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS Meena begins cooking
+DEADAIR PASS Ravi seated and Selva at window
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=256.0
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS cook conversation and speaker
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS companion followed to kitchen threshold
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS visible bandage bone after restore or application
+DEADAIR PASS Arun crossed bedroom threshold and lay down
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+DEADAIR PASS three eating after kitchen walk
+DEADAIR PASS four seated places
+CAST updates=1280 poses=5120 poseUs=83.47 behaviourUs=10.03 gpuMeanMs=0.000 contacts=0
+DEADAIR END errors=0 seated=1

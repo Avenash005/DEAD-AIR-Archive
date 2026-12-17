@@ -1,0 +1,38 @@
+{
+  "Meena": {
+    "triangles": 2932,
+    "vertices": 1580,
+    "bones": 20,
+    "slots": 1
+  },
+  "Ravi": {
+    "triangles": 2616,
+    "vertices": 1400,
+    "bones": 20,
+    "slots": 1
+  },
+  "Selva": {
+    "triangles": 2268,
+    "vertices": 1236,
+    "bones": 20,
+    "slots": 1
+  },
+  "Arun": {
+    "triangles": 2328,
+    "vertices": 1244,
+    "bones": 20,
+    "slots": 1
+  },
+  "Karthik": {
+    "triangles": 2280,
+    "vertices": 1228,
+    "bones": 20,
+    "slots": 1
+  },
+  "Hands": {
+    "triangles": 1144,
+    "vertices": 624,
+    "bones": 4,
+    "slots": 1
+  }
+}

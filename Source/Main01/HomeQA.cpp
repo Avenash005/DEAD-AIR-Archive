@@ -1,4 +1,8 @@
 #include "Home.h"
+#include "Friends.h"
+#include "Components/PoseableMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInterface.h"
 #include "Broadcast.h"
 #include "AudioMixerBlueprintLibrary.h"
 #include "Engine/GameViewportClient.h"
@@ -10,6 +14,7 @@
 #include "Misc/FileHelper.h"
 #include "UnrealClient.h"
 #include "DynamicRHI.h"
+#include "RenderTimer.h"
 #include "UObject/GarbageCollection.h"
 
 void UHomeOpening::Verify(float Dt)
@@ -17,7 +22,7 @@ void UHomeOpening::Verify(float Dt)
 #if !UE_BUILD_SHIPPING
     auto* Player=CastChecked<AApartmentVisitor>(PC->GetPawn());
     auto* View=PC->GetLocalPlayer()->ViewportClient->Viewport;
-    const bool Record=D->RunMode=="Record", Route=D->RunMode=="Route";
+    const bool Record=D->RunMode=="Record", Route=D->RunMode=="Route" || D->RunMode=="Bare";
     static int ResumeStep=0;
     static bool Reload=false;
     auto Check=[this](bool Good,const FString& Label){D->Check(Good,Label);};
@@ -48,6 +53,26 @@ void UHomeOpening::Verify(float Dt)
     }
     auto Now=FPlatformTime::Seconds();
     const bool Evening=D->ActorHasTag("Evening");
+    if (CastTeam && CastTeam->Studio)
+    {
+        if (!Step)
+        {
+            Check(CastTeam->Valid,TEXT("studio rig load"));
+            Stamp=Now;
+            Step=1;
+            Delay=1;
+        }
+        Delay-=Dt;
+        if (Delay>0 || FScreenshotRequest::IsScreenshotRequested()) return;
+        if (D->RunMode=="Lineup" && Step>1) {End();return;}
+        if (Age>=12.5f) {End();return;}
+        FString File=D->RunMode=="Lab"?FString::Printf(TEXT("Lab%04d"),Step):TEXT("Lineup");
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2C/Shots")/(File+TEXT(".png"))),false,false,false);
+        UE_LOG(LogTemp,Display,TEXT("CAST still=%s time=%.4f"),*File,Now-Stamp);
+        ++Step;
+        Delay=.07f;
+        return;
+    }
     if (Evening && (D->RunMode=="Presets" || D->RunMode=="Profiles"))
     {
         if (Delay>0) {Delay-=Dt;return;}
@@ -122,9 +147,16 @@ void UHomeOpening::Verify(float Dt)
         {
             const double Ms=(Now-Stamp)*1000;
             Times.Add(Ms);
+            if (CastTeam && RHIGetGPUFrameCycles())
+            {
+                CastTeam->GPUMs+=FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
+                ++CastTeam->GPUSamples;
+            }
             if (Ms>33.33)
-                UE_LOG(LogTemp,Display,TEXT("HOME SLOW step=%d ms=%.2f gpuMs=%.2f gcAge=%.3f loading=%d"),
-                    Step,Ms,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()),Now-GetLastGCTime(),int(IsAsyncLoading()));
+                UE_LOG(LogTemp,Display,TEXT("HOME SLOW step=%d ms=%.2f gpuMs=%.2f gcAge=%.3f loading=%d gameMs=%.2f renderMs=%.2f rhiMs=%.2f"),
+                    Step,Ms,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()),Now-GetLastGCTime(),int(IsAsyncLoading()),
+                    FPlatformTime::ToMilliseconds(GGameThreadTime),FPlatformTime::ToMilliseconds(GRenderThreadTime),
+                    FPlatformTime::ToMilliseconds(GRHIThreadTime));
         }
         Stamp=Now;
     }
@@ -135,7 +167,7 @@ void UHomeOpening::Verify(float Dt)
         {
             UE_LOG(LogTemp,Display,TEXT("HOME FRAME %.6f"),Now-Stamp);
             FScreenshotRequest::RequestScreenshot(false);
-            Next=Now+.065;
+            Next=Now+(CastTeam?.09:.065);
         }
     }
     if (Delay>0) {Delay-=Dt;return;}
@@ -177,7 +209,7 @@ void UHomeOpening::Verify(float Dt)
     };
     auto Shot=[&](FString Name)
     {
-        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
+        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(CastTeam?TEXT("Phase2C/Shots"):Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Aim=[&](FName Id,FVector P,float Z)
     {
@@ -198,12 +230,27 @@ void UHomeOpening::Verify(float Dt)
     {
     case 0:
         Check(View->GetSizeXY()==FIntPoint(1920,1080),TEXT("1080p"));
+        if (CastTeam)
+        {
+            Check(CastTeam->Valid,TEXT("six skeletal meshes and required bones"));
+            if (!CastTeam->Valid) {End();return;}
+            auto* Photo=Props["Portrait"]->FindComponentByClass<UStaticMeshComponent>();
+            bool Beach=false;
+            for (int i=0;i<Photo->GetNumMaterials();++i)
+                Beach|=Photo->GetMaterial(i) && Photo->GetMaterial(i)->GetName()==TEXT("M_Beach");
+            Check(Beach,TEXT("new group photo mounted"));
+            if (!CastTeam->Bare)
+            {
+                Check(CastTeam->SawCook,TEXT("Meena begins cooking"));
+                Check(CastTeam->People[1].Action==EFriendAction::Sit && CastTeam->People[2].Action==EFriendAction::Window,TEXT("Ravi seated and Selva at window"));
+            }
+        }
         Check(!F.Entered && Player->GetActorLocation().X<0 && D->Gates.IsEmpty(),TEXT("landing with observation puzzle disabled"));
         if (Record)
         {
-            UGameViewportClient::OnScreenshotCaptured().AddLambda([Evening](int32 W,int32 H,const TArray<FColor>& Pixels){
+            UGameViewportClient::OnScreenshotCaptured().AddLambda([Evening,Team=CastTeam.IsValid()](int32 W,int32 H,const TArray<FColor>& Pixels){
                 static int Frame=0;
-                FString File=FPaths::ProjectSavedDir()/(Evening?TEXT("Phase2B"):TEXT("Phase2A"))/FString::Printf(TEXT("Shots/home%04d.bgra"),Frame++);
+                FString File=FPaths::ProjectSavedDir()/(Team?TEXT("Phase2C"):Evening?TEXT("Phase2B"):TEXT("Phase2A"))/FString::Printf(TEXT("Shots/home%04d.bgra"),Frame++);
                 FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Pixels.GetData()),W*H*4),*File);
             });
             Stamp=Now;
@@ -274,7 +321,9 @@ void UHomeOpening::Verify(float Dt)
         break;
     case 9: Act("Stack");Check(!F.Plates,TEXT("early plates refused"));Aim("Meena",{760,465,90},130);break;
     case 10: Act("Meena");Act("Meena");Check(F.Prep==EPrep::Asked,TEXT("repeat help request"));break;
-    case 11: Shot("06-kitchen");Aim("Veg",{840,563,90},94);break;
+    case 11:
+        if (CastTeam && !CastTeam->Bare) Check(CastTeam->Speaker=="Meena" && CastTeam->SawConversation,TEXT("cook conversation and speaker"));
+        Shot("06-kitchen");Aim("Veg",{840,563,90},94);break;
     case 12: Act("Veg");Check(F.Prep==EPrep::Washed,TEXT("rinse"));Aim("Prep",{837,512,90},93);break;
     case 13: Act("Prep");Check(F.Prep==EPrep::Hurt,TEXT("accident"));break;
     case 14: Shot("07-cut");Aim("Door",{663,262,90},138);break;
@@ -284,6 +333,7 @@ void UHomeOpening::Verify(float Dt)
         PC->SetControlRotation(FRotator(0,-90,0));Key(EKeys::W);Delay=.96f;break;
     case 17:
         Key(EKeys::W,false);
+        if (CastTeam && !CastTeam->Bare) Check(CastTeam->SawFollow,TEXT("companion followed to kitchen threshold"));
         Check(Player->GetActorLocation().Y<120 && Player->GetActorLocation().Z>80,TEXT("walk through bedroom"));
         Aim("Box",{871,48,90},64);break;
     case 18: Act("Box");Check(F.Prep==EPrep::Dressing,TEXT("retrieve dressing"));break;
@@ -293,8 +343,20 @@ void UHomeOpening::Verify(float Dt)
         Check(F.Prep==EPrep::Wrapped && !Props["Hand"]->IsHidden(),TEXT("apply with F"));
         if (!Record && !Route && !D->Errors) {Reload=true;D->ReloadPuzzle(true);}
         break;
-    case 21: Aim("Sleep",{750,-139,90},87);Delay=6.3f;break;
+    case 21:
+        if (CastTeam) {CastTeam->Act("Inspect");Step=50;Delay=.7f;break;}
+        Aim("Sleep",{750,-139,90},87);Delay=6.3f;break;
+    case 50:
+        if (!CastTeam->Bare)
+        {
+            auto& Hand=CastTeam->People[5];
+            Check(Hand.Body->IsVisible() && Hand.Pose[Hand.Bones["wrap"]].GetScale3D().X>.95,TEXT("visible bandage bone after restore or application"));
+        }
+        Shot("Bandage");
+        Aim("Sleep",{750,-139,90},87);Step=22;Delay=5.6f;break;
     case 22:
+        if (CastTeam && !CastTeam->Bare)
+            Check(CastTeam->People[3].Action==EFriendAction::Sleep && CastTeam->ClearedBedroom,TEXT("Arun crossed bedroom threshold and lay down"));
         Check(GuideShown && Remaining>0,TEXT("idle companion guidance"));
         Check(F.SleepTime>=6 && !Props["Sleep"]->IsHidden(),TEXT("Arun in bed"));
         Shot("09-sleep");Aim("Wire",{219,301,90},82);break;
@@ -304,16 +366,25 @@ void UHomeOpening::Verify(float Dt)
     case 26: Act("Stack");Check(F.Plates,TEXT("collect plates"));break;
     case 27: Shot("11-plates");Aim("Mat",{228,254,90},2);break;
     case 28: Act("Mat");Check(F.Served,TEXT("set dinner"));break;
-    case 29: Delay=1;break;
+    case 29:
+        if (CastTeam && Record) {PC->SetControlRotation(FRotator(-15,0,0));}
+        Delay=1;break;
     case 30: Shot("12-gather");Delay=4;break;
     case 31:
+        if (CastTeam && !CastTeam->Bare)
+        {
+            Check(CastTeam->ClearedKitchen && CastTeam->SawWalk && CastTeam->People[0].Action==EFriendAction::Eat &&
+                CastTeam->People[1].Action==EFriendAction::Eat && CastTeam->People[2].Action==EFriendAction::Eat,TEXT("three eating after kitchen walk"));
+            if (D->RunMode=="Test") Check(!CastTeam->Obstructions,TEXT("clear character capsule sweeps"));
+        }
         Check(Seated() && Sat && !Props["Meal3"]->IsHidden() && !Props["MeenaSeat"]->IsHidden(),TEXT("four seated places"));
         Shot("13-dinner");break;
     case 32: case 33: case 34: break;
     case 35:
+        if (CastTeam) CastTeam->Report();
         if (Record)
         {
-            UAudioMixerBlueprintLibrary::StopRecordingOutput(this,EAudioRecordingExportType::WavFile,Evening?TEXT("Marina"):TEXT("Home"),TEXT(""));
+            UAudioMixerBlueprintLibrary::StopRecordingOutput(this,EAudioRecordingExportType::WavFile,CastTeam?TEXT("Kootam"):Evening?TEXT("Marina"):TEXT("Home"),TEXT(""));
             Delay=2;
         }
         if (Route)

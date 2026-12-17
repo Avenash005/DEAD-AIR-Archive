@@ -1,0 +1,6 @@
+LogCook: Display: FULL COOK: -cookincremental was specified, but global settings have changed and all previously cooked packages are invalidated. Deleting previously cooked packages for platform Windows and recooking all packages discovered in the current cook.
+LogCook: Display: Cooked packages 851 Packages Remain 0 Total 851
+********** STAGE COMMAND COMPLETED **********
+BuildCookRun time: 399.18 s
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)

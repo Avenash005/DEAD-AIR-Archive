@@ -1,0 +1,66 @@
+EVENING preset=0 requestedPercentage=75
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS landing with observation puzzle disabled
+HOME SLOW step=2 ms=55.89 gpuMs=7.43 gcAge=4.617 loading=0
+HOME SLOW step=2 ms=72.80 gpuMs=7.54 gcAge=5.103 loading=0
+DEADAIR PASS walk through entrance and trigger greeting X=236.1
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS gain adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS ambience adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS subtitle toggle
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS kitchen round trip leg 0 at X=174.440 Y=228.408 Z=90.150
+DEADAIR PASS kitchen round trip leg 1 at X=622.603 Y=242.060 Z=90.150
+DEADAIR PASS kitchen round trip leg 2 at X=663.511 Y=411.576 Z=90.150
+HOME SLOW step=3 ms=72.96 gpuMs=6.42 gcAge=10.205 loading=0
+DEADAIR PASS kitchen round trip leg 3 at X=777.547 Y=485.857 Z=90.150
+DEADAIR PASS kitchen round trip leg 4 at X=682.429 Y=433.043 Z=90.150
+DEADAIR PASS kitchen round trip leg 5 at X=664.527 Y=258.904 Z=90.150
+DEADAIR PASS kitchen round trip leg 6 at X=467.281 Y=241.116 Z=90.150
+DEADAIR PASS kitchen round trip leg 7 at X=178.576 Y=231.633 Z=90.150
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+HOME SLOW step=31 ms=33.68 gpuMs=7.82 gcAge=34.864 loading=0
+HOME SLOW step=31 ms=92.44 gpuMs=7.91 gcAge=34.956 loading=0
+HOME SLOW step=31 ms=39.41 gpuMs=8.34 gcAge=34.995 loading=0
+DEADAIR PASS four seated places
+HOME DETAIL medianMs=10.491 low1=31.87
+HOME ROUTE n=3027 fps=89.29 p95=15.86 p99=22.30 max=92.44
+DEADAIR END errors=0 seated=1

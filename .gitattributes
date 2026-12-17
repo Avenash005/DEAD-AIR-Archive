@@ -14,3 +14,9 @@ Docs/Production/Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2B-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2B-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2C/*.fbx filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2C/*.blend filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2C/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2C-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2C-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2C-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text

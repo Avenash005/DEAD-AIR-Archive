@@ -1,0 +1,13 @@
+Marina startup failure with error E_OUTOFMEMORY
+Marina startup failure Ran out of memory allocating 4194304 (4.0 MiB) bytes with alignment 1. Last error msg: The paging file is too small for this operation to complete..
+Marina startup failure with error E_OUTOFMEMORY
+Record PSO wait notices 17 max reported ms 3200.0
+Record frame time 0.028239
+Record frame time 6.625965
+Record frame time 6.729317
+Route PSO wait notices 0 max reported ms 0
+Route frames above 33.33 ms 3 render counter over 30 ms 3 loading samples 0 minimum GC age 35.245
+Route longest step 31 frame 42.07 GPU 8.45 game 13.35 render 40.73 RHI 24.78 ms
+Bare PSO wait notices 0 max reported ms 0
+Bare frames above 33.33 ms 20 render counter over 30 ms 19 loading samples 0 minimum GC age 14.067
+Bare longest step 31 frame 97.29 GPU 7.99 game 37.97 render 116.32 RHI 62.87 ms

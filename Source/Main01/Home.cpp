@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "Friends.h"
 #include "Broadcast.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -8,6 +9,7 @@
 
 FString UHomeOpening::Slot() const
 {
+    if (D->ActorHasTag("Cast")) return D->bTest?TEXT("Kootam_QA_v1"):TEXT("Kootam_Evening_v1");
     if (D->ActorHasTag("Evening")) return D->bTest?TEXT("Marina_QA_v1"):TEXT("Marina_Evening_v1");
     return D->bTest ? TEXT("Home_QA_v1") : TEXT("Home_Evening_v1");
 }
@@ -36,14 +38,32 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
     D->State->bPower=Facts->TV;
     D->Circuit();
     D->SetDoor(Facts->Open?1:0);
+    if (D->ActorHasTag("Cast"))
+    {
+        CastTeam=MakeShared<FFriends>(*this);
+        CastTeam->Start();
+    }
     Present(0);
+    if (CastTeam) CastTeam->Tick(0);
 }
 
 void UHomeOpening::Tell(FString Text,FString English)
 {
+    if (CastTeam && Line==Text && Remaining>.25f) return;
     Line=Text;
     Translation=English;
     Remaining=English.IsEmpty()?3.5f:5.5f;
+    if (CastTeam)
+    {
+        FString Name,Words;
+        if (!English.IsEmpty() && Text.Split(TEXT("   /   "),&Name,&Words))
+        {
+            CastTeam->Speaker=FName(*Name);
+            Remaining=FMath::Clamp(1.5f+English.Len()*.078f,3.2f,6.f);
+        }
+        else CastTeam->Speaker=NAME_None;
+        CastTeam->Spoken=Age;
+    }
     Quiet=0;
 }
 
@@ -80,6 +100,7 @@ void UHomeOpening::Use()
     if (Target.IsNone()) return;
     auto& F=*Facts;
     const FName Id=Target;
+    if (CastTeam) CastTeam->Act(Id);
     D->Sound("Snap",Props[Id],.19f);
     if (Id=="Meena")
     {
@@ -166,6 +187,13 @@ void UHomeOpening::Advance(float Dt)
     Remaining-=Dt;
     auto& F=*Facts;
     auto Press=[this](FKey K){return PC->WasInputKeyJustPressed(K);};
+    if (CastTeam && CastTeam->Studio)
+    {
+        CastTeam->Tick(Dt);
+        if (D->bTest) Verify(Dt);
+        return;
+    }
+    if (CastTeam && F.Prep==EPrep::Wrapped && Press(EKeys::I)) CastTeam->Act("Inspect");
     if (Press(EKeys::R)) {D->ReloadPuzzle(false); return;}
     if (Press(EKeys::F9))
     {
@@ -188,13 +216,14 @@ void UHomeOpening::Advance(float Dt)
             if (Press(EKeys::F))
             {
                 F.Prep=EPrep::Wrapped;
+                if (CastTeam) CastTeam->Act("Wrap");
                 D->Sound("Snap",Props["Box"],.21f);
                 Tell(TEXT("Arun   /   Naan konjam padukkaren."),TEXT("I'm going to lie down. Eat without me."));
                 Save();
             }
         }
         else if (Press(EKeys::E)) Use();
-        else if (Quiet>24 || (F.Prep==EPrep::Wrapped && Quiet>5.8f && !GuideShown))
+        else if (Quiet>(CastTeam?24+FMath::Min(3,Hints)*12:24) || (F.Prep==EPrep::Wrapped && Quiet>5.8f && !GuideShown))
         {
             GuideShown=F.Prep==EPrep::Wrapped;
             ++Hints;
@@ -208,5 +237,6 @@ void UHomeOpening::Advance(float Dt)
     }
     else Prompt.Reset();
     Present(Dt);
+    if (CastTeam) CastTeam->Tick(Dt);
     if (D->bTest) Verify(Dt);
 }
