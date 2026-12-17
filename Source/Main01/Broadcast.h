@@ -172,6 +172,8 @@ private:
     friend class AApartmentVisitor;
     friend class UHomeOpening;
     friend struct FFriends;
+    friend struct FRitual;
+    bool Outage=false;
     UPROPERTY() TObjectPtr<class UHomeOpening> Home;
     UPROPERTY() TObjectPtr<UReceiverSettings> Settings;
     bool Title=false, Menu=false;

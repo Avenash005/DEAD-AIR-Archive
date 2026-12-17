@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "Ritual.h"
 #include "Friends.h"
 #include "Broadcast.h"
 #include "Engine/World.h"
@@ -9,6 +10,7 @@
 
 FString UHomeOpening::Slot() const
 {
+    if (D->ActorHasTag("Ritual")) return D->bTest?TEXT("Iravu_QA_v1"):TEXT("Iravu_Night_v1");
     if (D->ActorHasTag("Cast")) return D->bTest?TEXT("Kootam_QA_v1"):TEXT("Kootam_Evening_v1");
     if (D->ActorHasTag("Evening")) return D->bTest?TEXT("Marina_QA_v1"):TEXT("Marina_Evening_v1");
     return D->bTest ? TEXT("Home_QA_v1") : TEXT("Home_Evening_v1");
@@ -23,6 +25,7 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
     Props=D->Objects;
     for (TActorIterator<AActor> It(GetWorld());It;++It)
     {
+        if (D->ActorHasTag("Ritual") && (It->ActorHasTag("RitualProp") || It->ActorHasTag("EveningProp"))) Props.Add(It->Tags[1],*It);
         if (It->ActorHasTag("HomeProp")) Props.Add(It->Tags[1],*It);
         if (It->ActorHasTag("HomeStack")) Props.Add("Stack",*It);
     }
@@ -31,6 +34,7 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
     if (!Facts) Facts=NewObject<UHomeSave>(this);
     else
     {
+        Resuming=Seated();
         PC->GetPawn()->SetActorLocation(Facts->Position,false,nullptr,ETeleportType::TeleportPhysics);
         PC->SetControlRotation(Facts->Look);
         Tell(TEXT("Evening restored"));
@@ -43,12 +47,25 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
         CastTeam=MakeShared<FFriends>(*this);
         CastTeam->Start();
     }
+    if (D->ActorHasTag("Ritual") && !CastTeam->Studio)
+    {
+        Ritual=MakeShared<FRitual>(*this);
+        Ritual->Start();
+    }
     Present(0);
+    if (Ritual && Seated()) Ritual->Tick(0);
     if (CastTeam) CastTeam->Tick(0);
 }
 
 void UHomeOpening::Tell(FString Text,FString English)
 {
+    if (Ritual)
+    {
+        Text.ReplaceInline(TEXT("Meena"),TEXT("Mani"));
+        Text.ReplaceInline(TEXT("lamp pakkam"),TEXT("kattil pakkam"));
+        English.ReplaceInline(TEXT("By the bedroom lamp"),TEXT("On the end of the bed"));
+        English.ReplaceInline(TEXT("Look beside the lamp"),TEXT("Look on the quilt"));
+    }
     if (CastTeam && Line==Text && Remaining>.25f) return;
     Line=Text;
     Translation=English;
@@ -58,7 +75,7 @@ void UHomeOpening::Tell(FString Text,FString English)
         FString Name,Words;
         if (!English.IsEmpty() && Text.Split(TEXT("   /   "),&Name,&Words))
         {
-            CastTeam->Speaker=FName(*Name);
+            CastTeam->Speaker=Name=="Mani"?FName("Meena"):FName(*Name);
             Remaining=FMath::Clamp(1.5f+English.Len()*.078f,3.2f,6.f);
         }
         else CastTeam->Speaker=NAME_None;
@@ -175,7 +192,7 @@ void UHomeOpening::Use()
         Tell(TEXT("Meena   /   Saapadu ready!"),TEXT("Dinner's ready! Leave Arun a little rice."));
     }
     else if (Id=="Mat" && F.Plates) Tell(TEXT("Let Arun get to bed first."));
-    else if (F.Prep==EPrep::Waiting) Tell(TEXT("Meena's cooking. I should ask if she needs help."));
+    else if (F.Prep==EPrep::Waiting) Tell(Ritual?TEXT("Mani is cooking. I should ask if he needs help."):TEXT("Meena is cooking. I should ask if she needs help."));
     else Help();
     Save();
 }
@@ -237,6 +254,8 @@ void UHomeOpening::Advance(float Dt)
     }
     else Prompt.Reset();
     Present(Dt);
+    if (Ritual && Seated()) Ritual->Tick(Dt);
+    else if (Ritual) Ritual->Television();
     if (CastTeam) CastTeam->Tick(Dt);
     if (D->bTest) Verify(Dt);
 }

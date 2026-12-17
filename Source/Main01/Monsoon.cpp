@@ -194,6 +194,7 @@ void ABroadcastDirector::Weather(float Dt)
         {
             M.AddToTranslation(M.TransformVectorNoScale(FVector(Gust*1.65*FMath::Sin(T*1.42+M.GetLocation().X),0,0)));
         }
+        else if (K==6 && Outage) continue;
         else if (K==6) M.ConcatenateRotation(FQuat(FVector::UpVector,T*2.8));
         else if (K==3)
             M.ConcatenateRotation(FQuat(FVector::ForwardVector,.015*Gust*FMath::Sin(T*1.68f+float(M.GetLocation().X))));
@@ -214,7 +215,8 @@ void ABroadcastDirector::Weather(float Dt)
         if (L.Id=="Ballast" && State->Off.Contains("Living")) Target=0;
         if (L.Id=="Downpour" || L.Id=="Pane" || L.Id=="Wind" || L.Id=="Roof")
             Target*=Gust*(1.f-.46f*FMath::Min(Duck*3,1.f));
-        L.Audio->SetVolumeMultiplier(FMath::FInterpTo(L.Audio->VolumeMultiplier,Target,Dt,8));
+        if (Outage && (L.Id=="Fan" || L.Id=="Ballast")) Target=0;
+        L.Audio->SetVolumeMultiplier(Outage && Target==0?0:FMath::FInterpTo(L.Audio->VolumeMultiplier,Target,Dt,8));
     }
     OneShots.RemoveAll([](const auto& Item){return !Item.Key.IsValid();});
     APawn* Pawn=GetWorld()->GetFirstPlayerController()->GetPawn();

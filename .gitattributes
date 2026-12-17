@@ -20,3 +20,10 @@ ArtSource/Phase2C/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2C-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2C-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2C-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2D/*.fbx filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2D/*.blend filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2D/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2D-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2D-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2D-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2D/*.wav filter=lfs diff=lfs merge=lfs -text

@@ -1,5 +1,6 @@
 #include "Friends.h"
 #include "Home.h"
+#include "Ritual.h"
 #include "Broadcast.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -55,7 +56,7 @@ void FFriends::Start()
         auto* Src=It->FindComponentByClass<USkeletalMeshComponent>();
         auto* Mesh=Src?Src->GetSkeletalMeshAsset():nullptr;
         if (!Mesh || !Mesh->GetSkeleton()) continue;
-        for (int k=0;k<6;++k) if (It->ActorHasTag(Names[k]))
+        for (int k=0;k<6;++k) if (It->ActorHasTag(k==0 && D->ActorHasTag("Ritual")?FName("Mani"):Names[k]))
         {
             auto& R=People[k];
             const auto& Ref=Mesh->GetRefSkeleton();
@@ -77,7 +78,7 @@ void FFriends::Start()
             M->RegisterComponent();
             M->SetVisibility(!Bare && (k!=4 || Studio) && (k!=5 || !Studio));
             R.Body=M;
-            UE_LOG(LogTemp,Display,TEXT("CAST rig=%s bones=%d point=%s bytes=%llu"),*Names[k].ToString(),Ref.GetNum(),
+            UE_LOG(LogTemp,Display,TEXT("CAST rig=%s bones=%d point=%s bytes=%llu"),*Mesh->GetName(),Ref.GetNum(),
                 *R.Bind[R.Bones[k==5?FName("wrap"):FName("eyes")]].GetLocation().ToString(),
                 (uint64)Mesh->GetResourceSizeBytes(EResourceSizeMode::EstimatedTotal));
         }
@@ -154,6 +155,13 @@ void FFriends::Hands()
     Home.PC->GetPlayerViewPoint(E,Look);
     const float S=FMath::Tan(FMath::DegreesToRadians(Home.D->Settings->Fov*.5f));
     float lift=inspect||wrap?6:plate||wire?3:0;
+    if (Home.Ritual && F.Lighter) lift=5-Home.Ritual->Flick*6;
+    if (Home.Ritual && F.Night==ENight::Questions)
+    {
+        float contact=Ease(F.Elapsed*1.6)*Ease(5-F.Elapsed);
+        reach+=contact*5;
+        lift+=contact*4;
+    }
     float depth=31+reach*4;
     auto Put=[&](USceneComponent* C,FVector Position,float Scale)
     {
@@ -164,6 +172,14 @@ void FFriends::Hands()
     R.Joint("Right",chop?17+17*FMath::Sin(t*15):inspect?21:12,-25,inspect?-18:0,
         FVector(0,wrap?-6:inspect?-3:1,chop&&t>.54?3:0));
     R.Joint("Left",13,23,wrap?52:0,FVector(0,wrap?11*FMath::Sin(t*2.32):-2,wrap?3:0));
+    if (F.Lighter && Home.Ritual) R.Joint("Right",8,-12,-41+Home.Ritual->Flick*85,FVector(0,3,0));
+    if (Home.Ritual && F.Night==ENight::Questions)
+    {
+        double Weight=Ease(F.Elapsed*1.6)*Ease(5-F.Elapsed);
+        FVector Local=R.Body->GetComponentTransform().InverseTransformPosition(Home.Ritual->Board()+FVector(-4,3,5));
+        FVector Goal=Local-R.Bind[R.Bones["Right"]].GetLocation()-FVector(12,-3,0);
+        R.Joint("Right",12*(1-Weight),-25*(1-Weight),0,Goal*Weight);
+    }
     R.Joint("wrap",0,0,0,FVector::ZeroVector,FVector(F.Prep==EPrep::Wrapped?.999:.001));
     R.Commit();
     Carry[0]->SetVisibility(wire);
@@ -270,7 +286,14 @@ void FFriends::Perform(int k,float Dt)
         else if (Home.Target==Names[k]) R.Action=EFriendAction::Look;
         else R.Action=k==0?EFriendAction::Cook:k==1?EFriendAction::Sit:k==2?EFriendAction::Window:EFriendAction::Wait;
     }
-    float walkPhase=k==3?s*7.2f:!F.Served?t*8.5f:d*9.6f;
+    const bool Night=Home.Ritual && d>=5 && k<3;
+    if (Night)
+    {
+        place=Home.Ritual->Position(k,sit,pace,yaw);
+        if (F.Night!=ENight::Dinner || F.Elapsed>=33)
+            R.Action=F.Night>=ENight::Retreat?EFriendAction::Fear:EFriendAction::Cinematic;
+    }
+    float walkPhase=Night?t*10:k==3?s*7.2f:!F.Served?t*8.5f:d*9.6f;
     float step=FMath::Sin(walkPhase);
     place.Z+=pace*FMath::Abs(step)*2;
     if (R.LastUpdate<0) R.Facing=yaw;
@@ -355,6 +378,7 @@ void FFriends::Perform(int k,float Dt)
         R.Joint(right?"armR":"armL",upper-6*lay,0,-side*(7+9*pace+18*dance));
         R.Joint(right?"elbowR":"elbowL",elbow,-side*(12+eat*25+fear*20));
     }
+    if (Night) Home.Ritual->Pose(k,R);
     R.Commit();
     AnimUs+=(FPlatformTime::Seconds()-before)*1.e6;
 }

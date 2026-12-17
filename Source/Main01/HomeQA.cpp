@@ -32,6 +32,7 @@ void UHomeOpening::Verify(float Dt)
         D->bTest=false;
         FPlatformMisc::RequestExit(false);
     };
+    if (Ritual && (Step>=60 || D->RunMode=="Walk" || D->RunMode=="Recover")) {VerifyNight(Dt);return;}
     if (D->RunMode=="Resume")
     {
         if (ResumeStep==0)
@@ -67,7 +68,7 @@ void UHomeOpening::Verify(float Dt)
         if (D->RunMode=="Lineup" && Step>1) {End();return;}
         if (Age>=12.5f) {End();return;}
         FString File=D->RunMode=="Lab"?FString::Printf(TEXT("Lab%04d"),Step):TEXT("Lineup");
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2C/Shots")/(File+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(D->ActorHasTag("Ritual")?TEXT("Phase2D/Shots"):TEXT("Phase2C/Shots"))/(File+TEXT(".png"))),false,false,false);
         UE_LOG(LogTemp,Display,TEXT("CAST still=%s time=%.4f"),*File,Now-Stamp);
         ++Step;
         Delay=.07f;
@@ -160,7 +161,7 @@ void UHomeOpening::Verify(float Dt)
         }
         Stamp=Now;
     }
-    if (Record && Step>0 && Step<=35)
+    if (!Ritual && Record && Step>0 && Step<=35)
     {
         static double Next=0;
         if (Now>=Next && !FScreenshotRequest::IsScreenshotRequested())
@@ -209,7 +210,7 @@ void UHomeOpening::Verify(float Dt)
     };
     auto Shot=[&](FString Name)
     {
-        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(CastTeam?TEXT("Phase2C/Shots"):Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
+        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(CastTeam?(D->ActorHasTag("Ritual")?TEXT("Phase2D/Shots"):TEXT("Phase2C/Shots")):Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Aim=[&](FName Id,FVector P,float Z)
     {
@@ -241,12 +242,12 @@ void UHomeOpening::Verify(float Dt)
             Check(Beach,TEXT("new group photo mounted"));
             if (!CastTeam->Bare)
             {
-                Check(CastTeam->SawCook,TEXT("Meena begins cooking"));
+                Check(CastTeam->SawCook,TEXT("companion begins cooking"));
                 Check(CastTeam->People[1].Action==EFriendAction::Sit && CastTeam->People[2].Action==EFriendAction::Window,TEXT("Ravi seated and Selva at window"));
             }
         }
         Check(!F.Entered && Player->GetActorLocation().X<0 && D->Gates.IsEmpty(),TEXT("landing with observation puzzle disabled"));
-        if (Record)
+        if (Record && !Ritual)
         {
             UGameViewportClient::OnScreenshotCaptured().AddLambda([Evening,Team=CastTeam.IsValid()](int32 W,int32 H,const TArray<FColor>& Pixels){
                 static int Frame=0;
@@ -335,7 +336,7 @@ void UHomeOpening::Verify(float Dt)
         Key(EKeys::W,false);
         if (CastTeam && !CastTeam->Bare) Check(CastTeam->SawFollow,TEXT("companion followed to kitchen threshold"));
         Check(Player->GetActorLocation().Y<120 && Player->GetActorLocation().Z>80,TEXT("walk through bedroom"));
-        Aim("Box",{871,48,90},64);break;
+        if (Ritual) Aim("Box",{714,-46,90},70); else Aim("Box",{871,48,90},64);break;
     case 18: Act("Box");Check(F.Prep==EPrep::Dressing,TEXT("retrieve dressing"));break;
     case 19: Shot("08-bandage");Key(EKeys::F);break;
     case 20:
@@ -381,6 +382,7 @@ void UHomeOpening::Verify(float Dt)
         Shot("13-dinner");break;
     case 32: case 33: case 34: break;
     case 35:
+        if (Ritual) { Step=60; Delay=0; break; }
         if (CastTeam) CastTeam->Report();
         if (Record)
         {

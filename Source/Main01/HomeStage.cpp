@@ -34,7 +34,7 @@ void UHomeOpening::Focus()
         Prompt=FString(TEXT("E    "))+Text;
         Best=Score;
     };
-    Try("Meena",131,40,TEXT("Talk to Meena"));
+    Try("Meena",131,40,Ritual?TEXT("Talk to Mani"):TEXT("Talk to Meena"));
     Try("Selva",134,38,TEXT("Talk to Selva"));
     Try("Ravi",64,32,F.Cable&&!F.Delivered?TEXT("Give Ravi his charger"):TEXT("Talk to Ravi"));
     if (!F.SleepTime) Try("Arun",131,39,TEXT("Ask Arun how he feels"));
@@ -100,7 +100,7 @@ void UHomeOpening::Present(float Dt)
             Save();
         }
     }
-    if (F.Served && F.DinnerTime>=4)
+    if (F.Served && F.DinnerTime>=4 && !(Ritual && (Resuming || F.Night>=ENight::Retreat)))
     {
         D->Fade=1-FMath::Abs(F.DinnerTime-4.5f)*2;
         if (F.DinnerTime>=4.5f && !Sat)
@@ -126,5 +126,6 @@ void UHomeOpening::Present(float Dt)
             Actor->SetActorRotation(FMath::RInterpTo(Actor->GetActorRotation(),FRotator(K=="Meena"?3*FMath::Sin(Age*3):0,Yaw,0),Dt,4));
         }
     }
+    if (Ritual && Seated()) return;
     for (int I=0;I<4;++I) Show(FName(*FString::Printf(TEXT("Meal%d"),I)),F.Served && F.DinnerTime>I*.28f);
 }
