@@ -27,3 +27,9 @@ Docs/Production/Phase2D-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2D-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase2D-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
 ArtSource/Phase2D/*.wav filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2E/*.fbx filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2E/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2E-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2E-Evidence/*.jpg filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase2E-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+ArtSource/Phase2E/*.wav filter=lfs diff=lfs merge=lfs -text

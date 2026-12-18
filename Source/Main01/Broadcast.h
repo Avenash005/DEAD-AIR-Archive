@@ -91,6 +91,7 @@ public:
     UPROPERTY() int32 Master=85;
     UPROPERTY() int32 Ambience=85;
     UPROPERTY() int32 Effects=90;
+    UPROPERTY() int32 Scares=75;
     UPROPERTY() int32 Dialogue=95;
     UPROPERTY() bool Dense=true;
     UPROPERTY() bool Shadows=true;
@@ -173,6 +174,8 @@ private:
     friend class UHomeOpening;
     friend struct FFriends;
     friend struct FRitual;
+    friend struct FHorror;
+    float RoomGain=1;
     bool Outage=false;
     UPROPERTY() TObjectPtr<class UHomeOpening> Home;
     UPROPERTY() TObjectPtr<UReceiverSettings> Settings;

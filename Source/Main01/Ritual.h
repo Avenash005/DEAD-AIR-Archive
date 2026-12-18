@@ -23,6 +23,7 @@ struct FRitual
     class UPointLightComponent *Fire=nullptr,*Pilot=nullptr,*Glow=nullptr;
     class UAudioComponent* Carrier=nullptr;
     int Hint=0, PeakSounds=0;
+    int PreviousLight=-1, PreviousBurn=-1;
     float Flick=0;
     double Last=-1, SfxAt=0;
     double WorkUs=0;

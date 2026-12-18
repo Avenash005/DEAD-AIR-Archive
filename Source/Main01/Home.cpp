@@ -1,5 +1,6 @@
 #include "Home.h"
 #include "Ritual.h"
+#include "Horror.h"
 #include "Friends.h"
 #include "Broadcast.h"
 #include "Engine/World.h"
@@ -10,6 +11,12 @@
 
 FString UHomeOpening::Slot() const
 {
+    if (D->ActorHasTag("Echo"))
+    {
+        if (D->bTest && D->RunMode=="Take") return TEXT("Osai_Take_v1");
+        if (D->bTest && D->RunMode=="Study") return TEXT("Osai_Study_v1");
+        return D->bTest?TEXT("Osai_QA_v1"):TEXT("Osai_Night_v1");
+    }
     if (D->ActorHasTag("Ritual")) return D->bTest?TEXT("Iravu_QA_v1"):TEXT("Iravu_Night_v1");
     if (D->ActorHasTag("Cast")) return D->bTest?TEXT("Kootam_QA_v1"):TEXT("Kootam_Evening_v1");
     if (D->ActorHasTag("Evening")) return D->bTest?TEXT("Marina_QA_v1"):TEXT("Marina_Evening_v1");
@@ -26,6 +33,12 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
     for (TActorIterator<AActor> It(GetWorld());It;++It)
     {
         if (D->ActorHasTag("Ritual") && (It->ActorHasTag("RitualProp") || It->ActorHasTag("EveningProp"))) Props.Add(It->Tags[1],*It);
+        if (It->ActorHasTag("EchoProp"))
+        {
+            FName Id=It->Tags[1];
+            if (Id!="Drape" || !Props.Contains(Id) || (*It)->GetActorLocation().X<Props[Id]->GetActorLocation().X)
+                Props.Add(Id,*It);
+        }
         if (It->ActorHasTag("HomeProp")) Props.Add(It->Tags[1],*It);
         if (It->ActorHasTag("HomeStack")) Props.Add("Stack",*It);
     }
@@ -51,6 +64,11 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
     {
         Ritual=MakeShared<FRitual>(*this);
         Ritual->Start();
+        if (D->ActorHasTag("Echo"))
+        {
+            Horror=MakeShared<FHorror>(*this);
+            Horror->Init();
+        }
     }
     Present(0);
     if (Ritual && Seated()) Ritual->Tick(0);

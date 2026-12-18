@@ -15,11 +15,54 @@ enum class ENight : uint8
 UENUM()
 enum class EPrep : uint8 { Waiting, Asked, Washed, Hurt, Dressing, Wrapped };
 
+UENUM()
+enum class ERespite : uint8 { Locks, Retreat, Explore, Chair, Distress, Listen, Water, Calm, Office };
+
+USTRUCT()
+struct FEchoSave
+{
+    GENERATED_BODY()
+    UPROPERTY() ERespite Stage=ERespite::Locks;
+    UPROPERTY() double Time=0;
+    UPROPERTY() double Clock=0;
+    UPROPERTY() double Next=14;
+    UPROPERTY() double Moderate=38;
+    UPROPERTY() double Major=92;
+    UPROPERTY() double LastBark=-100;
+    UPROPERTY() int32 Barks=0;
+    UPROPERTY() int32 Seed=0;
+    UPROPERTY() int32 Stream=0;
+    UPROPERTY() float Tension=0;
+    UPROPERTY() FName Active;
+    UPROPERTY() FName Recent;
+    UPROPERTY() FName Older;
+    UPROPERTY() double Playing=0;
+    UPROPERTY() double Stare=0;
+    UPROPERTY() FVector Origin=FVector::ZeroVector;
+    UPROPERTY() FVector Destination=FVector::ZeroVector;
+    UPROPERTY() TMap<FName,double> Until;
+    UPROPERTY() TMap<FName,int32> Counts;
+    UPROPERTY() TMap<FName,FTransform> Moved;
+    UPROPERTY() FVector Mani=FVector(101,203,0);
+    UPROPERTY() FVector Selva=FVector(56,319,0);
+    UPROPERTY() FVector Interest=FVector::ZeroVector;
+    UPROPERTY() double ListenUntil=0;
+    UPROPERTY() double Nearby=0;
+    UPROPERTY() double HintAt=21;
+    UPROPERTY() int32 Hints=0;
+    UPROPERTY() bool HasWater=false;
+    UPROPERTY() bool GaveWater=false;
+    UPROPERTY() bool Screamed=false;
+    UPROPERTY() bool SawChair=false;
+    UPROPERTY() bool WindowStartle=false;
+};
+
 UCLASS()
 class UHomeSave : public USaveGame
 {
     GENERATED_BODY()
 public:
+    UPROPERTY() FEchoSave Echo;
     UPROPERTY() ENight Night=ENight::Dinner;
     UPROPERTY() double Elapsed=0;
     UPROPERTY() double Witness=0;
@@ -59,11 +102,19 @@ public:
     FString Prompt,Line,Translation;
     float Remaining=0;
     bool Sat=false;
+    const FString& DebugText() const {return EchoDebug;}
     bool Seated() const {return Facts && Facts->DinnerTime>=5;}
 private:
     UPROPERTY() TObjectPtr<UHomeSave> Facts;
     friend struct FFriends;
     friend struct FRitual;
+    friend struct FHorror;
+    TSharedPtr<struct FHorror> Horror;
+    bool VerifyEcho(float Dt);
+    TArray<double> EchoFrames;
+    int EchoCase=0;
+    double EchoDelay=0;
+    FString EchoDebug;
     TSharedPtr<struct FRitual> Ritual;
     void VerifyNight(float Dt);
     double NightStamp=0;

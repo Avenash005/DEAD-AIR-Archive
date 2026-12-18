@@ -1,4 +1,5 @@
 ﻿#include "Ritual.h"
+#include "Horror.h"
 #include "Friends.h"
 
 namespace
@@ -63,6 +64,8 @@ FVector FRitual::Position(int K,float& Sit,float& Pace,float& Facing) const
             }
         }
     }
+    if (H.Horror && S==N::Trapped && (K==0 || K==2) && F.Echo.Stage!=ERespite::Locks)
+        return H.Horror->ActorPose(K,Pace,Facing);
     Facing=(Goal-P).Rotation().Yaw;
     return P;
 }
@@ -70,6 +73,8 @@ void FRitual::Pose(int K,FFriendRig& R) const
 {
     const N S=F.Night;
     const double T=F.Elapsed;
+    if (H.Horror && S==N::Trapped && (K==0 || K==2) && F.Echo.Stage!=ERespite::Locks)
+    { H.Horror->Gesture(K,R); return; }
     if (S==N::Dinner && T<33 && !(T>10 && T<11.5)) return;
     if (S==N::Relief || (S==N::Dinner && T<12))
     {

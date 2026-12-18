@@ -1,4 +1,5 @@
 ﻿#include "Ritual.h"
+#include "Horror.h"
 #include "Broadcast.h"
 #include "Friends.h"
 #include "AudioMixerBlueprintLibrary.h"
@@ -10,6 +11,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "InputKeyEventArgs.h"
 #include "UnrealClient.h"
+#include "DynamicRHI.h"
+#include "RenderTimer.h"
 #include "UObject/GarbageCollection.h"
 
 void UHomeOpening::VerifyNight(float Dt)
@@ -35,18 +38,47 @@ void UHomeOpening::VerifyNight(float Dt)
     };
     if (D->RunMode=="Recover")
     {
+        if (Horror)
+        {
+            Test(F.Echo.Stage==ERespite::Office && F.Echo.Screamed,TEXT("chair and decision restored"));
+            Test(FVector::Dist2D(Props["HallChair"]->GetActorLocation(),FVector(738,540,0))<2,TEXT("chair still in kitchen"));
+            Test(F.Echo.GaveWater && F.Echo.Counts.Num()>0,TEXT("water and optional occurrences restored"));
+        }
         Test(S==N::Trapped && F.Front && F.Bedroom && !Sat,TEXT("locked ending restored"));
         Test(F.Lighter && F.Lit && R.Pilot->Intensity>0,TEXT("lighter restored"));
         Test(F.Marks==2 && F.Warning && !Props["Face1"]->IsHidden(),TEXT("clues restored"));
         Test(!Props["Pool"]->IsHidden() && !Props["Shards"]->IsHidden(),TEXT("death and damage restored"));
         End();return;
     }
-    if (T>52 || Age>200) {Test(false,FString::Printf(TEXT("timeout phase %d step %d at %s"),int(S),Step,*Player->GetActorLocation().ToString()));End();return;}
+    if ((!Horror || S!=N::Trapped) && (T>52 || Age>200)) {Test(false,FString::Printf(TEXT("timeout phase %d step %d at %s"),int(S),Step,*Player->GetActorLocation().ToString()));End();return;}
     const bool Film=D->RunMode=="Record", Shots=D->RunMode=="Test";
     if (NightStamp)
     {
         double Ms=(Now-NightStamp)*1000;
         Times.Add(Ms);
+        if (Horror && S==N::Trapped) EchoFrames.Add(Ms);
+        // Also sample the original Iravu map under identical game settings.
+        struct FWindow { int N=0; double GT=0,RT=0,GPU=0,Peak=0; int Sim=0; };
+        static FWindow W;
+        static int Prev=-1;
+        int Phase=int(S)+(Horror && S==N::Trapped?int(F.Echo.Stage):0);
+        if (Phase!=Prev && W.N)
+        {
+            UE_LOG(LogTemp,Display,TEXT("COST stage=%d n=%d gameMs=%.3f renderMs=%.3f gpuMs=%.3f peakGpu=%.3f rigid=%d"),
+                Prev,W.N,W.GT/W.N,W.RT/W.N,W.GPU/W.N,W.Peak,W.Sim);
+            W=FWindow();
+        }
+        Prev=Phase;
+        if (!W.N)
+            for (auto& A:R.Flight) W.Sim+=A.Actor->FindComponentByClass<UStaticMeshComponent>()->IsSimulatingPhysics()?1:0;
+        ++W.N;
+        W.GT+=FPlatformTime::ToMilliseconds(GGameThreadTime);
+        W.RT+=FPlatformTime::ToMilliseconds(GRenderThreadTime);
+        double GPU=FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
+        W.GPU+=GPU;
+        W.Peak=FMath::Max(W.Peak,GPU);
+        if (Ms>33) UE_LOG(LogTemp,Display,TEXT("COST hitch stage=%d gameMs=%.2f renderMs=%.2f gpuMs=%.2f"),Phase,
+            FPlatformTime::ToMilliseconds(GGameThreadTime),FPlatformTime::ToMilliseconds(GRenderThreadTime),GPU);
         if (S>=N::Questions && S<=N::Dark) StormFrames.Add(Ms);
         if (S>=N::Dance && S<=N::After && (S!=N::After || T<2)) DeathFrames.Add(Ms);
         if (Ms>33) UE_LOG(LogTemp,Display,TEXT("IRAVU slow stage=%d ms=%.3f gcAge=%.3f loading=%d"),int(S),Ms,Now-GetLastGCTime(),int(IsAsyncLoading()));
@@ -56,7 +88,7 @@ void UHomeOpening::VerifyNight(float Dt)
     {
         if (!Shots || Observed.Contains(Name) || FScreenshotRequest::IsScreenshotRequested()) return;
         Observed.Add(Name);
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2D/Shots")/(Name+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Horror?TEXT("Phase2E/Shots"):TEXT("Phase2D/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Key=[&](FKey K,bool Down=true)
     {
@@ -144,6 +176,7 @@ void UHomeOpening::VerifyNight(float Dt)
     }
     if (S==N::Dinner)
     {
+        if (Horror) Test(!Horror->Selections && F.Echo.Barks==0 && !Horror->Pick(),TEXT("director closed during dinner"));
         Test(!D->Outage && Props["Spirit"]->IsHidden() && !F.Marks && !F.Warning && !F.Lighter,TEXT("ordinary dinner without disturbances"));
         if (T>6 && T<8) Shot("Dinner");
         if (T>17 && T<19) Test(Line.Contains(TEXT("saabam")),TEXT("block rumour"));
@@ -259,6 +292,7 @@ void UHomeOpening::VerifyNight(float Dt)
             Step=61;Delay=1;
         }
     }
+    if (Horror && Step>=72 && VerifyEcho(Dt)) return;
     if (Step<61) return;
     Delay-=Dt;
     if (Delay>0) return;
@@ -302,11 +336,12 @@ void UHomeOpening::VerifyNight(float Dt)
             double Sum=0,Slow=0;
             int Tail=FMath::CeilToInt(.01*Count);
             for (int i=0;i<Count;i++) {Sum+=Data[i];if(i>=Count-Tail) Slow+=Data[i];}
-            UE_LOG(LogTemp,Display,TEXT("IRAVU %s n=%d fps=%.2f low1=%.2f p95=%.2f p99=%.2f worst=%.2f"),Label,Count,1000*Count/Sum,1000*Tail/Slow,Data[Count*95/100],Data[Count*99/100],Data.Last());
+            UE_LOG(LogTemp,Display,TEXT("IRAVU %s n=%d fps=%.2f low1=%.2f median=%.2f p95=%.2f p99=%.2f worst=%.2f"),Label,Count,1000*Count/Sum,1000*Tail/Slow,Data[Count/2],Data[Count*95/100],Data[Count*99/100],Data.Last());
         };
         Stats(TEXT("ritual"),StormFrames);
         Stats(TEXT("death"),DeathFrames);
         Stats(TEXT("route"),Times);
+        Stats(TEXT("explore"),EchoFrames);
         End();
     }
 #endif

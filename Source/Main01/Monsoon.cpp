@@ -55,7 +55,7 @@ void ABroadcastDirector::MenuInput(FKey Key)
     if (Key==EKeys::Enter) { SetMenu(false); return; }
     if (Key==EKeys::Down || Key==EKeys::Up)
     {
-        int Count=ActorHasTag("Evening")?13:Home?12:11;
+        int Count=ActorHasTag("Echo")?14:ActorHasTag("Evening")?13:Home?12:11;
         Row=(Row+(Key==EKeys::Down?1:Count-1))%Count;
         return;
     }
@@ -76,6 +76,7 @@ void ABroadcastDirector::MenuInput(FKey Key)
         case 9: S.Shadows=!S.Shadows; break;
         case 10: S.Detail=!S.Detail; break;
         case 11: S.Subtitles=!S.Subtitles; break;
+        case 13: Adjust(S.Scares);break;
         case 12: S.Picture=(S.Picture+3+Dir)%3;break;
     }
     ApplySettings();
@@ -177,13 +178,13 @@ void ABroadcastDirector::Weather(float Dt)
     }
     if (Thunder>0 && T>=Thunder)
     {
-        Sound(NearStrike?FName("Near"):FName("Far"),Objects[NearStrike?"Living":"Hall"],NearStrike?.86f:.64f);
+        if (RoomGain>.95f) Sound(NearStrike?FName("Near"):FName("Far"),Objects[NearStrike?"Living":"Hall"],NearStrike?.86f:.64f);
         UE_LOG(LogTemp,Display,TEXT("MONSOON thunder %.3f"),T);
         Thunder=-1;
     }
     Flash=Settings->Reduced?0:FMath::Max(0.f,Flash-Dt);
     float Pulse=FMath::Min(1.f,(.58f-Flash)*12)*FMath::Square(Flash/.58f);
-    for (auto* L:Flashes) L->SetIntensity(19.f*Gust+(ActorHasTag("Evening")?920.f:1800.f)*Pulse);
+    for (auto* L:Flashes) L->SetIntensity(RoomGain*(19.f*Gust+(ActorHasTag("Evening")?920.f:1800.f)*Pulse));
     Delay+=Dt*(.65f+.5f*Gust);
     for (const auto& Part:Pieces)
     {
@@ -211,17 +212,17 @@ void ABroadcastDirector::Weather(float Dt)
     Duck=FMath::Max(0.f,Duck-Dt);
     for (auto L:Layers)
     {
-        float Target=L.Gain*Settings->Gain(true)*FMath::Min(T,1.f);
+        float Target=RoomGain*L.Gain*Settings->Gain(true)*FMath::Min(T,1.f);
         if (L.Id=="Ballast" && State->Off.Contains("Living")) Target=0;
         if (L.Id=="Downpour" || L.Id=="Pane" || L.Id=="Wind" || L.Id=="Roof")
             Target*=Gust*(1.f-.46f*FMath::Min(Duck*3,1.f));
         if (Outage && (L.Id=="Fan" || L.Id=="Ballast")) Target=0;
-        L.Audio->SetVolumeMultiplier(Outage && Target==0?0:FMath::FInterpTo(L.Audio->VolumeMultiplier,Target,Dt,8));
+        L.Audio->SetVolumeMultiplier((Outage && Target==0)?0:FMath::FInterpTo(L.Audio->VolumeMultiplier,Target,Dt,8));
     }
     OneShots.RemoveAll([](const auto& Item){return !Item.Key.IsValid();});
     APawn* Pawn=GetWorld()->GetFirstPlayerController()->GetPawn();
     Foot-=Dt;
-    if (!Busy() && Pawn->GetVelocity().Size2D()>85 && Foot<=0)
+    if (RoomGain>.9f && !Busy() && Pawn->GetVelocity().Size2D()>85 && Foot<=0)
     {
         LeftFoot=!LeftFoot;
         Sound(LeftFoot?FName("Sole"):FName("Heel"),Pawn,.48f);

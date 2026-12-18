@@ -75,16 +75,16 @@ void ABroadcastHUD::DrawHUD()
             FString Values[]={FString::Printf(TEXT("%.1f x"),P.Sensitivity*.1),On(P.Smooth),FString::FromInt(P.Fov),
                 On(P.Reduced),Percent(P.Master),Percent(P.Ambience),Percent(P.Effects),Percent(P.Dialogue),
                 P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW"),On(P.Subtitles),
-                P.Picture==0?TEXT("Clean Retro"):P.Picture==1?TEXT("Classic PSX"):TEXT("Distorted Horror")};
+                P.Picture==0?TEXT("Clean Retro"):P.Picture==1?TEXT("Classic PSX"):TEXT("Distorted Horror"),Percent(P.Scares)};
             const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),TEXT("Reduce flashes"),
-                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles"),TEXT("Picture")};
+                TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles"),TEXT("Picture"),TEXT("Scare audio")};
             float X=W*.5f-251*S,Y=H*.5f-294*S;
             DrawRect(Ink,X-31*S,Y-13*S,564*S,613*S);
             DrawRect(Gold,X-31*S,Y-13*S,564*S,3*S);
             Label(TEXT("DEAD AIR     /     PAUSED"),X,Y+9*S,2,Gold);
-            for (int I=0;I<(Retro?13:D->Home?12:11);++I)
+            for (int I=0;I<(D->ActorHasTag("Echo")?14:Retro?13:D->Home?12:11);++I)
             {
-                float B=Y+(75+I*(Retro?35:D->Home?38:41))*S;
+                float B=Y+(75+I*(D->ActorHasTag("Echo")?33:Retro?35:D->Home?38:41))*S;
                 bool Hot=D->Row==I;
                 if (Hot) DrawRect(Mint,X-10*S,B-5*S,516*S,35*S);
                 Label(Names[I],X,B,1.35f,Hot?Ink:Paper);
@@ -133,6 +133,9 @@ void ABroadcastHUD::DrawHUD()
                 DrawRect(Paper,W*.5f-1.5*S,H*.5f-1.5*S,3*S,3*S);
                 Strip(Opening->Prompt,H-57*S,Mint);
             }
+#if !UE_BUILD_SHIPPING
+            if (D->bTest && !Opening->DebugText().IsEmpty()) Label(Opening->DebugText(),32*S,26*S,1.1f,Mint);
+#endif
             Veil(D->Fade);
             return;
         }

@@ -32,6 +32,7 @@ void UHomeOpening::Verify(float Dt)
         D->bTest=false;
         FPlatformMisc::RequestExit(false);
     };
+    if (Horror && (D->RunMode=="Study" || D->RunMode=="Take")) {VerifyEcho(Dt);return;}
     if (Ritual && (Step>=60 || D->RunMode=="Walk" || D->RunMode=="Recover")) {VerifyNight(Dt);return;}
     if (D->RunMode=="Resume")
     {
@@ -210,7 +211,7 @@ void UHomeOpening::Verify(float Dt)
     };
     auto Shot=[&](FString Name)
     {
-        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(CastTeam?(D->ActorHasTag("Ritual")?TEXT("Phase2D/Shots"):TEXT("Phase2C/Shots")):Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
+        if (!Record && !Route) FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Horror?TEXT("Phase2E/Shots"):CastTeam?(D->ActorHasTag("Ritual")?TEXT("Phase2D/Shots"):TEXT("Phase2C/Shots")):Evening?TEXT("Phase2B/Shots"):TEXT("Phase2A/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Aim=[&](FName Id,FVector P,float Z)
     {

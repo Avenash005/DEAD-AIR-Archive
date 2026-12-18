@@ -1,4 +1,5 @@
 ﻿#include "Ritual.h"
+#include "Horror.h"
 #include "Broadcast.h"
 #include "Friends.h"
 #include "Camera/CameraComponent.h"
@@ -107,6 +108,18 @@ void FRitual::Focus()
         H.Target=Key;
         H.Prompt=FString(TEXT("E    "))+Verb;
     };
+    if (H.Horror && F.Night>=N::After)
+    {
+        Try("Latch",0,17,TEXT("Try switch"));
+        Try("Ash",1,32,TEXT("Examine ashes"));
+        Try("Leaf",0,22,TEXT("Check cupboard"));
+        Try("Copper",5,12,TEXT("Inspect tumbler"));
+        Try("HallChair",50,31,TEXT("Inspect chair"));
+        for (FName K:{FName("PaneHall"),FName("PaneEnd"),FName("PaneKitchen")}) Try(K,0,55,TEXT("Look outside"));
+        if (!F.Echo.HasWater && !F.Echo.GaveWater) Try("Water",6,19,TEXT("Take water"));
+        if (F.Echo.Stage>=ERespite::Explore)
+            Try("Friend",-55,43,F.Echo.HasWater && F.Echo.Stage>=ERespite::Water?TEXT("Offer water"):TEXT("Talk to Selva"));
+    }
     if (F.Night==N::Ready) Try("Spirit",3,39,TEXT("Touch pointer"));
     if (F.Night>=N::Dark)
     {
@@ -121,6 +134,7 @@ void FRitual::Act()
 {
     FName K=H.Target;
     if (K.IsNone()) return;
+    if (H.Horror && F.Night>=N::After && H.Horror->Interact(K)) return;
     if (F.Night==N::Ready && K=="Spirit") {Enter(N::Questions);return;}
     if (F.Night<N::Dark) return;
     if (K=="Exit" || K=="Door")
@@ -150,6 +164,7 @@ void FRitual::Act()
 }
 void FRitual::HintPlayer()
 {
+    if (H.Horror && F.Night==N::Trapped) return;
     if (Hint>=5 && F.Night==N::Trapped) return;
     if (H.Quiet<14+FMath::Min(Hint,3)*7) return;
     if (F.Night==N::Ready) Speak(TEXT("Ravi   /   Keela paaru da."),TEXT("Look down at the pointer."));
@@ -191,7 +206,7 @@ void FRitual::Perform()
     if (S==N::Still && At(0)) {Play("Near","Door",1);D.Flash=D.Settings->Reduced?0:.56f;}
     if (S==N::Drag && At(0)) Play("Haul","Door",.9f);
     if (S==N::Drag && At(2.15)) {Play("Fall","Pool",1);Play("Gasp","Mat",.76f);}
-    if (S>=N::After && T>3 && T>=SfxAt) {D.Sound("Breath",H.PC->GetPawn(),.26f);SfxAt=T+4.5;}
+    if (!(H.Horror && S==N::Trapped) && S>=N::After && T>3 && T>=SfxAt) {D.Sound("Breath",H.PC->GetPawn(),.26f);SfxAt=T+4.5;}
 }
 void FRitual::Tick(float Dt)
 {
@@ -230,8 +245,8 @@ void FRitual::Tick(float Dt)
     if (F.Night>=N::After)
     {
         bool Changed=false;
-        if (!F.Marks && !Watching(H.Props["Portrait"]->GetActorLocation(),51)) {F.Marks|=1<<1;Changed=true;}
-        if (!F.Warning && !Watching(H.Props["News"]->GetActorLocation(),32)) {F.Warning=true;Changed=true;}
+        if (!F.Marks && (H.Horror?H.Horror->Unseen("Portrait",51,Dt):!Watching(H.Props["Portrait"]->GetActorLocation(),51))) {F.Marks|=1<<1;Changed=true;}
+        if (!F.Warning && (H.Horror?H.Horror->Unseen("News",32,Dt):!Watching(H.Props["News"]->GetActorLocation(),32))) {F.Warning=true;Changed=true;}
         if (Changed) H.Save();
     }
     Present();
@@ -250,6 +265,7 @@ void FRitual::Tick(float Dt)
         }
         else if (F.Lighter) SetFlame(!F.Lit);
     }
+    if (H.Horror && F.Night>=N::After) H.Horror->Tick(Dt);
     PeakSounds=FMath::Max(PeakSounds,D.OneShots.Num());
     ++Samples;
     WorkUs+=(FPlatformTime::Seconds()-Begin)*1e6;

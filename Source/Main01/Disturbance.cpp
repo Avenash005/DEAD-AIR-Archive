@@ -160,13 +160,17 @@ void FRitual::Present()
         Disturb(S==N::Storm?T:8,S==N::Storm?Last:8);
         Settled=S>N::Storm;
     }
-    Fire->SetWorldLocation(Board()+FVector(0,0,48));
-    Fire->SetIntensity(Burn?6900+800*sin(T*17):0);
-    for (int i=0;i<14;++i)
+    if (Burn || PreviousBurn!=int(Burn))
     {
-        double U=FMath::Frac(T*1.7+i*.319);
-        Put(FName(*FString::Printf(TEXT("Spark%d"),i)),Burn,Board()+FVector(sin(i*5.)*19,cos(i*7.)*23,2+U*23),
-            FRotator(11*sin(i+T*7),0,7*cos(i+T*9)),(1-U)*11+.4);
+        PreviousBurn=int(Burn);
+        Fire->SetWorldLocation(Board()+FVector(0,0,48));
+        Fire->SetIntensity(Burn?6900+800*sin(T*17):0);
+        for (int i=0;i<14;++i)
+        {
+            double U=FMath::Frac(T*1.7+i*.319);
+            Put(FName(*FString::Printf(TEXT("Spark%d"),i)),Burn,Board()+FVector(sin(i*5.)*19,cos(i*7.)*23,2+U*23),
+                FRotator(11*sin(i+T*7),0,7*cos(i+T*9)),(1-U)*11+.4);
+        }
     }
     D.Outage=S>=N::Dark;
     bool Fault=S==N::Storm && !D.Settings->Reduced && ((T>1.6 && T<1.85)||(T>4 && T<4.15)||(T>5.8 && T<6.23));
@@ -175,10 +179,15 @@ void FRitual::Present()
         Glitch=Fault;
         Props["TV"]->FindComponentByClass<UStaticMeshComponent>()->SetMaterial(3,D.Feeds[Fault?0:1]);
     }
-    for (auto* L:Lamps) L->SetVisibility(!D.Outage && !Fault);
-    for (auto* A:Emitters) A->SetActorHiddenInGame(D.Outage || Fault);
+    bool Off=D.Outage || Fault;
+    if (PreviousLight!=int(Off))
+    {
+        PreviousLight=Off;
+        for (auto* L:Lamps) L->SetVisibility(!Off);
+        for (auto* A:Emitters) A->SetActorHiddenInGame(Off);
+    }
     Glow->SetIntensity(!D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:3200);
-    Carrier->SetVolumeMultiplier((D.Outage?.17f:.08f)*D.Settings->Gain(true));
+    Carrier->SetVolumeMultiplier(D.RoomGain*(D.Outage?.17f:.08f)*D.Settings->Gain(true));
     FVector Eye; FRotator Look;
     H.PC->GetPlayerViewPoint(Eye,Look);
     double Scale=FMath::Tan(FMath::DegreesToRadians(D.Settings->Fov*.5));
