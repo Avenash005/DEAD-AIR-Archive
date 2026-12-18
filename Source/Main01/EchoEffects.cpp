@@ -145,7 +145,7 @@ void FHorror::Tick(float Dt)
     else
     {
         Q.Tension=FMath::Clamp(Q.Tension+Dt*(Here().Z>0 && H.PC->GetPawn()->GetVelocity().Size2D()>40?.014f:.009f),0.f,1.f);
-        if (Q.Clock>=Q.Next && !Busy && Freeze<=0 && !(D.bTest && D.RunMode=="Study"))
+        if (Q.Clock>=Q.Next && !Busy && Freeze<=0 && !(D.bTest && D.RunMode=="Study" && H.EchoCase!=37))
         {
             if (auto* Rule=Pick()) {Begin(*Rule);Play(Dt);}
             else Q.Next=Q.Clock+.6;

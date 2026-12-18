@@ -71,6 +71,6 @@ def gallery(names,save):
 if __name__=='__main__':
     if sys.argv[1]=='film':film('standalone' in sys.argv)
     elif sys.argv[1]=='gallery':gallery(sys.argv[2:],False)
-    elif sys.argv[1]=='save':gallery('Follow Corner Slide Scream Comfort Water Decision Window Stare Visitor Quiet Approach ReducedVisitor ReducedRush Restored Spatial Debug Displaced'.split(),True)
+    elif sys.argv[1]=='save':gallery('Follow Corner Slide Scream Comfort Water Decision Window Stare Visitor Quiet Approach ReducedVisitor ReducedRush Restored Spatial Debug Displaced Return Photo Warning'.split(),True)
     else:
         for k in sys.argv[1:]:read(k)

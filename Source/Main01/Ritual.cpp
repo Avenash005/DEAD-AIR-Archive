@@ -91,6 +91,12 @@ void FRitual::Focus()
 {
     H.Target=NAME_None;
     H.Prompt.Reset();
+    if (H.Horror && F.Night==N::Trapped)
+    {
+        const auto& Echo=F.Echo;
+        if (Echo.Active=="Approach" || Echo.Stage==ERespite::Chair ||
+            Echo.Stage==ERespite::Listen || Echo.Stage==ERespite::Calm) return;
+    }
     if (F.Night==N::Dark && F.Elapsed>2.4)
         H.Prompt=TEXT("F    Reach into pocket");
     if (F.Lighter && !F.Lit && H.Quiet>6) H.Prompt=TEXT("F    Strike lighter");

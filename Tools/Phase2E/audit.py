@@ -48,7 +48,10 @@ notes=[]
 require('Result: Succeeded' in contents('Build'),'Editor build succeeded')
 uat=contents('EchoUAT')
 require('BUILD SUCCESSFUL' in uat and 'ExitCode=0 (Success)' in uat,'Win64 BuildCookRun succeeded')
-notes.extend(x for x in uat.splitlines() if 'Cooked packages' in x and 'Remain 0' in x or 'BuildCookRun time:' in x)
+cook=contents('FullCook') if (work/'FullCook.log').exists() and 'Cooked packages' not in uat else uat
+require('BUILD SUCCESSFUL' in cook,'Base cook succeeded')
+notes.extend(x for x in cook.splitlines() if ('Cooked packages' in x and 'Remain 0' in x) or 'error(s), ' in x)
+notes.extend(x for x in uat.splitlines() if 'BuildCookRun time:' in x)
 exe=work/'EchoStage/Windows/Main01/Binaries/Win64/Main01.exe'
 notes.append('Main01.exe SHA256 '+hashlib.sha256(exe.read_bytes()).hexdigest())
 manifest=json.loads((out/'SourceHashes.json').read_text())
@@ -64,9 +67,12 @@ for name in ['Prototype','Cast','Baseline','Study','Walk','Recover','Test','Take
     text=read(name)
     require('DEADAIR END errors=0' in text,f'{name}  {text.count("DEADAIR PASS")} passes and zero reported errors')
     if name.endswith('Study'):
+        require('DEADAIR PASS late player receives a scheduled event' in text and 'DEADAIR PASS companion stands aside' in text, f'  {name}  delayed draw and clear sightline')
         traces=re.findall(r'OSAI replay seed=\d+ (.*)',text)
         require(len(set(traces))==3 and 'stare triggers knock' in text,f'  {name}  three distinct traces and stare check')
     if name in ('Baseline','Walk','StandaloneWalk'):cost(name)
+    if name in ('Test','StandaloneWalk'):
+        require('DEADAIR PASS Mani leaves a clear view of Selva' in text and 'DEADAIR PASS no unavailable prompt during listening' in text,f'  {name}  kitchen spacing and locked prompts')
     if name.endswith('Walk'):
         require('OSAI story=8' in text and 'OSAI complete events=0' not in text and 'DEADAIR PASS water given' in text,f'  {name}  live event selection and decision reached')
 movie('')

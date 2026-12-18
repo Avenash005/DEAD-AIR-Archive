@@ -219,6 +219,52 @@ void FHorror::Study(float Dt)
         D.Check(Pick()!=nullptr,TEXT("late exploration still eligible"));
         Q.Mani.X=-50;Follow(.016f);
         D.Check(Q.Mani.X==451,TEXT("invalid companion position recovers"));
+        // A delayed player returns after missing the slide. Exercise the real scheduler.
+        Q.Mani={757,646,0};
+        Q.Counts.Remove("Approach");
+        Q.Until.Remove("Approach");
+        Q.HasWater=false;
+        Q.Screamed=true;
+        Q.Time=0;
+        Q.HintAt=Q.Clock+18; // The simulated 220 s jump must not expire the hint immediately.
+        Q.Next=Q.Clock+1;
+        Q.Moderate=Q.Major=0;
+        Q.Stream=Q.Seed;
+        Q.Tension=.93f;
+        Move({575,244,90},0);
+        H.EchoDelay=1;
+        break;
+    }
+    case 37:
+        if (Q.Active.IsNone() && Q.Time<10)
+        {
+            --H.EchoCase;
+            H.EchoDelay=.1;
+            break;
+        }
+        D.Check(!Q.Active.IsNone(),TEXT("late player receives a scheduled event"));
+        UE_LOG(LogTemp,Display,TEXT("OSAI delayed event=%s focus=%s freeze=%.2f dialogue=%.2f"),
+            *Q.Active.ToString(),*H.Target.ToString(),Freeze,H.Remaining);
+        H.EchoDelay=5.2;
+        break;
+    case 38:
+        if (!Q.Active.IsNone()) Finish(true);
+        D.Check(D.RoomGain==1 && Q.Stage==Stage::Distress,TEXT("late event leaves comfort available"));
+        Move({809,533,90},66,-34);
+        Interact("Friend");
+        H.EchoDelay=1;
+        break;
+    case 39:
+    {
+        D.Check(Q.Stage==Stage::Listen && H.Target.IsNone(),TEXT("delayed return starts protected conversation"));
+        FVector Feet=Here();Feet.Z=0;
+        D.Check(FMath::PointDistToSegment(Q.Mani,Feet,Q.Selva)>53,TEXT("companion stands aside"));
+        Shot("Return");
+        H.EchoDelay=.65;
+        break;
+    }
+    case 40:
+    {
         UE_LOG(LogTemp,Display,TEXT("DEADAIR END errors=%d study=%d"),D.Errors,Selections);
         D.bTest=false;
         FPlatformMisc::RequestExit(false);break;

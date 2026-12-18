@@ -196,12 +196,16 @@ void FHorror::Follow(float Dt)
     if (Q.Stage==Phase::Locks) return;
     // Route around the two jambs before correcting personal space.
     FVector Target=Here();
-    if (Q.Stage>=Phase::Chair) Target={787,601,0};
+    // Keep the line between the player and the apparition clear. He can turn in place.
+    if (Q.Active=="Bars" || Q.Active=="Approach") {Walk=0;return;}
+    bool BesideSelva=Q.Stage>=Phase::Chair ||
+        (Q.Stage==Phase::Explore && FVector::Dist2D(Target,Corner)<230);
+    if (BesideSelva) Target={757,646,0};
     else if (Q.Clock<Q.ListenUntil) Target=Q.Interest;
     else if (Q.Stage==Phase::Explore && Q.Time<16 && (!F.ReadPhoto || !F.ReadPaper)) Target={187,318,0};
     Target.Z=0;
     Target.X=FMath::Clamp(Target.X,86.,900.);
-    Target.Y=FMath::Clamp(Target.Y,92.,615.);
+    Target.Y=FMath::Clamp(Target.Y,92.,BesideSelva?646.:615.);
     if (Target.X<540) Target.Y=FMath::Min(Target.Y,309.);
     auto& P=Q.Mani;
     FVector Goal=Target;
@@ -216,8 +220,8 @@ void FHorror::Follow(float Dt)
     }
     else if (HallCross) Goal={Target.X>537?619.:450.,244,0};
     FVector V=Goal-P;
-    bool FollowPlayer=Q.Stage<Phase::Chair && Q.Clock>=Q.ListenUntil && Goal==Target;
-    double Stop=FollowPlayer?118.:Goal==Target?12.:3.;
+    bool FollowPlayer=!BesideSelva && Q.Clock>=Q.ListenUntil && Goal==Target;
+    double Stop=FollowPlayer?118.:Goal==Target && !BesideSelva?12.:3.;
     double Speed=Q.Stage==Phase::Chair?171:121;
     double Distance=FMath::Clamp(V.Size()-Stop,0.,Dt*Speed);
     P+=V.GetSafeNormal()*Distance;

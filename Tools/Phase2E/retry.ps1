@@ -1,4 +1,5 @@
 # Incremental Win64 Development build for the Echo map.
+param([switch]$ReuseCook)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot\..\..").Path
 $engine=$env:DEADAIR_UE_ROOT
@@ -7,13 +8,15 @@ $work=Join-Path $root 'Saved\Phase2E'
 $null=New-Item -ItemType Directory -Force $work
 $disk=[IO.DriveInfo]::new([IO.Path]::GetPathRoot($root))
 if ($disk.AvailableFreeSpace -lt 18GB) {throw 'Insufficient space for a bounded package probe'}
+if ($ReuseCook -and !(Test-Path -LiteralPath "$root\Saved\Cooked\Windows\Main01\Metadata\DevelopmentAssetRegistry.bin")) {throw 'Run the full cook once first'}
+$cook=if ($ReuseCook) {'-skipcook'} else {'-cook'}
 $target='/Game/Echo/L_Osai'
 $build='-build'
 $stage='EchoStage'
 $prefix='EchoUAT'
 $log=Join-Path $work "$prefix.log"
 $opt=@('BuildCookRun',"-project=`"$root\Main01.uproject`"",'-noP4','-unattended','-NoCompileEditor','-SkipBuildEditor',
-  '-platform=Win64','-clientconfig=Development',$build,'-iterate','-cook',"-map=$target",'-stage','-pak',
+  '-platform=Win64','-clientconfig=Development',$build,'-iterate',$cook,"-map=$target",'-stage','-pak',
   "-stagingdirectory=`"$work\$stage`"",'-NoXGE','-UbtArgs=-MaxParallelActions=2',
   '-AdditionalCookerOptions="-ExitTimeout=890 -NoXGEController -ModelContextProtocolPort=8765 -corelimit=6"')
 $job=Start-Process -FilePath "$engine\Engine\Build\BatchFiles\RunUAT.bat" -ArgumentList $opt -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError "$work\$prefix-err.log"

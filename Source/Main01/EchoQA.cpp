@@ -121,7 +121,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
         else
         {
             Aim(Q.Stage==Stage::Chair && Q.Time>2.85?FVector(797,592,67):FVector(666,350,64),4);
-            if (Q.Stage==Stage::Chair && Q.Time>2.46 && Q.Time<2.94) Shot("Slide");
+            if (Q.Stage==Stage::Chair && Q.Time>2.16 && Q.Time<2.85) Shot("Slide");
             if (Q.Screamed && Q.Time>4) Shot("Scream");
         }
         return true;
@@ -141,7 +141,14 @@ bool UHomeOpening::VerifyEcho(float Dt)
     {
         Aim({831,627,103});
         if (Q.Time>5) Shot("Comfort");
-        if (Q.Time>8) Test(FVector::Dist2D(Q.Mani,Q.Selva)<167,TEXT("Mani joined comfort"));
+        if (Q.Time>8)
+        {
+            Test(FVector::Dist2D(Q.Mani,Q.Selva)<167,TEXT("Mani joined comfort"));
+            FVector Feet=R.Here();Feet.Z=0;
+            Test(FMath::PointDistToSegment(Q.Mani,Feet,Q.Selva)>53 && FVector::Dist2D(Q.Mani,Feet)>80,
+                TEXT("Mani leaves a clear view of Selva"));
+            Test(Target.IsNone(),TEXT("no unavailable prompt during listening"));
+        }
     }
     if (Q.Stage==Stage::Water)
     {
