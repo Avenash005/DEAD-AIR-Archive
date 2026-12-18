@@ -31,3 +31,7 @@ Run Tools/Phase2C/launch.ps1 with Lineup for an ordinary studio still or Lab for
 ## Phase 2D
 
 NightMotion.cpp layers movement onto the shared 20-bone male cast. Mani, Ravi and Selva ease toward the mat, lean over the pointer, stand at staggered offsets, retreat and turn toward the selection. The first-person hand targets the board in component space. The sleeves, elbow arcs and fingers remain approximate. Laughter ends with the power cut. Search uses separate routes and head sweeps. The dance repeats a 2.35 s asymmetric shoulder and neck phrase with short snaps and held shapes. Thunder holds the same pose while the story waits for a sightline. The pull lowers the hips and translates Ravi toward the hall. Selva crouches and Mani retreats toward the entrance. These are authored procedural poses with no per-finger IK, foot planting or physical ragdoll. Earlier rehearsal clips remain isolated in their original map.
+
+## Phase 2E | Osai
+
+Comfort.cpp layers Selva's shoulder check, crouch, shaking, arm guard and relaxation and Mani's listening turns and forward lean onto the existing joint controls. The chair follows a timed path. EchoEffects.cpp controls the toss, fall, cloth movement, hinge, apparition tilt and approach. The latter is a rigid supernatural glide. Human review is required for hand contact, foot sliding, doorway clearance and camera crossings.

@@ -13,3 +13,7 @@ Retain centimetre scale, pivots and shared surfaces. Use authored references so 
 ## Phase 2D
 
 Content/Ritual contains L_Iravu, L_Five, six rigged meshes, two skeletons, the shared atlas, beach print, warning edition and board textures, eight new static meshes, materials and 15 mono sound effects. The map also reuses the Phase 2B face overlays, edition mesh, disturbance tags, storm, furnishings and CRT. ArtSource/Phase2D keeps FBX exports, editable cast, source artwork, recording cues and WAVs. The source scripts are in Tools/Phase2D. Run art.py, Blender rig.py, art.py proof, Blender props.py, print.py, audio.py and dialogue.py before the editor Author pass on a clean checkout. Run Blender 5.3 in background with factory settings. Reimport changed skeletal meshes explicitly. The two maps are separate from the earlier Cast packages.
+
+## Phase 2E | Osai
+
+[Echo](../../Content/Echo) contains L_Osai, five materials (Gaze, Ivory, Mist, Rust and Soot), SM_Visitor, SM_Watcher, SM_Leaf and 14 imported mono sounds. The new map reserves a hall chair, reuses the original weather, TV, door and apartment kit, and adds a water tumbler, a spare chair, loose vessels, spare print, switch, cupboard leaf and interaction anchors. The group photograph and readable newspaper remain distinct from the falling print. [Source inventory](Phase2E-Evidence/SourceHashes.json) and [recording handoff](../../ArtSource/Phase2E/dialogue.json).

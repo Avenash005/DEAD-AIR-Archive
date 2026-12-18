@@ -1,0 +1,2 @@
+HOME_AUTHORED Echo checked=288 missing=0 sounds=14
+PASS lines 0   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 0   system VRAM peak MiB unsampled

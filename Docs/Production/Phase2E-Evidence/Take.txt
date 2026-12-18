@@ -1,0 +1,28 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=1998 stream=1998 stage=2 barks=0 settled=0
+DEADAIR READY stage=0 bindings=25
+OSAI story=3 clock=48.00 room=4 water=0
+OSAI story=4 clock=56.34 room=4 water=0
+DEADAIR PASS chair in kitchen and route open
+OSAI story=5 clock=60.36 room=4 water=0
+DEADAIR PASS Mani joined comfort
+OSAI story=6 clock=70.99 room=4 water=0
+OSAI story=7 clock=73.03 room=4 water=1
+OSAI story=8 clock=84.49 room=4 water=1
+DEADAIR PASS water given and decision to call EB
+DEADAIR PASS mandatory facts preserved
+OSAI recording n=1598 fps=35.09 low1=4.71 median=5.67 p95=80.99 p99=142.38 worst=642.27
+OSAI complete events=0 barks=0 peakVoices=2
+DEADAIR END errors=0 echo=8
+[2026.12.17-07.00.52:504][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.17-07.00.52:504][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  3
+PASS lines 4   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 2   system VRAM peak MiB unsampled
+[2026.12.17-07.01.10:825][793]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+[2026.12.17-07.01.27:690][443]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1

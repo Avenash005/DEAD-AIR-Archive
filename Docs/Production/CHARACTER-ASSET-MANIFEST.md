@@ -22,3 +22,7 @@ Run Python on Tools/Phase2C/art.py, then Blender 5.3 in background mode with --f
 ## Current cast in Phase 2D
 
 [Unreal lineup](Phase2D-Evidence/Lineup.jpg) reads from left to right as Karthik, Arun, Selva, Ravi and Mani. The print uses the reverse order. All five roles are young adult Indian men. The Phase 2C table above is historical. Mani replaces the earlier companion for all current gameplay, portrait, dialogue and planned recording. He has short hair, a moustache, a saffron pocket shirt and dark trousers. The shared rig uses Mani_Skeleton. His mesh has 2,556 triangles and 1,380 vertices. The wrist rig is separate. See [source counts](../../ArtSource/Phase2D/stats.json) and [the new blend file](../../ArtSource/Phase2D/Friends.blend).
+
+## Phase 2E | Osai
+
+The five men retain their existing rigs. Selva and Mani use additional procedural poses. SM_Visitor is a separate low-poly girl with a stitched dress, asymmetric fringe and reaching hands. SM_Watcher is an unreadable silhouette for the hall window. Both are static meshes moved by the event controller, with no character collision, name reveal, dialogue, group membership or implied relationship. Neither is a model of the final entity.

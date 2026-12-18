@@ -1,0 +1,64 @@
+Editor build succeeded
+Win64 BuildCookRun succeeded
+Base cook succeeded
+LogCook: Display: Cooked packages 915 Packages Remain 0 Total 915
+LogInit: Display: Success - 0 error(s), 0 warning(s)
+BuildCookRun time: 82.07 s
+Main01.exe SHA256 3c1aef1164b8675c8cbbfd2b2e95a23313a154ea87d6e3340905dad8365a2fab
+18 source hashes verified, WAV files 48 kHz 16-bit mono
+Hard dependency scan passed
+Prototype  77 passes and zero reported errors
+Cast  58 passes and zero reported errors
+Baseline  49 passes and zero reported errors
+Baseline  18 paired hitch samples
+  stage 0  wall 99.817 ms  GT 21.09  RT 90.34  GPU 8.57
+  stage 0  wall 92.529 ms  GT 14.15  RT 82.36  GPU 8.76
+  stage 0  wall 79.269 ms  GT 17.26  RT 79.68  GPU 8.64
+  stage 0  wall 73.065 ms  GT 13.97  RT 73.03  GPU 8.60
+Baseline  no simulated flight actors in stage-entry samples
+  ritual  n=3571  frame-weighted GT RT GPU ms  3.879  9.858  7.734
+Study  54 passes and zero reported errors
+  Study  delayed draw and clear sightline
+  Study  three distinct traces and stare check
+Walk  57 passes and zero reported errors
+Walk  244 paired hitch samples
+  stage 0  wall 182.350 ms  GT 42.08  RT 50.29  GPU 7.23
+  stage 2  wall 137.188 ms  GT 10.34  RT 131.43  GPU 9.59
+  stage 20  wall 122.700 ms  GT 123.56  RT 18.14  GPU 5.28
+  stage 0  wall 122.400 ms  GT 15.46  RT 104.12  GPU 7.83
+Walk  no simulated flight actors in stage-entry samples
+  ritual  n=2380  frame-weighted GT RT GPU ms  5.767  14.790  7.971
+  chair to reassurance  n=3001  frame-weighted GT RT GPU ms  5.301  12.069  5.381
+  chair start to decision  36.33 game seconds  3001 frames  82.60 frames per game second
+  [2026.12.17-06.52.03:470][876]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.52.17:510][157]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.52.57:112][997]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.53.40:555][872]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.55.10:570][622]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.55.40:390][923]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  [2026.12.17-06.55.54:411][799]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+  Walk  live event selection and decision reached
+Recover  7 passes and zero reported errors
+Test  90 passes and zero reported errors
+  Test  kitchen spacing and locked prompts
+Take  4 passes and zero reported errors
+StandaloneStudy  54 passes and zero reported errors
+  StandaloneStudy  delayed draw and clear sightline
+  StandaloneStudy  three distinct traces and stare check
+StandaloneWalk  59 passes and zero reported errors
+StandaloneWalk  13 paired hitch samples
+  stage 0  wall 499.173 ms  GT 3.98  RT 492.83  GPU 8.39
+  stage 0  wall 139.198 ms  GT 16.99  RT 139.94  GPU 9.21
+  stage 0  wall 56.833 ms  GT 10.87  RT 54.59  GPU 7.20
+  stage 12  wall 47.012 ms  GT 7.99  RT 33.55  GPU 5.67
+StandaloneWalk  no simulated flight actors in stage-entry samples
+  ritual  n=2876  frame-weighted GT RT GPU ms  3.816  12.248  7.850
+  chair to reassurance  n=3804  frame-weighted GT RT GPU ms  3.345  9.552  5.424
+  chair start to decision  36.34 game seconds  3804 frames  104.68 frames per game second
+  StandaloneWalk  kitchen spacing and locked prompts
+  StandaloneWalk  live event selection and decision reached
+StandaloneRecover  7 passes and zero reported errors
+Kitchen.mp4  decode passed, 960 x 540, stereo 48000 Hz, 44.666667 s
+  698 strictly increasing sample times, 15.31 samples/s, largest gap 0.642 s
+StandaloneKitchen.mp4  decode passed, 960 x 540, stereo 48000 Hz, 45.000000 s
+  787 strictly increasing sample times, 17.38 samples/s, largest gap 0.268 s

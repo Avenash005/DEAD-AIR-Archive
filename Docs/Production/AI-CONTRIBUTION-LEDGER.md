@@ -19,3 +19,7 @@ The human brief specified the four personalities, first-person continuity, provi
 ## Phase 2D
 
 The author specified the all-male group, sequence, constraints and ending point. Codex chose the working name Mani, adapted the cast and generator scripts, authored C++ staging, synthetic sounds and Tanglish placeholders, generated the two maps, ran automated tests and reviewed game captures. Image review caught a reversed face index and a headline assigned to the lower paper layer. The tests now check placement and the printed material. No human playthrough, voice recording, language approval or external inference service is represented.
+
+## Phase 2E | Osai
+
+Codex authored the local event rules, scheduler, save changes, pose and route code, procedural Blender and synthesis scripts, Tanglish draft and English subtitles, profiling, QA inputs and documentation. Blender, Unreal, NumPy and FFmpeg execute local production steps. The capture is scripted gameplay. The figures and audio have no external source assets. No runtime model, generated human performance, spending or new MCP server. Human review remains for Chennai delivery, sound localisation, distress, accessibility, character contact and fear pacing.

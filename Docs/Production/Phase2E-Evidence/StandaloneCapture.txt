@@ -1,0 +1,1 @@
+787 viewport samples, 45.236 s to last request, 45.013 s stereo, peak 7437/32768, decode passed

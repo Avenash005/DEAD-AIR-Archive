@@ -4,7 +4,8 @@ import hashlib,json,re,subprocess,wave
 from evidence import root,work,out,read
 
 def contents(name):
-    return (work/(name+'.log')).read_text(encoding='utf8',errors='replace')
+    raw=(work/(name+'.log')).read_bytes()
+    return raw.decode('utf-16' if raw.startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf8',errors='replace')
 
 def require(ok,message):
     if not ok:raise ValueError(message)

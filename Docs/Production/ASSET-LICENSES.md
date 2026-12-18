@@ -13,3 +13,7 @@ Unreal Engine and template assets remain subject to their own terms. Keep engine
 ## Phase 2D
 
 The original project mesh and bitmap generators supply the apartment kit, lettering and rig proportions. Tools/Phase2D authors Mani, the new print, board and pointer, ash, ceramic plate and pieces, flame, lighter and stylized blood. [Source hashes](Phase2D-Evidence/SourceHashes.json) cover the local exports. audio.py synthesizes 15 mono 48 kHz PCM effects with a fixed NumPy seed, including abstract breath and reaction sounds. No sampled performances, licensed songs, paid services, downloaded assets or voice clones were added. Dialogue remains a recording script. Existing engine and template terms continue to apply.
+
+## Phase 2E | Osai
+
+All new figures and the cupboard leaf were built locally from procedural geometry with Blender and the existing apartment generator. The new materials are authored constants. Tools/Phase2E/sound.py synthesizes Clatter, Cloth, Cry, Knot, Pant, Room, Rush, Skid, Snarl, Steps, Susurrus, Tap, Wail and Yard from oscillators and filtered seeded noise. No third-party recording, external likeness, song, voice clone, downloaded model, paid licence or subscription was introduced. Earlier engine and apartment terms still apply. The recording combines an Unreal viewport and its own mixer. [Export hashes](Phase2E-Evidence/SourceHashes.json).

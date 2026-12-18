@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEAD AIR · Osai | Playback and verification</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#0c1114;color:#eae4d7;--mint:#9bd4bf;--rule:#344047}
+body{max-width:1150px;margin:auto;padding:3vw 5vw 6vw}
+header,nav,.row{display:flex;gap:1em 2em;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:1em}
+header b,small,.time{font:600 .83rem/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--mint)}
+h1{font:normal clamp(2rem,5vw,4.3rem)/1.15 Georgia,serif;margin:.55em 0 .25em;letter-spacing:-.035em}
+h2{font-size:1.3rem;margin:2em 0 .7em;font-weight:500}
+a{color:var(--mint);text-underline-offset:.2em}
+p{max-width:75ch;color:#c1c7c6}
+button{color:inherit;background:transparent;font:inherit;text-align:left;border:none;padding:.6em .8em;cursor:pointer;border-bottom:1px solid var(--rule)}
+button:hover,button[aria-pressed=true]{color:#ffe0a0;background:#212323}
+button:focus-visible,a:focus-visible{outline:2px solid #ffd692}
+video,img{width:100%;display:block;aspect-ratio:16/9;background:black}
+section{display:grid;grid-template-columns:minmax(0,3fr) minmax(180px,1fr);gap:1.5em}
+aside{display:flex;flex-direction:column;align-self:center}
+.time{margin-right:1em}
+figure{margin:0}figcaption{color:#c1c7c6;margin:.5em 0}
+#strip{display:flex;flex-wrap:wrap;margin-top:.75em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5em}
+strong{color:#ffcf89}
+footer{border-top:1px solid var(--rule);padding-top:1.5em;margin-top:3em}
+@media(max-width:760px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}.time{display:block}}
+</style>
+<header><b>DEAD AIR &nbsp; / &nbsp; PHASE 2E</b><nav><a href="../PHASE-2E-REPORT.md">Report</a><a href="../PHASE-2E-PERFORMANCE.md">Performance</a><a href="Audit.txt">Audit</a></nav></header>
+<main>
+<h1>Osai</h1>
+<p>Selva has taken shelter in the kitchen. The sound of a chair scraping across the hall brings Karthik and Mani to his side.</p>
+<p><strong>Contains sudden sounds, darkness and story spoilers.</strong> Playback starts muted. Use the player controls to enable sound.</p>
+<section>
+<video id="take" muted controls preload="metadata" playsinline poster="Comfort.jpg" src="StandaloneKitchen.mp4">Open <a href="StandaloneKitchen.mp4">the kitchen capture</a>.</video>
+<aside aria-label="Jump to a moment">
+<small>PLAYER CAMERA</small>
+<button data-time="0"><span class="time">00:00</span>Into the kitchen</button>
+<button data-time="8"><span class="time">00:08</span>The chair moves</button>
+<button data-time="11"><span class="time">00:11</span>Selva cries out</button>
+<button data-time="20"><span class="time">00:20</span>Listening</button>
+<button data-time="31"><span class="time">00:31</span>Offer water</button>
+<button data-time="44"><span class="time">00:44</span>Mani’s decision</button>
+</aside>
+</section>
+<p>Windows Development, automated input from a late exploration fixture. Jump times are approximate. The video holds captured frames to match elapsed time. See <a href="StandaloneCapture.txt">source sampling</a>, <a href="StandaloneTake.txt">capture statistics</a> and the <a href="StandaloneWalk.txt">full walk without recording</a>.</p>
+<h2>Scene review</h2>
+<figure><a id="full" href="Return.jpg"><img id="still" src="Return.jpg" alt="A late return to Selva’s corner"></a><figcaption id="caption">A late return to Selva’s corner. Select the frame for the full-resolution still.</figcaption></figure>
+<div id="strip" aria-label="Select a still"></div>
+<h2>What the tests establish</h2>
+<div class="grid">
+<article><small>01 &nbsp; / &nbsp; SPATIAL AUDIO</small><p>The first two bark sources were 420 cm away outdoors. The third was 52 cm behind the listener. Distances are measured horizontally. This is a controlled sequence with shortened waits.</p><a href="Study.txt">Coordinates and three seed traces</a></article>
+<article><small>02 &nbsp; / &nbsp; SIGHTLINES</small><p>Staring at the window, walking up to it, the tin moving unseen and the two girl approaches use controlled setups. The small overlay appears in development checks only.</p><a href="StandaloneStudy.txt">Packaged director checks</a></article>
+<article><small>03 &nbsp; / &nbsp; STORY</small><p>The full walk uses movement and interaction inputs. A second process checks that the chair, water, lighter, clues, damage and final decision survived.</p><a href="StandaloneRecover.txt">Restore checks</a> · <a href="Test.txt">Still pass</a></article>
+</div>
+</main>
+<footer><nav><a href="../HORROR-DIRECTOR-IMPLEMENTATION.md">Implementation</a><a href="Baseline.txt">Iravu baseline</a><a href="Prototype.txt">Prototype</a><a href="Cast.txt">Cast</a><a href="SourceHashes.json">Source hashes</a></nav></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const frames=[
+ ['Return','Delayed return'],['Follow','Mani in the hall'],['Corner','Selva in the kitchen'],['Slide','Kitchen doorway'],['Scream','Chair landing'],['Comfort','Listen'],['Water','Water'],['Decision','Decision'],
+ ['Photo','Group photo'],['Warning','Headline'],['Spatial','Third bark'],['Debug','Wall knock'],['Displaced','Moved tin'],['Window','Outside the bars'],['Stare','Held gaze'],
+ ['Quiet','Near silence'],['Visitor','Appearance'],['Approach','Rush'],['Restored','Room restored'],['ReducedVisitor','Reduced mode'],['ReducedRush','Reduced rush']
+];
+for(const [file,label] of frames){
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.setAttribute('aria-pressed',file==='Return');
+ b.onclick=()=>{
+  for(const item of byId('strip').children)item.setAttribute('aria-pressed',item===b);
+  byId('still').src=byId('full').href=file+'.jpg';
+  byId('still').alt=label;
+  byId('caption').textContent=label+'. Select the frame for the full-resolution still.';
+ };
+ byId('strip').append(b);
+}
+for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>{
+ const player=byId('take');
+ player.currentTime=Math.min(Number(b.dataset.time),player.duration||Number(b.dataset.time));
+ player.play().catch(()=>{});
+};
+</script>
+</html>

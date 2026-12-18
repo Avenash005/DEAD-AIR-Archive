@@ -1,4 +1,6 @@
-# Horror director | Deferred specification
+# Horror director | Design specification
+
+Phase 2E implements the post-lock subset in [Osai](HORROR-DIRECTOR-IMPLEMENTATION.md). Every third admitted bark is near. Later story gates remain design only.
 
 Closed before the pointer moves. No random draws, stingers, apparitions or haunt state in the opening. Suspend scheduling during protected conversation, ritual choreography, recovery, awakening and endings. The four-second respite has exclusive ownership.
 
