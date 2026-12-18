@@ -175,6 +175,7 @@ private:
     friend struct FFriends;
     friend struct FRitual;
     friend struct FHorror;
+    friend struct FLineStory;
     float RoomGain=1;
     bool Outage=false;
     UPROPERTY() TObjectPtr<class UHomeOpening> Home;
@@ -197,6 +198,7 @@ private:
     TArray<FPiece> Pieces;
     TArray<class UPointLightComponent*> Flashes;
     TArray<TPair<TWeakObjectPtr<UAudioComponent>,float>> OneShots;
+    bool LineQuiet=false;
     float StormTime=0, Strike=6, Thunder=-1, Flash=0, Duck=0, Foot=0, Delay=0;
     bool NearStrike=false, LeftFoot=false, Restart=false;
     FString RunMode;

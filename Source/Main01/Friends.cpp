@@ -1,4 +1,5 @@
 #include "Friends.h"
+#include "LineStory.h"
 #include "Home.h"
 #include "Ritual.h"
 #include "Broadcast.h"
@@ -180,6 +181,7 @@ void FFriends::Hands()
         FVector Goal=Local-R.Bind[R.Bones["Right"]].GetLocation()-FVector(12,-3,0);
         R.Joint("Right",12*(1-Weight),-25*(1-Weight),0,Goal*Weight);
     }
+    if (Home.Call) Home.Call->Hands(R);
     R.Joint("wrap",0,0,0,FVector::ZeroVector,FVector(F.Prep==EPrep::Wrapped?.999:.001));
     R.Commit();
     Carry[0]->SetVisibility(wire);

@@ -62,6 +62,14 @@ void UHomeOpening::VerifyNight(float Dt)
         static FWindow W;
         static int Prev=-1;
         int Phase=int(S)+(Horror && S==N::Trapped?int(F.Echo.Stage):0);
+        if (Call && F.Echo.Stage==ERespite::Office)
+        {
+            auto B=F.WireStory.Beat;
+            Phase=22+int(B);
+            if (B>=ELineBeat::Fit) ReturnFrames.Add(Ms);
+            else if (B>=ELineBeat::Search) SearchFrames.Add(Ms);
+            else if (B>=ELineBeat::Lift) CallFrames.Add(Ms);
+        }
         if (Phase!=Prev && W.N)
         {
             UE_LOG(LogTemp,Display,TEXT("COST stage=%d n=%d gameMs=%.3f renderMs=%.3f gpuMs=%.3f peakGpu=%.3f rigid=%d"),
@@ -88,7 +96,7 @@ void UHomeOpening::VerifyNight(float Dt)
     {
         if (!Shots || Observed.Contains(Name) || FScreenshotRequest::IsScreenshotRequested()) return;
         Observed.Add(Name);
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Horror?TEXT("Phase2E/Shots"):TEXT("Phase2D/Shots"))/(Name+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Call?TEXT("Phase2F/Shots"):Horror?TEXT("Phase2E/Shots"):TEXT("Phase2D/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Key=[&](FKey K,bool Down=true)
     {
@@ -178,6 +186,13 @@ void UHomeOpening::VerifyNight(float Dt)
     {
         if (Horror) Test(!Horror->Selections && F.Echo.Barks==0 && !Horror->Pick(),TEXT("director closed during dinner"));
         Test(!D->Outage && Props["Spirit"]->IsHidden() && !F.Marks && !F.Warning && !F.Lighter,TEXT("ordinary dinner without disturbances"));
+        if (Call && T>7.2 && T<8)
+        {
+            Shot("Fifty");
+            Test(!Props["Fifty"]->IsHidden() && !F.Warning && !F.Marks,TEXT("ordinary evening showing fifty"));
+        }
+        if (Call && T>9.13 && T<9.4) Shot("Returning");
+        if (Call && T>10) Test(F.WireStory.Shown && !F.WireStory.Empty && Props["Fifty"]->IsHidden(),TEXT("single note pocketed"));
         if (T>6 && T<8) Shot("Dinner");
         if (T>17 && T<19) Test(Line.Contains(TEXT("saabam")),TEXT("block rumour"));
         if (T>21 && T<24) Test(Line.Contains(TEXT("vizhundhu")),TEXT("fatal fall"));
@@ -342,6 +357,11 @@ void UHomeOpening::VerifyNight(float Dt)
         Stats(TEXT("death"),DeathFrames);
         Stats(TEXT("route"),Times);
         Stats(TEXT("explore"),EchoFrames);
+        if (Call) {
+            Stats(TEXT("telephone"),CallFrames);
+            Stats(TEXT("investigation"),SearchFrames);
+            Stats(TEXT("restoration"),ReturnFrames);
+        }
         End();
     }
 #endif

@@ -1,6 +1,7 @@
 #include "Home.h"
 #include "Ritual.h"
 #include "Horror.h"
+#include "LineStory.h"
 #include "Friends.h"
 #include "Broadcast.h"
 #include "Engine/World.h"
@@ -9,8 +10,21 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 
+bool UHomeOpening::Stationary() const {return Sat || (Call && Call->Held());}
+
 FString UHomeOpening::Slot() const
 {
+    if (D->ActorHasTag("Line"))
+    {
+        if (!D->bTest) return TEXT("Minsaram_v1");
+        if (D->RunMode=="Recall")
+        {
+            int32 Beat=0;
+            FParse::Value(FCommandLine::Get(),TEXT("RecallBeat="),Beat);
+            return FString::Printf(TEXT("Minsaram_Proof_%d"),Beat);
+        }
+        return FString(TEXT("Minsaram_QA_"))+(D->RunMode=="Recover"?FString("Walk"):D->RunMode);
+    }
     if (D->ActorHasTag("Echo"))
     {
         if (D->bTest && D->RunMode=="Take") return TEXT("Osai_Take_v1");
@@ -68,6 +82,11 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
         {
             Horror=MakeShared<FHorror>(*this);
             Horror->Init();
+            if (D->ActorHasTag("Line"))
+            {
+                Call=MakeShared<FLineStory>(*this);
+                Call->Init();
+            }
         }
     }
     Present(0);

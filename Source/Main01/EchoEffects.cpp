@@ -1,4 +1,5 @@
 ﻿#include "Horror.h"
+#include "LineStory.h"
 #include "Ritual.h"
 #include "Broadcast.h"
 #include "Components/AudioComponent.h"
@@ -131,9 +132,11 @@ void FHorror::Tick(float Dt)
     bool Busy=H.Remaining>0 || !H.Target.IsNone() || H.PC->WasInputKeyJustPressed(EKeys::F);
     if (Busy) Freeze=2.2;
     if (Q.HasWater || Q.GaveWater) H.Props["Water"]->SetActorHiddenInGame(true);
-    Story(Dt);
+    bool Later=H.Call && Q.Stage==Stage::Office;
+    if (!Later) Story(Dt);
+    if (H.Call && Q.Stage==Stage::Office) H.Call->Tick(Dt);
     Follow(Dt);
-    if (Q.Stage==Stage::Chair || Q.Stage==Stage::Listen || Q.Stage==Stage::Calm || Q.Stage==Stage::Office)
+    if (Q.Stage==Stage::Chair || Q.Stage==Stage::Listen || Q.Stage==Stage::Calm || (Q.Stage==Stage::Office && !(H.Call && H.Call->Free())))
     {
         if (!Q.Active.IsNone()) Finish(true);
         return;

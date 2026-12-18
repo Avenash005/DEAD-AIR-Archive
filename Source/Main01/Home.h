@@ -57,12 +57,33 @@ struct FEchoSave
     UPROPERTY() bool WindowStartle=false;
 };
 
+UENUM()
+enum class ELineBeat : uint8
+{
+    Available, Lift, Connect, Speak, Visit, Payment, Pocket, Cut, Search, Missing, Drawer, Return, Grief, Ready, Fit, Power
+};
+
+USTRUCT()
+struct FLineSave
+{
+    GENERATED_BODY()
+    UPROPERTY() ELineBeat Beat=ELineBeat::Available;
+    UPROPERTY() double Time=0;
+    UPROPERTY() bool Shown=false;
+    UPROPERTY() bool Empty=false;
+    UPROPERTY() bool Silent=false;
+    UPROPERTY() bool ReadBoth=false;
+    UPROPERTY() int32 Hint=0;
+    UPROPERTY() double Reminder=15;
+};
+
 UCLASS()
 class UHomeSave : public USaveGame
 {
     GENERATED_BODY()
 public:
     UPROPERTY() FEchoSave Echo;
+    UPROPERTY() FLineSave WireStory;
     UPROPERTY() ENight Night=ENight::Dinner;
     UPROPERTY() double Elapsed=0;
     UPROPERTY() double Witness=0;
@@ -102,6 +123,7 @@ public:
     FString Prompt,Line,Translation;
     float Remaining=0;
     bool Sat=false;
+    bool Stationary() const;
     const FString& DebugText() const {return EchoDebug;}
     bool Seated() const {return Facts && Facts->DinnerTime>=5;}
 private:
@@ -109,9 +131,14 @@ private:
     friend struct FFriends;
     friend struct FRitual;
     friend struct FHorror;
+    friend struct FLineStory;
+    TSharedPtr<struct FLineStory> Call;
+    bool VerifyLine(float Dt);
     TSharedPtr<struct FHorror> Horror;
     bool VerifyEcho(float Dt);
-    TArray<double> EchoFrames;
+    TArray<double> EchoFrames,CallFrames,SearchFrames,ReturnFrames;
+    int LineLeg=0;
+    double LegTime=0;
     int EchoCase=0;
     double EchoDelay=0;
     FString EchoDebug;

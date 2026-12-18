@@ -176,6 +176,7 @@ void ABroadcastDirector::Weather(float Dt)
         Strike=T+(NearStrike?13.3f:17.7f);
         UE_LOG(LogTemp,Display,TEXT("MONSOON lightning %.3f delay=%.2f"),T,Thunder-T);
     }
+    if (LineQuiet) Thunder=-1;
     if (Thunder>0 && T>=Thunder)
     {
         if (RoomGain>.95f) Sound(NearStrike?FName("Near"):FName("Far"),Objects[NearStrike?"Living":"Hall"],NearStrike?.86f:.64f);
@@ -222,7 +223,7 @@ void ABroadcastDirector::Weather(float Dt)
     OneShots.RemoveAll([](const auto& Item){return !Item.Key.IsValid();});
     APawn* Pawn=GetWorld()->GetFirstPlayerController()->GetPawn();
     Foot-=Dt;
-    if (RoomGain>.9f && !Busy() && Pawn->GetVelocity().Size2D()>85 && Foot<=0)
+    if (!LineQuiet && RoomGain>.9f && !Busy() && Pawn->GetVelocity().Size2D()>85 && Foot<=0)
     {
         LeftFoot=!LeftFoot;
         Sound(LeftFoot?FName("Sole"):FName("Heel"),Pawn,.48f);

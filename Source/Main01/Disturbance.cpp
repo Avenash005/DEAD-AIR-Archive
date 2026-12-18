@@ -172,7 +172,7 @@ void FRitual::Present()
                 FRotator(11*sin(i+T*7),0,7*cos(i+T*9)),(1-U)*11+.4);
         }
     }
-    D.Outage=S>=N::Dark;
+    D.Outage=S>=N::Dark && F.WireStory.Beat!=ELineBeat::Power;
     bool Fault=S==N::Storm && !D.Settings->Reduced && ((T>1.6 && T<1.85)||(T>4 && T<4.15)||(T>5.8 && T<6.23));
     if (Fault!=Glitch)
     {
@@ -194,8 +194,9 @@ void FRitual::Present()
     FVector Grip=Eye+Look.RotateVector(FVector(35,11*Scale,(-10-Flick*6+.19*sin(H.Age*3))*Scale));
     FVector Tip=Grip+Look.RotateVector(FVector(0,-.7,4.55)*Scale);
     bool Lit=F.Lit && Flick<.19;
-    Put("Lighter",F.Lighter,Grip,Look,Scale);
-    Put("Flame",Lit,Tip,Look+FRotator(4*sin(H.Age*14),0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16)));
+    bool Pocket=F.WireStory.Beat==ELineBeat::Payment || F.WireStory.Beat==ELineBeat::Pocket;
+    Put("Lighter",!Pocket && F.Lighter && F.WireStory.Beat!=ELineBeat::Power,Grip,Look,Scale);
+    Put("Flame",!Pocket && Lit,Tip,Look+FRotator(4*sin(H.Age*14),0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16)));
     Pilot->SetWorldLocation(Tip+Look.Vector()*13);
     Pilot->SetIntensity(Lit?2400+95*sin(H.Age*19):0);
     Put("Pool",S>=N::After || (S==N::Drag && T>2.15),FVector(446,241,1),FRotator::ZeroRotator,

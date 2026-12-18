@@ -1,5 +1,6 @@
 ﻿#include "Ritual.h"
 #include "Horror.h"
+#include "LineStory.h"
 #include "Broadcast.h"
 #include "Friends.h"
 #include "Camera/CameraComponent.h"
@@ -93,13 +94,14 @@ void FRitual::Focus()
     H.Prompt.Reset();
     if (H.Horror && F.Night==N::Trapped)
     {
+        if (H.Call && H.Call->Locked()) return;
         const auto& Echo=F.Echo;
         if (Echo.Active=="Approach" || Echo.Stage==ERespite::Chair ||
             Echo.Stage==ERespite::Listen || Echo.Stage==ERespite::Calm) return;
     }
     if (F.Night==N::Dark && F.Elapsed>2.4)
         H.Prompt=TEXT("F    Reach into pocket");
-    if (F.Lighter && !F.Lit && H.Quiet>6) H.Prompt=TEXT("F    Strike lighter");
+    if (F.Lighter && !F.Lit && F.WireStory.Beat!=ELineBeat::Power && H.Quiet>6) H.Prompt=TEXT("F    Strike lighter");
     FVector Eye; FRotator Look;
     H.PC->GetPlayerViewPoint(Eye,Look);
     auto Try=[&](FName Key,double Z,double Width,const TCHAR* Verb)
@@ -134,6 +136,13 @@ void FRitual::Focus()
         Try("News",1,24,TEXT("Read paper"));
         Try("Portrait",0,31,TEXT("Inspect photograph"));
         Try("TV",25,30,TEXT("Check television"));
+        if (H.Call && F.Echo.Stage==ERespite::Office)
+        {
+            Try("Phone",10,18,TEXT("Pick up receiver"));
+            Try("Drawer",0,10,TEXT("Open drawer"));
+            Try("Socket",0,22,H.Call->State.Beat==ELineBeat::Ready?TEXT("Set flower in place"):TEXT("Examine fuse box"));
+            if (H.Call->State.Silent && H.Target=="Friend") H.Prompt=TEXT("E    Selva?");
+        }
     }
 }
 void FRitual::Act()
@@ -192,7 +201,7 @@ void FRitual::Perform()
     const N S=F.Night;
     const double T=F.Elapsed;
     for (const auto& L:Script)
-        if (L.Stage==S && Last<L.At && T>=L.At)
+        if (!(H.Call && S==N::Dinner && L.At<10) && L.Stage==S && Last<L.At && T>=L.At)
             Speak(L.Text,L.English,L.Length);
     auto At=[&](double When){return Last<When && T>=When;};
     auto Play=[&](FName Key,FName Prop,float Level){D.Sound(Key,H.Props[Prop],Level);};
@@ -255,6 +264,7 @@ void FRitual::Tick(float Dt)
         if (!F.Warning && (H.Horror?H.Horror->Unseen("News",32,Dt):!Watching(H.Props["News"]->GetActorLocation(),32))) {F.Warning=true;Changed=true;}
         if (Changed) H.Save();
     }
+    if (H.Call && F.Night==N::Dinner) H.Call->Tea(Last,F.Elapsed);
     Present();
     Focus();
     Perform();
@@ -269,7 +279,7 @@ void FRitual::Tick(float Dt)
             Enter(N::Search);
             SetFlame(true);
         }
-        else if (F.Lighter) SetFlame(!F.Lit);
+        else if (F.Lighter && F.WireStory.Beat!=ELineBeat::Power && !(H.Call && H.Call->Locked())) SetFlame(!F.Lit);
     }
     if (H.Horror && F.Night>=N::After) H.Horror->Tick(Dt);
     PeakSounds=FMath::Max(PeakSounds,D.OneShots.Num());

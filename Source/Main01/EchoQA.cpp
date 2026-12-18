@@ -18,6 +18,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
     auto& Q=Facts->Echo;
     if (D->RunMode=="Study") {R.Study(Dt);return true;}
     using Stage=ERespite;
+    if (Call && (D->RunMode=="Probe" || D->RunMode=="Take" || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
     bool Film=D->RunMode=="Take";
     bool Stills=D->RunMode=="Test";
     auto* Pawn=CastChecked<AApartmentVisitor>(PC->GetPawn());
@@ -31,7 +32,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
     {
         if (!Stills || Observed.Contains(Name) || FScreenshotRequest::IsScreenshotRequested()) return;
         Observed.Add(Name);
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2E/Shots")/(Name+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Call?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Aim=[&](FVector P,float Speed=5)
     {
@@ -58,7 +59,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
             Small.SetNumUninitialized(W*Height/4);
             for (int Y=0;Y<Height/2;++Y) for (int X=0;X<W/2;++X)
                 Small[Y*(W/2)+X]=Pixels[2*Y*W+2*X];
-            FString File=FPaths::ProjectSavedDir()/TEXT("Phase2E/Shots")/FString::Printf(TEXT("View%04d.bgra"),Frame++);
+            FString File=FPaths::ProjectSavedDir()/(Call?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/FString::Printf(TEXT("View%04d.bgra"),Frame++);
             FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Small.GetData()),Small.Num()*4),*File);
         });
     }
@@ -172,7 +173,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
     if (Q.Time>1)
     {
         Shot("Decision");
-        Test(Q.GaveWater && Q.SawChair && Line.Contains(TEXT("EB office")),TEXT("water given and decision to call EB"));
+        Test(Q.GaveWater && Q.SawChair && Line.Contains(Call?TEXT("electrician"):TEXT("EB office")),TEXT("water given and decision to call EB"));
         Test(Facts->Marks==2 && Facts->Warning && Facts->Lit && Facts->Front && Facts->Bedroom,TEXT("mandatory facts preserved"));
         if (!Film) Test(R.Selections>0,TEXT("optional events selected in live traversal"));
         if (Film && FilmFrame>=0)

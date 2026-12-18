@@ -98,7 +98,7 @@ void AApartmentVisitor::Tick(float Dt)
     R.Yaw+=X;
     R.Pitch=FMath::Clamp(FRotator::NormalizeAxis(R.Pitch)+Y,-84.,84.);
     PC->SetControlRotation(R);
-    if (D && D->Home && D->Home->Sat) return;
+    if (D && D->Home && D->Home->Stationary()) return;
     auto Axis=[PC](FKey Pos,FKey Neg){return float(PC->IsInputKeyDown(Pos))-float(PC->IsInputKeyDown(Neg));};
     AddMovementInput(GetActorForwardVector(),Axis(EKeys::W,EKeys::S));
     AddMovementInput(GetActorRightVector(),Axis(EKeys::D,EKeys::A));

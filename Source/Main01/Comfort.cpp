@@ -1,4 +1,5 @@
 ﻿#include "Horror.h"
+#include "LineStory.h"
 #include "Ritual.h"
 #include "Broadcast.h"
 #include "Friends.h"
@@ -46,6 +47,7 @@ bool FHorror::Interact(FName Key)
         if (!R->CanInterrupt) return true;
         Finish(true);
     }
+    if (H.Call && Q.Stage==Phase::Office) return H.Call->Use(Key);
     if (Q.Stage==Phase::Listen || Q.Stage==Phase::Calm || Q.Stage==Phase::Chair) return true;
     Freeze=3;
     if (Key=="Friend")
@@ -171,7 +173,7 @@ void FHorror::Story(float Dt)
         if (At(7.6)) Talk(TEXT("Mani   /   Engayum pola. Namma moonu perum inge dhaan."),TEXT("We're staying. All three of us."));
         if (T>=11.4) Chapter(Phase::Office);
     }
-    if (Q.Stage==Phase::Office && At(.1))
+    if (!H.Call && Q.Stage==Phase::Office && At(.1))
         Talk(TEXT("Mani   /   EB office-ku phone pannalaam. Vera vazhi theriyala."),TEXT("Let's call the electricity office. I don't know what else to do."),6);
     if (Q.Clock>Q.HintAt && H.Remaining<=0 && Q.Active.IsNone())
     {
@@ -198,9 +200,11 @@ void FHorror::Follow(float Dt)
     FVector Target=Here();
     // Keep the line between the player and the apparition clear. He can turn in place.
     if (Q.Active=="Bars" || Q.Active=="Approach") {Walk=0;return;}
-    bool BesideSelva=Q.Stage>=Phase::Chair ||
+    bool Later=H.Call && Q.Stage==Phase::Office;
+    bool BesideSelva=(!Later && Q.Stage>=Phase::Chair) ||
         (Q.Stage==Phase::Explore && FVector::Dist2D(Target,Corner)<230);
-    if (BesideSelva) Target={757,646,0};
+    if (Later) Target=H.Call->Lead();
+    else if (BesideSelva) Target={757,646,0};
     else if (Q.Clock<Q.ListenUntil) Target=Q.Interest;
     else if (Q.Stage==Phase::Explore && Q.Time<16 && (!F.ReadPhoto || !F.ReadPaper)) Target={187,318,0};
     Target.Z=0;
@@ -220,12 +224,12 @@ void FHorror::Follow(float Dt)
     }
     else if (HallCross) Goal={Target.X>537?619.:450.,244,0};
     FVector V=Goal-P;
-    bool FollowPlayer=!BesideSelva && Q.Clock>=Q.ListenUntil && Goal==Target;
+    bool FollowPlayer=Later?(Goal==Target && H.Call->Follows()):(!BesideSelva && Q.Clock>=Q.ListenUntil && Goal==Target);
     double Stop=FollowPlayer?118.:Goal==Target && !BesideSelva?12.:3.;
     double Speed=Q.Stage==Phase::Chair?171:121;
     double Distance=FMath::Clamp(V.Size()-Stop,0.,Dt*Speed);
     P+=V.GetSafeNormal()*Distance;
-    Walk=Dt>0?Distance/(Speed*Dt):0;
+    Walk=Dt>0 && Distance>.0001?Distance/(Speed*Dt):0;
     Turn=V.Rotation().Yaw;
     if (P.ContainsNaN() || P.X<0 || P.X>1010) P={451,244,0};
 }
@@ -247,11 +251,13 @@ FVector FHorror::ActorPose(int K,float& Pace,float& Facing) const
         else if (Q.Stage==Phase::Chair) Goal=Landing;
         Facing=(Goal-P).Rotation().Yaw;
     }
+    if (H.Call && Q.Stage==Phase::Office) H.Call->Face(K,Facing);
     return P;
 }
 void FHorror::Gesture(int K,FFriendRig& R) const
 {
     double T=Q.Time;
+    if (H.Call && Q.Stage==Phase::Office && H.Call->Pose(K,R)) return;
     if (K==2)
     {
         float Down=Q.Stage==Phase::Retreat?1-Soft(T/.85)+Soft((T-8.9)/1.1):1;

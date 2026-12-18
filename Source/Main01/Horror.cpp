@@ -1,4 +1,5 @@
 ﻿#include "Horror.h"
+#include "LineStory.h"
 #include "Ritual.h"
 #include "Broadcast.h"
 #include "Camera/CameraComponent.h"
@@ -40,15 +41,15 @@ FHorror::FHorror(UHomeOpening& In):H(In),F(*In.Facts),Q(F.Echo),D(*In.D){}
 void FHorror::Init()
 {
 #if !UE_BUILD_SHIPPING
-    if (D.bTest && (D.RunMode=="Study" || D.RunMode=="Take"))
+    if (D.bTest && (D.RunMode=="Study" || (D.RunMode=="Take" || D.RunMode=="Probe")))
     {
         // Separate fixture. Walk always starts on the landing.
         F.Served=F.Delivered=F.Cable=F.Entered=F.Plates=F.TV=F.Front=F.Bedroom=F.Lit=F.Lighter=true;
         F.SleepTime=6;F.DinnerTime=5;F.Prep=EPrep::Wrapped;
         F.Night=ENight::Trapped;F.Elapsed=10;F.Marks=2;F.Warning=true;F.ArrowYaw=-33;
         Q.Stage=Stage::Explore;Q.Selva={863,650,0};Q.Mani={173,304,0};Q.Clock=40;
-        Q.Time=D.RunMode=="Take"?47.:0.;
-        Q.Next=D.RunMode=="Take"?100.:0.;
+        Q.Time=(D.RunMode=="Take" || D.RunMode=="Probe")?47.:0.;
+        Q.Next=(D.RunMode=="Take" || D.RunMode=="Probe")?100.:0.;
         H.Resuming=true;
         H.PC->GetPawn()->SetActorLocation(FVector(342,239,90));
         H.PC->SetControlRotation(FRotator(-8,0,0));
@@ -160,7 +161,9 @@ const FEchoRule* FHorror::Find(FName Name) const
 }
 bool FHorror::Allowed(const FEchoRule& R) const
 {
-    int Mask=Q.Stage==Stage::Explore?1:Q.Stage==Stage::Distress?2:Q.Stage==Stage::Water?4:0;
+    bool Search=H.Call && H.Call->Free();
+    if (Search && (R.Power>1 || (H.Call->State.Silent && !H.Call->Found()))) return false;
+    int Mask=Search?4:Q.Stage==Stage::Explore?1:Q.Stage==Stage::Distress?2:Q.Stage==Stage::Water?4:0;
     if (F.Night!=ENight::Trapped || !(Mask&R.Stages) || !Q.Active.IsNone() || H.Remaining>0 || Freeze>0 ||
         !H.Target.IsNone() || (R.NeedsBlackout && !D.Outage) || !F.Lighter || (R.NeedFlame && !F.Lit)) return false;
     if (!(R.Rooms&Room()) || Q.Clock<Q.Next || Q.Clock<Q.Until.FindRef(R.Id) || Q.Counts.FindRef(R.Id)>=R.Max ||
