@@ -31,6 +31,9 @@ $options=@(
     ('-LocalDataCachePath="{0}\DerivedDataCache"' -f $root)
     ('-abslog="{0}\{1}.log"' -f $scratch,$(if($Baseline){'Baseline'}else{$Mode}))
 )
+if ($Mode -notin 'Play','Author') {
+    $options=$options -replace 'ModelContextProtocolPort=8765',('ModelContextProtocolPort=' + (19000 + $PID % 10000))
+}
 if ($Mode -eq 'Author') {
     $options+='-ini:Engine:[ConsoleVariables]:Interchange.FeatureFlags.Import.FBX=0'
     $options+=('-ExecutePythonScript="{0}\author.py"' -f $PSScriptRoot)
@@ -72,10 +75,14 @@ if ($Mode -ne 'Play') {
         if ($monitor -and !$monitor.HasExited) { $monitor.Kill(); $monitor.WaitForExit() }
     }
     Get-Content "$scratch\$run.log" | Select-String 'DEADAIR (FAIL|VIEW|TIMING|END)|HOME_|LogPython: Error|Fatal error|Error: Assertion failed'
+    if (Select-String -Path "$scratch\$run.log" -Pattern 'DEADAIR FAIL|Fatal error' -Quiet) {throw 'Failed gameplay assertion'}
     if ($process.ExitCode) {exit $process.ExitCode}
     $result=Get-Content -Raw "$root\Saved\Logs\UnrealEditor-$($process.Id).result.json" | ConvertFrom-Json
     if ($result.reason -ne 'ok' -or $result.log.errors) {throw 'Review Unreal result file and log'}
-    if ($Mode -eq 'Author') {
+    if ($Mode -notin 'Play','Author') {
+    $options=$options -replace 'ModelContextProtocolPort=8765',('ModelContextProtocolPort=' + (19000 + $PID % 10000))
+}
+if ($Mode -eq 'Author') {
         if (-not (Select-String -Path "$scratch\$Mode.log" -Pattern 'HOME_AUTHORED' -Quiet)) {throw 'Authoring incomplete'}
     } elseif (-not (Select-String -Path "$scratch\$run.log" -Pattern 'DEADAIR END errors=0' -Quiet)) {throw 'Gameplay verification failed'}
 }

@@ -201,7 +201,7 @@ void FRitual::Perform()
     const N S=F.Night;
     const double T=F.Elapsed;
     for (const auto& L:Script)
-        if (!(H.Call && S==N::Dinner && L.At<10) && L.Stage==S && Last<L.At && T>=L.At)
+        if (!(H.Call && S==N::Dinner && L.At<=10) && L.Stage==S && Last<L.At && T>=L.At)
             Speak(L.Text,L.English,L.Length);
     auto At=[&](double When){return Last<When && T>=When;};
     auto Play=[&](FName Key,FName Prop,float Level){D.Sound(Key,H.Props[Prop],Level);};

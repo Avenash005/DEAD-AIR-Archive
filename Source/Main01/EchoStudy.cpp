@@ -21,7 +21,7 @@ void FHorror::Study(float Dt)
     };
     auto Shot=[&](FString Name)
     {
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2E/Shots")/(Name+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(H.Call?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/(Name+TEXT(".png"))),false,false,false);
     };
     auto Prepare=[&]()
     {

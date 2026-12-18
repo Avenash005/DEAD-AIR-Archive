@@ -15,6 +15,8 @@ if ($Mode -eq 'Take') {
     if ($disk.AvailableFreeSpace -lt 15.85GB) {throw 'Insufficient reserve for the raw viewport cache'}
     $frames=Join-Path $work 'LineStage\Windows\Main01\Saved\Phase2F\Shots'
     $null=New-Item -ItemType Directory -Force -Path $frames
+    # Only the new raw frame directory uses lossless filesystem compression.
+    if ($disk.DriveFormat -eq 'NTFS') {compact.exe /C /Q "$frames" | Out-Null}
     $options+='-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0'
 }
 $monitor=$null
@@ -29,4 +31,4 @@ if (!$game.WaitForExit(660000)) { throw 'Standalone route timed out. Review the 
     if ($monitor -and !$monitor.HasExited) { $monitor.Kill(); $monitor.WaitForExit() }
 }
 Get-Content $log | Select-String 'DEADAIR (FAIL|END)|IRAVU (route|death|ritual|workUs)|Fatal error'
-if ($game.ExitCode -or !(Select-String -Path $log -Pattern 'DEADAIR END errors=0' -Quiet)) {throw 'Review standalone test failure.'}
+if ((Select-String -Path $log -Pattern "DEADAIR FAIL|Fatal error" -Quiet) -or $game.ExitCode -or !(Select-String -Path $log -Pattern 'DEADAIR END errors=0' -Quiet)) {throw 'Review standalone test failure.'}

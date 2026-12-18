@@ -191,7 +191,7 @@ void UHomeOpening::VerifyNight(float Dt)
             Shot("Fifty");
             Test(!Props["Fifty"]->IsHidden() && !F.Warning && !F.Marks,TEXT("ordinary evening showing fifty"));
         }
-        if (Call && T>9.13 && T<9.4) Shot("Returning");
+        if (Call && T>9.02 && T<9.25) Shot("Returning");
         if (Call && T>10) Test(F.WireStory.Shown && !F.WireStory.Empty && Props["Fifty"]->IsHidden(),TEXT("single note pocketed"));
         if (T>6 && T<8) Shot("Dinner");
         if (T>17 && T<19) Test(Line.Contains(TEXT("saabam")),TEXT("block rumour"));

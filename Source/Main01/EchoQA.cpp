@@ -18,7 +18,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
     auto& Q=Facts->Echo;
     if (D->RunMode=="Study") {R.Study(Dt);return true;}
     using Stage=ERespite;
-    if (Call && (D->RunMode=="Probe" || D->RunMode=="Take" || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
+
     bool Film=D->RunMode=="Take";
     bool Stills=D->RunMode=="Test";
     auto* Pawn=CastChecked<AApartmentVisitor>(PC->GetPawn());
@@ -52,14 +52,15 @@ bool UHomeOpening::VerifyEcho(float Dt)
         FilmStart=Now;
         NightStamp=Now;
         UAudioMixerBlueprintLibrary::StartRecordingOutput(this,60);
-        UGameViewportClient::OnScreenshotCaptured().AddLambda([](int32 W,int32 Height,const TArray<FColor>& Pixels)
+        UGameViewportClient::OnScreenshotCaptured().AddLambda([LineMap=Call.IsValid()](int32 W,int32 Height,const TArray<FColor>& Pixels)
         {
             static int Frame=0;
             TArray<FColor> Small;
-            Small.SetNumUninitialized(W*Height/4);
-            for (int Y=0;Y<Height/2;++Y) for (int X=0;X<W/2;++X)
-                Small[Y*(W/2)+X]=Pixels[2*Y*W+2*X];
-            FString File=FPaths::ProjectSavedDir()/(Call?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/FString::Printf(TEXT("View%04d.bgra"),Frame++);
+            const int Scale=LineMap?3:2;
+            Small.SetNumUninitialized((W/Scale)*(Height/Scale));
+            for (int Y=0;Y<Height/Scale;++Y) for (int X=0;X<W/Scale;++X)
+                Small[Y*(W/Scale)+X]=Pixels[Scale*Y*W+Scale*X];
+            FString File=FPaths::ProjectSavedDir()/(LineMap?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/FString::Printf(TEXT("View%04d.bgra"),Frame++);
             FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Small.GetData()),Small.Num()*4),*File);
         });
     }
@@ -68,12 +69,13 @@ bool UHomeOpening::VerifyEcho(float Dt)
         EchoFrames.Add(1000*(Now-NightStamp));
         NightStamp=Now;
     }
-    if (Film && FilmFrame>=0 && FilmFrame<1200 && Now>=FilmNext && !FScreenshotRequest::IsScreenshotRequested())
+    if (Film && FilmFrame>=0 && FilmFrame<(Call?880:1200) && Now>=FilmNext && !FScreenshotRequest::IsScreenshotRequested())
     {
         UE_LOG(LogTemp,Display,TEXT("OSAI frame=%d t=%.6f"),FilmFrame++,Now-FilmStart);
         FScreenshotRequest::RequestScreenshot(false);
-        FilmNext=Now+.051;
+        FilmNext=Now+(Call?.065:.051);
     }
+    if (Call && (D->RunMode=="Probe" || Film || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
     auto Done=[&]()
     {
         UE_LOG(LogTemp,Display,TEXT("DEADAIR END errors=%d echo=%d"),D->Errors,int(Q.Stage));

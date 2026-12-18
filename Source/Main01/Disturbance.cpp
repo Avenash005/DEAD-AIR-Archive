@@ -197,7 +197,8 @@ void FRitual::Present()
     bool Pocket=F.WireStory.Beat==ELineBeat::Payment || F.WireStory.Beat==ELineBeat::Pocket;
     Put("Lighter",!Pocket && F.Lighter && F.WireStory.Beat!=ELineBeat::Power,Grip,Look,Scale);
     Put("Flame",!Pocket && Lit,Tip,Look+FRotator(4*sin(H.Age*14),0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16)));
-    Pilot->SetWorldLocation(Tip+Look.Vector()*13);
+    // Keep the check lit by the lighter held low, with its flame out of frame.
+    Pilot->SetWorldLocation(Pocket?Eye+Look.RotateVector(FVector(16,21,-16)):Tip+Look.Vector()*13);
     Pilot->SetIntensity(Lit?2400+95*sin(H.Age*19):0);
     Put("Pool",S>=N::After || (S==N::Drag && T>2.15),FVector(446,241,1),FRotator::ZeroRotator,
         S==N::Drag?FMath::SmoothStep(2.15,3.4,T):1.);

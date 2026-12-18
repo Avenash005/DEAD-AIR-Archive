@@ -47,6 +47,8 @@ FLineStory::FLineStory(UHomeOpening& O):H(O),F(*O.Facts),State(F.WireStory),D(*O
 
 void FLineStory::Init()
 {
+    // Also disable actor-level collision so the tool stays scenery under profile changes.
+    H.Props["KitchenTool"]->SetActorEnableCollision(false);
     Loop=NewObject<UAudioComponent>(&D);
     Loop->bAutoActivate=false;
     Loop->bAutoDestroy=false;
@@ -92,7 +94,9 @@ bool FLineStory::Held() const
 bool FLineStory::Locked() const
 {
     auto V=State.Beat;
-    return Held() || V==B::Cut || V==B::Grief || (V==B::Search && State.Time<14)
+    return Held() || (V==B::Available && State.Time<5.5 && F.Echo.Stage==ERespite::Office)
+        || (V==B::Ready && State.Time<4.6) || (V==B::Return && State.Time<1.5)
+        || V==B::Cut || V==B::Grief || (V==B::Search && State.Time<14)
         || (V==B::Missing && State.Time<8.7) || (V==B::Power && State.Time<5.4);
 }
 bool FLineStory::Free() const
@@ -108,6 +112,7 @@ void FLineStory::Tea(double Before,double T)
         R.Sound("PaperFold",R.Here(),.33f);
         R.Talk(TEXT("Karthik   /   Ambadhu rooba irukku da. Paathukalaam."),TEXT("I've got fifty rupees. We'll manage."),3.6f);
     }
+    if (Cross(10)) R.Talk(TEXT("Mani   /   Tea en selavu da. Nee saapdu."),TEXT("Tea's on me. Eat up."),2.8f);
     if (Cross(9.7))
     {
         State.Shown=true;
@@ -137,6 +142,7 @@ void FLineStory::Begin(B Next)
     if (Next==B::Cut)
     {
         R.Sound("CutLine",At("Phone"),.52f);
+        R.Voices[1]->Stop();R.Voices[2]->Stop();
         for (auto& Item:D.OneShots) if (auto* A=Item.Key.Get()) A->Stop();
     }
     if (Next==B::Missing) R.Sound("Inlay",At("Socket"),.38f);
@@ -206,7 +212,12 @@ void FLineStory::Tick(float Dt)
 {
     double Last=State.Time;
     State.Time+=Dt;
-    if (Rebuilding) {Replay(-1);Rebuilding=false;}
+    if (Rebuilding)
+    {
+        H.Remaining=0;
+        Replay(-1);
+        Rebuilding=false;
+    }
     if (State.Beat==B::Available && Last==0 && Dt>0)
     {
         R.Talk(TEXT("Mani   /   Dei, electrician-ku phone pannu da. Edhavadhu help kidaikkudha nu paapom."),TEXT("Call the electrician. Let's see if he can help."),5.5f);
@@ -249,7 +260,7 @@ void FLineStory::Tick(float Dt)
         R.Sound("AirCatch",F.Echo.Mani+FVector(0,0,151),.26f,2);
         ManiAt=F.Echo.Clock+5.3;
     }
-    if (State.Time>State.Reminder && H.Remaining<=0 && F.Echo.Active.IsNone() && !Locked())
+    if (State.Hint<2 && State.Time>State.Reminder && H.Remaining<=0 && F.Echo.Active.IsNone() && !Locked())
     {
         bool First=State.Hint==0;
         if (V==B::Available && First) R.Talk(TEXT("Mani   /   Hall-la phone irukku da, vilakku pakkam."),TEXT("The phone's in the hall beside the lamp."),4);
@@ -271,10 +282,10 @@ void FLineStory::Tick(float Dt)
             Loop->SetWorldLocation(H.Props[Mode==1?"Phone":"Radio"]->GetActorLocation());
             Loop->SetLowPassFilterEnabled(Mode==1);
             Loop->SetLowPassFilterFrequency(3100);
-            Loop->SetVolumeMultiplier(.08f*D.Settings->Gain(Mode==2,Mode==1));
             Loop->Play();
         }
     }
+    if (Mode) Loop->SetVolumeMultiplier(.08f*D.Settings->Gain(Mode==2,Mode==1));
     Props();
 }
 

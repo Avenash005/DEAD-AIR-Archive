@@ -123,7 +123,7 @@ void UHomeOpening::Tell(FString Text,FString English)
 
 void UHomeOpening::Save()
 {
-    if (D->RunMode=="Record") return;
+    if (D->RunMode=="Record" || (D->bTest && D->RunMode=="Recall")) return;
     Facts->Position=PC->GetPawn()->GetActorLocation();
     Facts->Look=PC->GetControlRotation();
     if (!UGameplayStatics::SaveGameToSlot(Facts,Slot(),0)) Tell(TEXT("Could not save this evening."));
@@ -254,7 +254,7 @@ void UHomeOpening::Advance(float Dt)
         if (UGameplayStatics::DoesSaveGameExist(Slot(),0)) {D->ReloadPuzzle(true);return;}
         Tell(TEXT("No saved evening yet."));
     }
-    if (Press(EKeys::F5)) {Tell(TEXT("Evening saved"));Save();}
+    if (Press(EKeys::F5)) {if (!Call || Remaining<=0) Tell(TEXT("Evening saved"));Save();}
     if (!F.Entered && PC->GetPawn()->GetActorLocation().X>22)
     {
         F.Entered=true;

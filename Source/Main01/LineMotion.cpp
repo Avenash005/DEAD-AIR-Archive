@@ -32,7 +32,7 @@ void FLineStory::Props()
         double Lift=V==B::Lift?Rise(T):V==B::Cut?Rise(1-T/1.1):1;
         double Listen=V==B::Connect?Rise(T/1.7):V==B::Lift || V==B::Cut?0:1;
         FQuat Q=Look.Quaternion()*FRotator(0,8,-62-12*Listen).Quaternion();
-        FVector Center=InView(32,-13-7*Listen,-4+sin(F.Echo.Clock*3)*.32);
+        FVector Center=InView(34,-11-2.7*Listen,-3+sin(F.Echo.Clock*3)*.32);
         FVector Local(6,0,13);
         FTransform End(Q,Center-Q.RotateVector(Local*S*.68),FVector(S*.68));
         FTransform X;
@@ -52,7 +52,7 @@ void FLineStory::Props()
     Part->SetActorHiddenInGame(!(Take || V>=B::Fit));
     if (Take || V>=B::Fit)
     {
-        FTransform Hand(Look,InView(32,-7,-5),FVector(S*.77));
+        FTransform Hand(Look,InView(39,-5,-3),FVector(S*.77));
         FTransform Source(FRotator(0,180,0),Drawer.GetLocation()+FVector(5,0,7));
         FTransform Final(FRotator(0,-90,0),A["Socket"]->GetActorLocation()+FVector(0,4,0));
         FTransform Pose;
@@ -84,10 +84,10 @@ void FLineStory::Hands(FFriendRig& Rig)
     if (V>=B::Lift && V<=B::Cut)
     {
         double Hold=V==B::Lift?Rise(T):V==B::Cut?Rise(1-T/1.1):1;
-        Rig.Joint("Left",16+31*Hold,20,-41*Hold,FVector(0,-7*Hold,10*Hold));
+        Rig.Joint("Left",16+31*Hold,20,-41*Hold,FVector(0,-5*Hold,10*Hold));
         double Dip=V==B::Payment?Rise((T-2.5)/.7):V==B::Pocket?1-Rise((T-2.2)/1.15):0;
         double Palm=V==B::Pocket?Rise((T-2.2)/1.15)*Rise((15-T)/1.5):0;
-        Rig.Joint("Right",8+23*Palm,-12-14*Palm,-41+140*Palm,FVector(0,3-7*Palm,-18*Dip+12*Palm));
+        Rig.Joint("Right",8+23*Palm,-12-14*Palm,-41+140*Palm,FVector(0,3-3*Palm,-18*Dip+10*Palm));
     }
     if (V==B::Drawer || V==B::Fit)
     {
@@ -103,11 +103,11 @@ bool FLineStory::Follows() const
 FVector FLineStory::Lead() const
 {
     if (State.Beat==B::Available && State.Time<6) return {757,646,0};
-    if (State.Beat<=B::Cut) return {122,241,0};
-    if (State.Beat==B::Power) return {724,250,0};
-    if (State.Beat==B::Grief || FVector::Dist2D(R.Here(),F.Echo.Selva)<225) return {757,642,0};
+    if (State.Beat<=B::Cut) return {127,222,0};
+    if (State.Beat==B::Power) return {733,298,0};
+    if (State.Beat==B::Grief || FVector::Dist2D(R.Here(),F.Echo.Selva)<225) return {698,594,0};
     auto P=R.Here();
-    if (Found() && P.Y<332 && F.Echo.Mani.Y>363 && P.X>535 && P.X<763)
+    if (Found() && P.Y<332 && F.Echo.Mani.Y>363 && State.Time<6)
         return {666,380,0};
     return P;
 }
@@ -130,6 +130,7 @@ bool FLineStory::Pose(int K,FFriendRig& Rig)
     double T=F.Echo.Clock;
     if (K==2)
     {
+        if (State.Silent) Rig.Joint("eyes",0,0,0,FVector::ZeroVector,FVector(1,1,.05));
         double Weight=State.Beat>=B::Missing?1:.38;
         double Shake=State.Silent?0:sin(T*26)*.95;
         Rig.Joint("hips",0,0,0,FVector(0,0,State.Silent?-61:-43));
