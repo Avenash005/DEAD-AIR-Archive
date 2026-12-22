@@ -7,3 +7,7 @@ Start with warm pools of household light, saturated oxide floors, a CRT and rain
 Use spatial sound, glances, dialogue and a single nearby verb. No task list, minimap, arrows, glowing items or continuous score. Allow exploration, repeated questions and recovery. Preserve adjustable mouse gain, smoothing, FOV, independent sound levels, optional subtitles and reduced flashes. Keep critical actions readable without speech.
 
 The author’s eleven chapters in [canon](CANONICAL-STORY.md) supersede all prototype puzzles. The opening ends as four friends settle at dinner. No ritual, supernatural director or subsequent chapter runs in 2A.
+
+## Phase 2F | Minsaram
+
+Minsaram extends the evening to temporary power restoration. A casual exchange about tomorrow's tea establishes a single fifty-rupee note. The electrician's account of being paid collides with an empty pocket and a locked apartment. The player follows Mani's suggestions and a matching flower motif through the [investigation](INVESTIGATION-DESIGN.md). No objective list, money UI or forced camera turn is added. End on the sound of the fan and Mani's brief relief.

@@ -2,7 +2,7 @@
 
 ## Ownership
 
-Only `/Game/Echo/L_Osai` carries the Echo tag. The opening still owns the save, character poses, interaction ray and subtitle channel. The ritual still owns dinner, the four-second interval, power loss, Ravi, both locks, the paper and photograph. Its aftermath uses the new visibility test. The scheduler advances only from Trapped, once the two doors have been tried. It draws nothing in dinner, the ritual, blackout search or first death.
+`/Game/Echo/L_Osai` introduced the Echo tag. The opening still owns the save, character poses, interaction ray and subtitle channel. The ritual still owns dinner, the four-second interval, power loss, Ravi, both locks, the paper and photograph. Its aftermath uses the new visibility test. The scheduler advances only from Trapped, once the two doors have been tried. It draws nothing in dinner, the ritual, blackout search or first death.
 
 `Source/Main01/Horror.h` defines FEchoRule. The compiled table at the top of Horror.cpp is the single tuning surface for optional choices. To add an event, bind an actor with an EchoProp tag and a unique second tag in Tools/Phase2E/author.py, import a sound, choose a presentation and restore policy, then add a row. IDs are save keys. Keep them stable. The table includes room and chapter masks, blackout and lighter requirements, live flame flag, range in cm, sight, intensity, cap, priority, spacing, duration, interruption, dimming and reduced-effects flags. New presentation types need an implementation in EchoEffects.cpp. There is no Blueprint editor for the rows.
 
@@ -44,3 +44,7 @@ FEchoSave in Home.h persists chapter clocks, both positions, hints, tension, cou
 ## Developer interface
 
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools\Phase2E\launch.ps1 Study -Seed 1998`. Study uses a separate fixture with the developer overlay. In a Development QA process add `-DeadAirQA -AirMode=Walk -EchoDebug -EchoSeed=4071` to display seed, room, tension, current event, dog count and remaining quiet time on eligible chapters. No overlay is drawn in ordinary play. Read OSAI lines for actual choices, spatial coordinates, story transitions and synthetic replays. See [test plan](TEST-PLAN.md) for the distinction between fixture, traversal and human checks.
+
+## Phase 2F | Minsaram
+
+The Line map inherits the Echo tag and all 16 rules. While the office decision is active, FLineStory::Free admits only Search after 14 seconds, Missing after 8.7 seconds and Ready after 4.6 seconds. The director applies the water-stage mask and limits intensity to 1 in those windows. Recent history, focus, room, visibility, distance, time and the bark counter continue unchanged. Cut, the silent return, Grief, Fit and Power exclude events. Entering a required beat settles pending movement. The drawer, inset, rosette, note, handset assembly and kitchen tool are protected outside the rule anchors.

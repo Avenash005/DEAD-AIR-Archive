@@ -23,3 +23,7 @@ The author specified the all-male group, sequence, constraints and ending point.
 ## Phase 2E | Osai
 
 Codex authored the local event rules, scheduler, save changes, pose and route code, procedural Blender and synthesis scripts, Tanglish draft and English subtitles, profiling, QA inputs and documentation. Blender, Unreal, NumPy and FFmpeg execute local production steps. The capture is scripted gameplay. The figures and audio have no external source assets. No runtime model, generated human performance, spending or new MCP server. Human review remains for Chennai delivery, sound localisation, distress, accessibility, character contact and fear pacing.
+
+## Phase 2F | Minsaram
+
+The author supplied the event order, dialogue, restrictions and a partially implemented workspace. The resume checkpoint preserves that map, original generators, exports, code and launch scripts. Codex extended input-driven QA, capture, restoration checks, staging, caption protection, dialogue export, analysis and documentation. Evidence comes from scripted Unreal runs. The electrician is text-only. No voice generation, runtime model or paid service. Human work remains for spoken performance, Tamil review, contact and scene pacing.

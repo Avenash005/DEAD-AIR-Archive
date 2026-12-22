@@ -17,3 +17,7 @@ Content/Ritual contains L_Iravu, L_Five, six rigged meshes, two skeletons, the s
 ## Phase 2E | Osai
 
 [Echo](../../Content/Echo) contains L_Osai, five materials (Gaze, Ivory, Mist, Rust and Soot), SM_Visitor, SM_Watcher, SM_Leaf and 14 imported mono sounds. The new map reserves a hall chair, reuses the original weather, TV, door and apartment kit, and adds a water tumbler, a spare chair, loose vessels, spare print, switch, cupboard leaf and interaction anchors. The group photograph and readable newspaper remain distinct from the falling print. [Source inventory](Phase2E-Evidence/SourceHashes.json) and [recording handoff](../../ArtSource/Phase2E/dialogue.json).
+
+## Phase 2F | Minsaram
+
+[Editable generators](../../Tools/Phase2F/) and [exports](../../ArtSource/Phase2F/) supply eight meshes and thirteen mono effects for /Game/Line/L_Minsaram. Meshes are Fifty, Receiver, Cradle, Flex, Drawer, Socket, Rosette and KitchenTool. The map retains the Osai actors and materials. Recording references live in dialogue.json. See [source hashes](Phase2F-Evidence/SourceHashes.json).

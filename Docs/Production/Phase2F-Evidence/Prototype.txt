@@ -1,0 +1,84 @@
+DEADAIR READY stage=0 bindings=25
+DEADAIR VIEW 1920x1080 fpsCap=0.0
+DEADAIR PASS 1080p viewport
+DEADAIR PASS initial state
+DEADAIR PASS player start
+DEADAIR PASS controller W movement
+DEADAIR PASS outside interaction reach
+DEADAIR PASS trace Phone (hit Phone)
+DEADAIR PASS early phone rejected
+DEADAIR PASS trace Door (hit Door)
+DEADAIR PASS early door rejected
+DEADAIR PASS trace Fuse (hit Fuse)
+DEADAIR PASS missing fuse rejected
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS switch off
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS switch restore
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS kitchen switch
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS bedroom switch
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS hall switch
+DEADAIR PASS trace Switch (hit Switch)
+DEADAIR PASS trace Exit (hit Exit)
+DEADAIR PASS exit does not skip puzzle
+DEADAIR PASS trace News (hit News)
+DEADAIR PASS newspaper inspection
+DEADAIR PASS opaque wall occlusion
+DEADAIR PASS wall blocks interaction
+DEADAIR PASS hidden object's incoming bounds visible
+DEADAIR PASS cannot appear in sight
+DEADAIR PASS partial FOV blocks transition
+DEADAIR PASS off set ignores tuning
+DEADAIR PASS TV static
+DEADAIR PASS spatial static playing
+DEADAIR PASS out of field
+DEADAIR PASS distance rule
+DEADAIR PASS blind dwell
+DEADAIR PASS transition cooldown
+DEADAIR PASS channel 2 radio and collision
+DEADAIR PASS static stopped on channel 2
+DEADAIR PASS swap to kitchen, remove radio collision
+DEADAIR PASS kitchen surface replacement
+DEADAIR PASS trace Cooker (hit Cooker)
+DEADAIR PASS early inspection safe
+DEADAIR PASS channel wrap restores room
+DEADAIR PASS radio restored on retune
+DEADAIR PASS observed radio cannot disappear
+DEADAIR PASS trace Radio (hit Radio)
+DEADAIR PASS radio pickup
+DEADAIR PASS put back
+DEADAIR PASS third feed
+DEADAIR PASS kitchen light transformed
+DEADAIR PASS trace Cooker (hit Cooker)
+DEADAIR PASS recover fuse
+DEADAIR PASS trace Date (hit Date)
+DEADAIR PASS calendar clue
+DEADAIR PASS hall trigger entered with fuse
+DEADAIR PASS trace Fuse (hit Fuse)
+DEADAIR PASS bad code recoverable
+DEADAIR PASS cancel panel
+DEADAIR PASS trace Fuse (hit Fuse)
+DEADAIR PASS door released
+DEADAIR PASS trace Door (hit Door)
+DEADAIR PASS continuous swing
+DEADAIR PASS door open
+DEADAIR PASS trace Door (hit Door)
+DEADAIR PASS door closes
+DEADAIR PASS trace Door (hit Door)
+DEADAIR PASS walk through open doorway
+DEADAIR PASS door sweep protects player
+DEADAIR PASS trace Bedside (hit Bedside)
+DEADAIR PASS bedside relay
+DEADAIR PASS trace Phone (hit Phone)
+DEADAIR PASS completion
+DEADAIR PASS completion restores apartment
+DEADAIR ROUTE frames=2094 seconds=23.604 fps=88.71 p95Ms=20.719 p99Ms=25.850 maxMs=61.036 flashFrames=105 flashMaxMs=15.112 changeMaxMs=24.423
+DEADAIR END errors=0 stage=5
+[2026.12.18-17.06.47:208][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.18-17.06.47:208][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+PASS lines 77   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 0   system VRAM peak MiB unsampled

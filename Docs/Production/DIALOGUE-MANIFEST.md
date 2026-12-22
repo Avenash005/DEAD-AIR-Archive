@@ -1,6 +1,6 @@
-# Phase 2E dialogue | recording manifest
+# Phase 2F dialogue and recording sheet
 
-[Machine-readable cues](../../ArtSource/Phase2E/dialogue.json) mirror the Tanglish lines and optional English subtitles in Home, HomeStage, Ritual and Comfort. All five roles are young adult Indian men. Record in colloquial Chennai Tamil. The cook is Mani. The JSON is a recording handoff. Runtime still dispatches the original strings. The filenames reserve takes and no voice files are shipped. The interrupt flag indicates whether another player action can replace the caption. Direction and gesture are performance notes for recording. Duration estimates follow the current subtitle timer. Review with Chennai Tamil speakers and performers before recording.
+[Current recording cues](../../ArtSource/Phase2F/dialogue.json) include take names, interruptibility and duration estimates. [Osai cues](../../ArtSource/Phase2E/dialogue.json) retain the alternate dinner and electricity office lines for the earlier map. The runtime uses Tanglish captions with optional English. VO filenames reserve future takes. No actor or synthesized voice is included. Record conversational Chennai Tamil after native speaker review. Keep the electrician ordinary and lightly puzzled. Apply telephone filtering only to his takes in the mix.
 
 | ID | Actor | Spoken | Subtitle | Trigger | Direction and gesture | Seconds |
 |---|---|---|---|---|---|---:|
@@ -25,9 +25,6 @@
 | Mani_find_box | Mani | Hall-la left, appuram kattil pakkam. | The bedroom is on the left from the living room. Look on the quilt. | second injury hint | calm, indicate bedroom | 6 |
 | Ravi_find_cable | Ravi | Table-la paaru da. | On the dining table. Black cable, just beside the paper. | second charger hint | plain, look toward table | 5.87 |
 | Mani_dinner | Mani | Saapdalaam. Mazhai nikkave illa. | Let's eat. Listen to that rain. | seated | gentle, start eating | 3.92 |
-| Selva_Dinner_00 | Selva | Naalaikku college irukkuma da? | Think college will open tomorrow? | Dinner + 3 s | casual, quieter on the fall, eat and turn to speaker | 3.0 |
-| Ravi_Dinner_01 | Ravi | Bus vandhaa dhaane! Innum konjam rasam, Mani. | Only if the bus floats! More rasam, Mani? | Dinner + 6 s | casual, quieter on the fall, eat and turn to speaker | 3.6 |
-| Mani_Dinner_02 | Mani | Poda, moonu vaatti vaangitta! | You've had three helpings already! | Dinner + 10 s | casual, quieter on the fall, eat and turn to speaker | 3.0 |
 | Karthik_Dinner_03 | Karthik | Nethu current pochu. Innikku indha mazhai. | Power cut yesterday. Today it's pouring. | Dinner + 13 s | casual, quieter on the fall, eat and turn to speaker | 3.6 |
 | Selva_Dinner_04 | Selva | Indha block-ku saabam nu solraanga da. | People say this block's cursed. | Dinner + 17 s | casual, quieter on the fall, eat and turn to speaker | 3.2 |
 | Mani_Dinner_05 | Mani | Mottai maadiyila irundhu oruthan vizhundhu sethaane... | That guy who fell off the terrace died, remember? | Dinner + 21 s | casual, quieter on the fall, eat and turn to speaker | 4.0 |
@@ -62,7 +59,6 @@
 | Mani_Context_34 | Mani | Aruna ezhuppu! | Try Arun's bedroom, off the passage! | Context interaction or idle hint | worried, look toward clue or door | 3.5 |
 | Selva_osai_refuse | Selva | Naan inga irukken. Enna koopdaadha. | I'm staying here. Don't make me go back. | early approach | guarded, tuck in | 3.5 |
 | Selva_osai_stay | Selva | Konjam kooda iru da. | Stay a little longer. | waiting for water | small voice, glance up | 3.5 |
-| Mani_osai_repeat | Mani | Namma EB-ku pesalaam. | Let's call the electricity office. | ask again after decision | hesitant, nod | 3.5 |
 | Mani_osai_grill | Mani | Grill-a asaikka mudiyala da. | The bars won't budge. | window check | frustrated, shake head | 3.5 |
 | Selva_osai_leave | Selva | Anga nikka mudiyala da... | I can't stand here looking at him... | retreat | swallow breath, check shoulder | 3.5 |
 | Mani_osai_exit | Mani | Jannal vazhiya paakalaama? | Could we get out through a window? | search for exits | tentative, look outside | 3.5 |
@@ -76,9 +72,47 @@
 | Karthik_osai_beside | Karthik | Naan un kooda dhaan irukken. | I'll stay right here. | stay close | steady, stay low | 3.5 |
 | Selva_osai_alone | Selva | Enna thaniya vidaadheenga da. | Please don't leave me alone. | settling | tired, glance up | 3.5 |
 | Mani_osai_together | Mani | Engayum pola. Namma moonu perum inge dhaan. | We're staying. All three of us. | reassurance | soft, lower hand | 3.5 |
-| Mani_osai_decision | Mani | EB office-ku phone pannalaam. Vera vazhi theriyala. | Let's call the electricity office. I don't know what else to do. | phase boundary | uncertain, glance away | 6.0 |
 | Mani_osai_call | Mani | Inga vaa, Selva kitta pesu. | Come talk to Selva, by the kitchen window. | late approach | quiet urgency, turn | 3.5 |
 | Mani_osai_counter | Mani | Tumbler anga irukku. Illa, avan kooda iru. | There's water on the counter. Or just sit with him. | wait for water | hushed, glance across | 3.5 |
 | Mani_osai_face | Mani | Namma photo-la Raviya paaru. | Look at Ravi in our photo. Beside the table. | missed photo | uneasy, look back | 3.5 |
 | Mani_osai_print | Mani | Paper-la enna ezhuthirukku paaru. | Look at the headline on the table. | missed warning | stunned, look down | 3.5 |
 | Selva_osai_hear | Selva | Innum satham kekkudhu da. | I can still hear it. | waiting in corner | hoarse, listen | 3.5 |
+| Ravi_line_tea | Ravi | Dei, naalaikku tea kudikka kaasu irukka? | Got any money left for tea tomorrow? | Dinner +3 s | teasing, look across the mat | 2.8 |
+| Karthik_line_fifty | Karthik | Ambadhu rooba irukku da. Paathukalaam. | I've got fifty rupees. We'll manage. | Dinner +5.8 s | casual, lift note and put it away | 3.6 |
+| Mani_line_treat | Mani | Tea en selavu da. Nee saapdu. | Tea's on me. Eat up. | Dinner +10 s | warm, nod at Ravi | 2.8 |
+| Mani_line_quiet | Mani | Selva kitta polam da. Avan sathame kaanom. | Let's check on Selva. He's gone quiet. | early panel return | uneasy, turn towards kitchen | 3.6 |
+| Selva_line_stay | Selva | Naan inga dhaan iruppen da. | I'm staying here. | speak before panel | thin voice, draw knees up | 2.8 |
+| Mani_line_arun | Mani | Arun... innum thora maattengaraan. | Arun still won't open the door. | bedroom check | worried, turn to door | 3.4 |
+| Mani_line_call | Mani | Dei, electrician-ku phone pannu da. Edhavadhu help kidaikkudha nu paapom. | Call the electrician. Let's see if he can help. | after reassurance | tentative, face Karthik | 5.5 |
+| Mani_line_lamp | Mani | Hall-la phone irukku da, vilakku pakkam. | The phone's in the hall beside the lamp. | phone delay | gently prompt, wait by phone | 4.0 |
+| Mani_line_passage | Mani | Bedroom thaandi paaru da. | The panel's just past the bedroom. | panel delay | uncertain, watch passage | 3.7 |
+| Mani_line_table | Mani | Phone vecha table-la, mela drawer. | The top drawer under the phone. | drawer delay | low, check hall | 3.5 |
+| Mani_line_corner | Mani | Kitchen-ku vaa da. Bayama irukku. | Come to the kitchen. I'm scared. | delayed return | pleading, look back | 3.3 |
+| Mani_line_photo | Mani | Namma photo... Ravi maadhiriye Selva melayum irukku. | Our photo... Selva's marked too. Just like Ravi. | missed second mark | shaken, look over shoulder | 4.7 |
+| Mani_line_fit | Mani | Andha poo... fuse box-la vechudalaama? | That little flower... shall we try it in the panel? | delayed fit | hesitant, stay close | 4.0 |
+| Karthik_line_lift_0 | Karthik | Oru nimisham, Mani. | Hang on, Mani. | Lift +0 s | distracted, pick up receiver | 1.8 |
+| Karthik_line_speak_0 | Karthik | Anna, enga veetla current poiduchu. Konjam vandhu paaka mudiyuma? | We've lost power. Could you come take a look? | Speak +0 s | ordinary request, listen | 4.6 |
+| Electrician_line_visit_0 | Electrician | Enna thambi? Ippo dhaane unga veetukku vandhuttu ponen? | What? I was just at your flat. | Visit +0 s | ordinary, slightly puzzled. No menace, voice on line only | 4.6 |
+| Karthik_line_visit_4_85 | Karthik | Enna na solreenga? | What do you mean? | Visit +4.85 s | incredulous, hold receiver | 2.4 |
+| Electrician_line_visit_7_5 | Electrician | Neenga dhaane enakku phone panneenga? Vandhu fuse repair pannitten. | You called me, remember? I came over and fixed the fuse. | Visit +7.5 s | ordinary, slightly puzzled. No menace, voice on line only | 5.2 |
+| Karthik_line_visit_13 | Karthik | Anna, neenga eppo vandheenga? | When did you come here? | Visit +13 s | incredulous, hold receiver | 2.7 |
+| Electrician_line_payment_0 | Electrician | Neeye enakku ambadhu rooba kudutha. | You paid me fifty rupees yourself. | Payment +0 s | ordinary, slightly puzzled. No menace, voice on line only | 3.1 |
+| Electrician_line_payment_3_25 | Electrician | Ippo dhaan unga veetla irundhu kelambunen. | I've only just left your place. | Payment +3.25 s | ordinary, slightly puzzled. No menace, voice on line only | 3.3 |
+| Karthik_line_pocket_0 | Karthik | Anna... naanga yaarume ungala paakalaye. | But none of us saw you here... | Pocket +0 s | disoriented, check pocket | 3.4 |
+| Karthik_line_pocket_3_75 | Karthik | Dei Mani... kaasu kaanom da. | Mani... my money's gone. | Pocket +3.75 s | disoriented, show empty palm | 2.9 |
+| Mani_line_pocket_6_95 | Mani | Enna da solra? | What are you saying? | Pocket +6.95 s | disoriented, freeze and look at Karthik | 2.2 |
+| Karthik_line_pocket_9_5 | Karthik | En pocket-la ambadhu rooba irundhuchu da. Ippo illa. | I had fifty rupees in my pocket. It's gone. | Pocket +9.5 s | disoriented, show empty palm | 4.5 |
+| Karthik_line_pocket_15 | Karthik | Hello? Anna? Hello? | Hello? Are you there? | Pocket +15 s | disoriented, listen | 2.2 |
+| Mani_line_search_0 | Mani | Naan kathavu pakkathula dhaane irundhen. Yaarume varala da. | I was right by the door. Nobody came in. | Search +0 s | trying to make sense of it, stay close | 4.7 |
+| Mani_line_search_5_2 | Mani | Avan repair pannitten nu solraan. Aana current varave illa. | He says he fixed it. We've still got no power. | Search +5.2 s | trying to make sense of it, stay close | 4.4 |
+| Mani_line_search_10 | Mani | Line-um pochu... vaa, fuse box-a poi paapom. | The line's dead too. Let's check the fuse box. | Search +10 s | trying to make sense of it, stay close | 4.0 |
+| Karthik_line_missing_0 | Karthik | Andha poo maadhiri irukkume... inga kaanome. | There used to be a little flower here. It's missing. | Missing +0 s | puzzled, look at the recess | 4.0 |
+| Mani_line_missing_4_4 | Mani | Innoru piece phone keezha drawer-la vechen da. | I put the spare in the drawer under the phone. | Missing +4.4 s | puzzled, look at the recess | 4.2 |
+| Karthik_line_drawer__9 | Karthik | Idhu dhaan. Adhe poo. | Here. The same flower. | Drawer +.9 s | recognition, raise the spare | 2.7 |
+| Mani_line_return_4 | Mani | Selva? ... Dei, oru vaartha pesu da. | Selva? ... Say something, please. | Return +4 s | call softly, turn to kitchen | 3.8 |
+| Karthik_line_grief_1_5 | Karthik | Selva... dei, enna paaru. | Selva... look at me. | Grief +1.5 s | stunned, leave the pauses, lean towards Selva | 3.3 |
+| Mani_line_grief_5 | Mani | Ippo dhaane pesinaan... Selva! | He was talking to us just now... Selva! | Grief +5 s | stunned, leave the pauses, lean towards Selva | 3.9 |
+| Karthik_line_grief_10 | Karthik | Moochu illa, Mani... avan poittaan. | He's not breathing, Mani... he's gone. | Grief +10 s | stunned, leave the pauses, lean towards Selva | 4.1 |
+| Mani_line_grief_15 | Mani | Arun... avan ulla thaniya irukkaan da. | Arun... he's in there all alone. | Grief +15 s | stunned, leave the pauses, lean towards Selva | 4.0 |
+| Mani_line_ready__4 | Mani | Enna vittu pogaadha. Velicham venum da. | Stay with me. We need the lights back. | Ready +.4 s | shaken, hesitate | 4.1 |
+| Mani_line_power__25 | Mani | Vandhuduchu... appaadaa. Konjam iru da. | It's back... thank God. Just give me a minute. | Power +.25 s | exhale, lower shoulders | 5.0 |

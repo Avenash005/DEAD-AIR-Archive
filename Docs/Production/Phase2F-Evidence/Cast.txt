@@ -1,0 +1,81 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Meena bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=257526
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS 1080p
+DEADAIR PASS six skeletal meshes and required bones
+DEADAIR PASS new group photo mounted
+DEADAIR PASS companion begins cooking
+DEADAIR PASS Ravi seated and Selva at window
+DEADAIR PASS landing with observation puzzle disabled
+DEADAIR PASS walk through entrance and trigger greeting X=234.1
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS gain adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS ambience adjustment
+EVENING preset=0 requestedPercentage=75
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS subtitle toggle
+EVENING preset=0 requestedPercentage=75
+DEADAIR PASS kitchen round trip leg 0 at X=173.803 Y=228.984 Z=90.150
+DEADAIR PASS kitchen round trip leg 1 at X=622.513 Y=241.996 Z=90.150
+DEADAIR PASS kitchen round trip leg 2 at X=663.187 Y=410.495 Z=90.150
+DEADAIR PASS kitchen round trip leg 3 at X=777.650 Y=485.677 Z=90.150
+DEADAIR PASS kitchen round trip leg 4 at X=682.531 Y=433.110 Z=90.150
+DEADAIR PASS kitchen round trip leg 5 at X=664.746 Y=257.954 Z=90.150
+DEADAIR PASS kitchen round trip leg 6 at X=466.939 Y=241.137 Z=90.150
+DEADAIR PASS kitchen round trip leg 7 at X=176.448 Y=231.561 Z=90.150
+DEADAIR PASS aim Selva hit Selva
+DEADAIR PASS forecast
+DEADAIR PASS aim Portrait hit Portrait
+DEADAIR PASS aim News hit News
+DEADAIR PASS aim Arun hit Arun
+DEADAIR PASS television focus
+DEADAIR PASS E switches ordinary TV off
+DEADAIR PASS aim TV hit TV
+DEADAIR PASS TV on without reality changes
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS early plates refused
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS aim Meena hit Meena
+DEADAIR PASS repeat help request
+DEADAIR PASS cook conversation and speaker
+DEADAIR PASS aim Veg hit Veg
+DEADAIR PASS rinse
+DEADAIR PASS aim Prep hit Prep
+DEADAIR PASS accident
+DEADAIR PASS aim Door hit Door
+DEADAIR PASS bedroom unlocked
+DEADAIR PASS companion followed to kitchen threshold
+DEADAIR PASS walk through bedroom
+DEADAIR PASS aim Box hit Box
+DEADAIR PASS retrieve dressing
+DEADAIR PASS apply with F
+DEADAIR PASS visible bandage bone after restore or application
+DEADAIR PASS Arun crossed bedroom threshold and lay down
+DEADAIR PASS idle companion guidance
+DEADAIR PASS Arun in bed
+DEADAIR PASS aim Wire hit Wire
+DEADAIR PASS collect charger
+DEADAIR PASS aim Ravi hit Ravi
+DEADAIR PASS return charger
+DEADAIR PASS aim Stack hit Stack
+DEADAIR PASS collect plates
+DEADAIR PASS aim Mat hit Mat
+DEADAIR PASS set dinner
+DEADAIR PASS three eating after kitchen walk
+DEADAIR PASS four seated places
+CAST updates=2255 poses=9020 poseUs=212.81 behaviourUs=27.67 gpuMeanMs=7.939 contacts=0
+HOME DETAIL medianMs=13.953 low1=24.06
+HOME ROUTE n=2168 fps=63.38 p95=25.90 p99=33.37 max=58.56
+DEADAIR END errors=0 seated=1
+[2026.12.18-17.07.32:131][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.18-17.07.32:131][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+PASS lines 58   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 2   system VRAM peak MiB unsampled
+[2026.12.18-17.07.34:926][  8]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+[2026.12.18-17.08.05:305][993]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1

@@ -7,7 +7,7 @@
 | 2C | Original rigged cast, dialogue, routes and gestures |
 | 2D | Dinner conversation, ritual, four-second reset and first death |
 | 2E | Seed replay, companion behaviour, safe disturbances |
-| 2F | Call, investigation, kitchen incident and fictional puzzle |
+| 2F | [Minsaram](PHASE-2F-REPORT.md) through restored power. Voice, human play and performance review pending |
 | 2G | Prediction, awakening and companion sequence |
 | 2H | Blackouts, forced exit and aftermath |
 | 3 | Complete 30–40 minute route and recovery matrix |

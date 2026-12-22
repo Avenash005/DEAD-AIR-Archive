@@ -17,3 +17,7 @@ The original project mesh and bitmap generators supply the apartment kit, letter
 ## Phase 2E | Osai
 
 All new figures and the cupboard leaf were built locally from procedural geometry with Blender and the existing apartment generator. The new materials are authored constants. Tools/Phase2E/sound.py synthesizes Clatter, Cloth, Cry, Knot, Pant, Room, Rush, Skid, Snarl, Steps, Susurrus, Tap, Wail and Yard from oscillators and filtered seeded noise. No third-party recording, external likeness, song, voice clone, downloaded model, paid licence or subscription was introduced. Earlier engine and apartment terms still apply. The recording combines an Unreal viewport and its own mixer. [Export hashes](Phase2E-Evidence/SourceHashes.json).
+
+## Phase 2F | Minsaram
+
+The project generators in Tools/Phase2F use local Blender geometry, original fictional note artwork, the existing phone kit and existing surface materials. sound.py synthesizes 48 kHz mono effects and an original radio phrase with a fixed NumPy seed. No downloaded samples, real banknote scan, external actor recording, voice model or new paid license. Prior engine and project terms continue to apply. Gameplay recordings use the local Unreal viewport and mixer.

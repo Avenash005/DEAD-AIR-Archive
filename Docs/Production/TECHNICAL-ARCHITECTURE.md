@@ -15,3 +15,9 @@ Ritual.cpp owns timing, prompts, observation tests and dialogue. Disturbance.cpp
 ## Phase 2E | Osai
 
 The Echo tag composes FHorror with UHomeOpening on a separate Iravu derivative. FEchoSave extends UHomeSave. Slots Osai_Night_v1, Osai_QA_v1, Osai_Study_v1 and Osai_Take_v1 isolate story, traversal, fixtures and recording. The [director reference](HORROR-DIRECTOR-IMPLEMENTATION.md) documents the embedded event rows, room masks, sight queries, random state, material and audio ownership, pose hooks and checkpoint policies. Comfort.cpp advances the mandatory sequence independently of event selection. EchoQA.cpp and EchoStudy.cpp provide Development fixtures. The Windows stage is local to Saved/Phase2E/EchoStage.
+
+## Phase 2F | Minsaram
+
+The Line tag on /Game/Line/L_Minsaram composes FLineStory with FHorror and FRitual. UHomeSave stores FLineSave by value. ELineBeat and elapsed time reconstruct handset motion, caption remainder during the timed conversation, drawer position, ownership, emotional cues and power. Shown, Empty, Silent and ReadBoth capture independent facts. The earlier save continues to own locks, room damage, the portrait bitmask, paper and director history. The Minsaram_v1 slot is separate from Minsaram_QA_* and Minsaram_Proof_*.
+
+LineStory.cpp dispatches transitions and dialogue through the existing subtitle and sound channels. LineMotion.cpp supplies camera-space poses and world transforms. Monsoon.cpp maintains fan and rain layers. The map references every required mesh and effect. EchoQA.cpp records the viewport. LineQA.cpp drives the extension and checks fresh-process restores. Game code has no external inference dependency.

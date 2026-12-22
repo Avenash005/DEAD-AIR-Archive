@@ -1,0 +1,629 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=224222
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=240286
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=206638
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=205990
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=202122
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=97050
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+COST hitch stage=0 gameMs=6.76 renderMs=40.74 gpuMs=42.39
+IRAVU slow stage=0 ms=39.511 gcAge=1.455 loading=0
+DEADAIR PASS walk leg 0 X=88.083 Y=123.000 Z=90.150
+DEADAIR PASS walk leg 1 X=161.392 Y=229.275 Z=90.150
+DEADAIR PASS walk leg 2 X=651.042 Y=243.690 Z=90.150
+DEADAIR PASS walk leg 3 X=667.049 Y=409.320 Z=90.150
+DEADAIR PASS walk leg 4 X=752.499 Y=461.641 Z=90.150
+DEADAIR PASS walk leg 5 X=828.296 Y=549.869 Z=90.150
+DEADAIR PASS walk leg 6 X=834.297 Y=528.925 Z=90.150
+DEADAIR PASS walk leg 7 X=670.934 Y=435.803 Z=90.150
+DEADAIR PASS walk leg 8 X=662.384 Y=266.469 Z=90.150
+DEADAIR PASS walk leg 9 X=662.970 Y=-14.194 Z=90.150
+DEADAIR PASS walk leg 10 X=702.915 Y=-40.289 Z=90.150
+DEADAIR PASS walk leg 11 X=674.555 Y=-30.385 Z=90.150
+DEADAIR PASS walk leg 12 X=663.469 Y=231.352 Z=90.150
+DEADAIR PASS walk leg 13 X=426.813 Y=238.764 Z=90.150
+DEADAIR PASS walk leg 14 X=230.784 Y=242.721 Z=90.150
+DEADAIR PASS walk leg 15 X=219.333 Y=288.722 Z=90.150
+DEADAIR PASS walk leg 16 X=250.777 Y=213.496 Z=90.150
+DEADAIR PASS walk leg 17 X=422.161 Y=237.095 Z=90.150
+DEADAIR PASS walk leg 18 X=650.382 Y=243.636 Z=90.150
+COST hitch stage=0 gameMs=8.90 renderMs=58.49 gpuMs=7.62
+IRAVU slow stage=0 ms=75.131 gcAge=23.977 loading=0
+COST hitch stage=0 gameMs=29.37 renderMs=96.88 gpuMs=7.87
+IRAVU slow stage=0 ms=84.204 gcAge=24.061 loading=0
+COST hitch stage=0 gameMs=34.34 renderMs=42.27 gpuMs=7.96
+IRAVU slow stage=0 ms=38.264 gcAge=24.099 loading=0
+COST hitch stage=0 gameMs=13.98 renderMs=36.53 gpuMs=7.30
+IRAVU slow stage=0 ms=49.361 gcAge=24.615 loading=0
+COST hitch stage=0 gameMs=32.47 renderMs=90.45 gpuMs=7.54
+IRAVU slow stage=0 ms=78.029 gcAge=24.693 loading=0
+DEADAIR PASS walk leg 19 X=666.330 Y=423.488 Z=90.150
+COST hitch stage=0 gameMs=11.54 renderMs=35.81 gpuMs=7.01
+IRAVU slow stage=0 ms=37.206 gcAge=25.295 loading=0
+COST hitch stage=0 gameMs=14.04 renderMs=46.40 gpuMs=7.13
+IRAVU slow stage=0 ms=46.846 gcAge=25.342 loading=0
+DEADAIR PASS walk leg 20 X=815.500 Y=569.689 Z=90.150
+DEADAIR PASS walk leg 21 X=677.913 Y=434.724 Z=90.150
+DEADAIR PASS walk leg 22 X=665.906 Y=256.447 Z=90.150
+COST hitch stage=0 gameMs=14.57 renderMs=69.11 gpuMs=8.45
+IRAVU slow stage=0 ms=93.627 gcAge=28.599 loading=0
+COST hitch stage=0 gameMs=12.08 renderMs=37.53 gpuMs=8.22
+IRAVU slow stage=0 ms=59.660 gcAge=29.316 loading=0
+COST hitch stage=0 gameMs=35.76 renderMs=93.84 gpuMs=8.65
+IRAVU slow stage=0 ms=77.215 gcAge=29.393 loading=0
+DEADAIR PASS walk leg 23 X=418.809 Y=244.659 Z=90.150
+DEADAIR PASS walk leg 24 X=239.109 Y=247.756 Z=90.150
+COST hitch stage=0 gameMs=9.23 renderMs=34.96 gpuMs=8.61
+IRAVU slow stage=0 ms=36.037 gcAge=33.538 loading=0
+DEADAIR PASS continuous arrival to dinner
+DEADAIR PASS ordinary dinner without disturbances
+COST hitch stage=0 gameMs=10.97 renderMs=34.50 gpuMs=8.69
+IRAVU slow stage=0 ms=34.821 gcAge=51.275 loading=0
+COST hitch stage=0 gameMs=9.26 renderMs=39.51 gpuMs=8.75
+IRAVU slow stage=0 ms=44.611 gcAge=51.966 loading=0
+COST hitch stage=0 gameMs=13.35 renderMs=41.84 gpuMs=8.72
+IRAVU slow stage=0 ms=41.079 gcAge=52.034 loading=0
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+COST hitch stage=0 gameMs=9.92 renderMs=34.22 gpuMs=8.56
+IRAVU slow stage=0 ms=34.079 gcAge=59.677 loading=0
+COST hitch stage=0 gameMs=12.12 renderMs=39.14 gpuMs=8.65
+IRAVU slow stage=0 ms=40.150 gcAge=60.913 loading=0
+COST hitch stage=0 gameMs=125.34 renderMs=26.08 gpuMs=8.55
+IRAVU slow stage=0 ms=127.247 gcAge=0.011 loading=0
+COST hitch stage=0 gameMs=14.42 renderMs=33.54 gpuMs=9.19
+IRAVU slow stage=0 ms=33.494 gcAge=0.074 loading=0
+COST hitch stage=0 gameMs=29.29 renderMs=38.50 gpuMs=9.10
+IRAVU slow stage=0 ms=38.031 gcAge=0.112 loading=0
+COST hitch stage=0 gameMs=8.72 renderMs=24.39 gpuMs=9.20
+IRAVU slow stage=0 ms=34.495 gcAge=1.388 loading=0
+IRAVU stage=1 age=71.796288 residual=0.020216
+COST stage=0 n=5952 gameMs=5.113 renderMs=12.013 gpuMs=8.220 peakGpu=251.311 rigid=0
+IRAVU stage=2 age=73.519508 residual=0.000000
+COST stage=1 n=106 gameMs=6.623 renderMs=16.262 gpuMs=8.612 peakGpu=9.859 rigid=0
+DEADAIR PASS contextual board interaction
+COST hitch stage=2 gameMs=13.90 renderMs=39.66 gpuMs=9.02
+IRAVU slow stage=2 ms=43.230 gcAge=18.806 loading=0
+COST hitch stage=2 gameMs=17.77 renderMs=58.43 gpuMs=8.60
+IRAVU slow stage=2 ms=58.900 gcAge=18.865 loading=0
+COST hitch stage=2 gameMs=23.57 renderMs=42.80 gpuMs=9.42
+IRAVU slow stage=2 ms=39.399 gcAge=18.904 loading=0
+COST hitch stage=2 gameMs=10.55 renderMs=35.29 gpuMs=8.66
+IRAVU slow stage=2 ms=41.121 gcAge=19.455 loading=0
+COST hitch stage=2 gameMs=19.00 renderMs=79.27 gpuMs=9.22
+IRAVU slow stage=2 ms=74.923 gcAge=19.530 loading=0
+COST hitch stage=2 gameMs=11.01 renderMs=47.30 gpuMs=8.57
+IRAVU slow stage=2 ms=65.351 gcAge=20.028 loading=0
+COST hitch stage=2 gameMs=32.80 renderMs=103.51 gpuMs=9.22
+IRAVU slow stage=2 ms=87.820 gcAge=20.116 loading=0
+COST hitch stage=2 gameMs=26.97 renderMs=38.83 gpuMs=9.53
+IRAVU slow stage=2 ms=35.791 gcAge=20.151 loading=0
+COST hitch stage=2 gameMs=11.89 renderMs=101.94 gpuMs=9.57
+IRAVU slow stage=2 ms=104.314 gcAge=20.587 loading=0
+COST hitch stage=2 gameMs=22.67 renderMs=48.49 gpuMs=10.39
+IRAVU slow stage=2 ms=44.083 gcAge=20.631 loading=0
+COST hitch stage=2 gameMs=9.74 renderMs=32.83 gpuMs=8.57
+IRAVU slow stage=2 ms=45.539 gcAge=21.029 loading=0
+COST hitch stage=2 gameMs=24.61 renderMs=120.68 gpuMs=9.12
+IRAVU slow stage=2 ms=111.511 gcAge=21.141 loading=0
+COST hitch stage=2 gameMs=33.17 renderMs=39.18 gpuMs=9.42
+IRAVU slow stage=2 ms=38.284 gcAge=21.179 loading=0
+COST hitch stage=2 gameMs=11.61 renderMs=58.36 gpuMs=8.41
+IRAVU slow stage=2 ms=82.561 gcAge=21.593 loading=0
+COST hitch stage=2 gameMs=41.51 renderMs=100.98 gpuMs=9.38
+IRAVU slow stage=2 ms=79.055 gcAge=21.672 loading=0
+COST hitch stage=2 gameMs=26.69 renderMs=44.82 gpuMs=9.65
+IRAVU slow stage=2 ms=42.002 gcAge=21.714 loading=0
+COST hitch stage=2 gameMs=13.99 renderMs=96.19 gpuMs=9.01
+IRAVU slow stage=2 ms=120.206 gcAge=22.225 loading=0
+COST hitch stage=2 gameMs=51.66 renderMs=69.13 gpuMs=9.32
+IRAVU slow stage=2 ms=44.060 gcAge=22.269 loading=0
+DEADAIR PASS pointer travels hands free
+COST hitch stage=2 gameMs=13.08 renderMs=97.63 gpuMs=9.00
+IRAVU slow stage=2 ms=112.082 gcAge=22.815 loading=0
+COST hitch stage=2 gameMs=42.64 renderMs=74.56 gpuMs=9.11
+IRAVU slow stage=2 ms=57.703 gcAge=22.873 loading=0
+COST hitch stage=2 gameMs=8.12 renderMs=31.53 gpuMs=8.52
+IRAVU slow stage=2 ms=48.237 gcAge=23.287 loading=0
+IRAVU stage=3 age=84.626541 residual=0.107035
+COST stage=2 n=658 gameMs=6.635 renderMs=16.713 gpuMs=8.676 peakGpu=11.017 rigid=0
+COST hitch stage=3 gameMs=26.77 renderMs=127.34 gpuMs=9.09
+IRAVU slow stage=3 ms=130.140 gcAge=23.417 loading=0
+COST hitch stage=3 gameMs=41.01 renderMs=61.90 gpuMs=9.90
+IRAVU slow stage=3 ms=46.379 gcAge=23.463 loading=0
+COST hitch stage=3 gameMs=12.39 renderMs=30.08 gpuMs=9.15
+IRAVU slow stage=3 ms=55.074 gcAge=23.901 loading=0
+COST hitch stage=3 gameMs=37.56 renderMs=131.48 gpuMs=9.33
+IRAVU slow stage=3 ms=110.236 gcAge=24.011 loading=0
+COST hitch stage=3 gameMs=10.06 renderMs=106.33 gpuMs=9.11
+IRAVU slow stage=3 ms=127.129 gcAge=24.570 loading=0
+COST hitch stage=3 gameMs=38.17 renderMs=94.86 gpuMs=9.52
+IRAVU slow stage=3 ms=77.276 gcAge=24.648 loading=0
+COST hitch stage=3 gameMs=9.13 renderMs=28.41 gpuMs=8.68
+IRAVU slow stage=3 ms=40.476 gcAge=25.035 loading=0
+COST hitch stage=3 gameMs=22.49 renderMs=127.89 gpuMs=9.32
+IRAVU slow stage=3 ms=125.384 gcAge=25.160 loading=0
+COST hitch stage=3 gameMs=34.20 renderMs=42.90 gpuMs=9.77
+IRAVU slow stage=3 ms=34.781 gcAge=25.195 loading=0
+DEADAIR PASS board rotates and movement returns
+COST hitch stage=3 gameMs=10.06 renderMs=105.74 gpuMs=8.79
+IRAVU slow stage=3 ms=130.800 gcAge=25.750 loading=0
+COST hitch stage=3 gameMs=40.56 renderMs=60.79 gpuMs=8.95
+IRAVU slow stage=3 ms=35.949 gcAge=25.786 loading=0
+COST hitch stage=3 gameMs=10.23 renderMs=111.57 gpuMs=8.62
+IRAVU slow stage=3 ms=122.802 gcAge=26.308 loading=0
+COST hitch stage=3 gameMs=27.96 renderMs=50.75 gpuMs=9.89
+IRAVU slow stage=3 ms=41.957 gcAge=26.350 loading=0
+COST hitch stage=3 gameMs=13.37 renderMs=121.97 gpuMs=8.69
+IRAVU slow stage=3 ms=139.833 gcAge=26.824 loading=0
+DEADAIR PASS three distinct retreat positions
+COST hitch stage=3 gameMs=40.62 renderMs=52.55 gpuMs=9.12
+IRAVU slow stage=3 ms=33.491 gcAge=26.858 loading=0
+COST hitch stage=3 gameMs=10.01 renderMs=31.45 gpuMs=8.37
+IRAVU slow stage=3 ms=55.809 gcAge=27.301 loading=0
+IRAVU stage=4 age=88.633049 residual=0.113544
+COST stage=3 n=254 gameMs=6.055 renderMs=15.765 gpuMs=8.525 peakGpu=10.839 rigid=0
+COST hitch stage=4 gameMs=36.66 renderMs=130.18 gpuMs=8.79
+IRAVU slow stage=4 ms=113.173 gcAge=27.414 loading=0
+COST hitch stage=4 gameMs=10.61 renderMs=80.76 gpuMs=8.40
+IRAVU slow stage=4 ms=105.632 gcAge=27.940 loading=0
+COST hitch stage=4 gameMs=42.87 renderMs=121.51 gpuMs=9.53
+IRAVU slow stage=4 ms=97.250 gcAge=28.038 loading=0
+COST hitch stage=4 gameMs=10.77 renderMs=95.82 gpuMs=8.37
+IRAVU slow stage=4 ms=112.265 gcAge=28.523 loading=0
+COST hitch stage=4 gameMs=34.58 renderMs=76.01 gpuMs=8.90
+IRAVU slow stage=4 ms=60.230 gcAge=28.583 loading=0
+COST hitch stage=4 gameMs=10.29 renderMs=33.28 gpuMs=4.83
+IRAVU slow stage=4 ms=51.770 gcAge=29.055 loading=0
+COST hitch stage=4 gameMs=31.88 renderMs=104.27 gpuMs=5.21
+IRAVU slow stage=4 ms=98.086 gcAge=29.154 loading=0
+COST hitch stage=4 gameMs=12.77 renderMs=83.55 gpuMs=8.09
+IRAVU slow stage=4 ms=101.725 gcAge=29.679 loading=0
+COST hitch stage=4 gameMs=32.84 renderMs=99.57 gpuMs=9.57
+IRAVU slow stage=4 ms=82.926 gcAge=29.762 loading=0
+DEADAIR PASS ceramic plate in bounded flight
+COST hitch stage=4 gameMs=10.55 renderMs=73.44 gpuMs=8.90
+IRAVU slow stage=4 ms=90.518 gcAge=30.343 loading=0
+COST hitch stage=4 gameMs=31.98 renderMs=78.39 gpuMs=9.76
+IRAVU slow stage=4 ms=61.672 gcAge=30.405 loading=0
+COST hitch stage=4 gameMs=14.97 renderMs=122.70 gpuMs=8.80
+IRAVU slow stage=4 ms=124.453 gcAge=30.911 loading=0
+COST hitch stage=4 gameMs=25.88 renderMs=40.77 gpuMs=9.31
+IRAVU slow stage=4 ms=35.646 gcAge=30.946 loading=0
+COST hitch stage=4 gameMs=12.57 renderMs=75.84 gpuMs=8.48
+IRAVU slow stage=4 ms=89.763 gcAge=31.415 loading=0
+COST hitch stage=4 gameMs=30.02 renderMs=93.27 gpuMs=6.09
+IRAVU slow stage=4 ms=79.203 gcAge=31.494 loading=0
+COST hitch stage=4 gameMs=12.75 renderMs=100.22 gpuMs=9.62
+IRAVU slow stage=4 ms=112.690 gcAge=32.006 loading=0
+COST hitch stage=4 gameMs=32.50 renderMs=53.80 gpuMs=9.41
+IRAVU slow stage=4 ms=39.862 gcAge=32.046 loading=0
+COST hitch stage=4 gameMs=9.51 renderMs=88.43 gpuMs=8.56
+IRAVU slow stage=4 ms=113.478 gcAge=32.569 loading=0
+COST hitch stage=4 gameMs=41.33 renderMs=65.97 gpuMs=9.31
+IRAVU slow stage=4 ms=45.377 gcAge=32.614 loading=0
+COST hitch stage=4 gameMs=11.05 renderMs=96.56 gpuMs=8.97
+IRAVU slow stage=4 ms=113.698 gcAge=33.114 loading=0
+COST hitch stage=4 gameMs=39.91 renderMs=75.77 gpuMs=9.21
+IRAVU slow stage=4 ms=58.535 gcAge=33.172 loading=0
+COST hitch stage=4 gameMs=23.18 renderMs=32.89 gpuMs=9.26
+IRAVU slow stage=4 ms=34.289 gcAge=33.207 loading=0
+COST hitch stage=4 gameMs=10.66 renderMs=62.53 gpuMs=4.85
+IRAVU slow stage=4 ms=77.187 gcAge=33.621 loading=0
+COST hitch stage=4 gameMs=32.94 renderMs=89.48 gpuMs=5.18
+IRAVU slow stage=4 ms=74.918 gcAge=33.696 loading=0
+COST hitch stage=4 gameMs=10.54 renderMs=37.18 gpuMs=8.63
+IRAVU slow stage=4 ms=55.926 gcAge=34.151 loading=0
+COST hitch stage=4 gameMs=31.59 renderMs=118.94 gpuMs=8.95
+IRAVU slow stage=4 ms=101.046 gcAge=34.252 loading=0
+IRAVU stage=5 age=95.523544 residual=0.003990
+COST stage=4 n=455 gameMs=5.987 renderMs=15.325 gpuMs=8.068 peakGpu=11.201 rigid=0
+COST hitch stage=5 gameMs=21.26 renderMs=46.21 gpuMs=11.47
+IRAVU slow stage=5 ms=50.077 gcAge=34.302 loading=0
+COST hitch stage=5 gameMs=10.40 renderMs=79.83 gpuMs=9.38
+IRAVU slow stage=5 ms=96.137 gcAge=34.742 loading=0
+COST hitch stage=5 gameMs=32.24 renderMs=89.19 gpuMs=9.61
+IRAVU slow stage=5 ms=73.441 gcAge=34.815 loading=0
+COST hitch stage=5 gameMs=12.20 renderMs=36.16 gpuMs=8.40
+IRAVU slow stage=5 ms=42.128 gcAge=35.259 loading=0
+COST hitch stage=5 gameMs=18.65 renderMs=114.72 gpuMs=8.97
+IRAVU slow stage=5 ms=113.428 gcAge=35.372 loading=0
+COST hitch stage=5 gameMs=29.59 renderMs=42.08 gpuMs=9.44
+IRAVU slow stage=5 ms=42.877 gcAge=35.415 loading=0
+COST hitch stage=5 gameMs=13.42 renderMs=78.52 gpuMs=8.80
+IRAVU slow stage=5 ms=88.237 gcAge=35.890 loading=0
+COST hitch stage=5 gameMs=25.27 renderMs=52.58 gpuMs=9.25
+IRAVU slow stage=5 ms=41.903 gcAge=35.932 loading=0
+COST hitch stage=5 gameMs=9.59 renderMs=32.89 gpuMs=8.49
+IRAVU slow stage=5 ms=35.536 gcAge=36.381 loading=0
+COST hitch stage=5 gameMs=13.29 renderMs=75.97 gpuMs=8.54
+IRAVU slow stage=5 ms=94.042 gcAge=36.476 loading=0
+COST hitch stage=5 gameMs=35.05 renderMs=75.54 gpuMs=9.41
+IRAVU slow stage=5 ms=56.073 gcAge=36.532 loading=0
+COST hitch stage=5 gameMs=10.60 renderMs=34.75 gpuMs=8.30
+IRAVU slow stage=5 ms=39.688 gcAge=36.979 loading=0
+COST hitch stage=5 gameMs=17.65 renderMs=99.05 gpuMs=8.97
+IRAVU slow stage=5 ms=95.512 gcAge=37.074 loading=0
+DEADAIR PASS arrow targets Ravi
+COST hitch stage=5 gameMs=9.92 renderMs=72.10 gpuMs=8.63
+IRAVU slow stage=5 ms=100.789 gcAge=37.605 loading=0
+COST hitch stage=5 gameMs=43.99 renderMs=74.72 gpuMs=9.24
+IRAVU slow stage=5 ms=46.681 gcAge=37.651 loading=0
+COST hitch stage=5 gameMs=10.01 renderMs=35.07 gpuMs=8.80
+IRAVU slow stage=5 ms=37.171 gcAge=38.183 loading=0
+COST hitch stage=5 gameMs=12.79 renderMs=85.09 gpuMs=8.73
+IRAVU slow stage=5 ms=90.351 gcAge=38.273 loading=0
+COST hitch stage=5 gameMs=21.60 renderMs=38.24 gpuMs=10.95
+IRAVU slow stage=5 ms=33.693 gcAge=38.307 loading=0
+COST hitch stage=5 gameMs=12.40 renderMs=38.69 gpuMs=8.26
+IRAVU slow stage=5 ms=39.414 gcAge=38.896 loading=0
+COST hitch stage=5 gameMs=13.21 renderMs=34.62 gpuMs=9.18
+IRAVU slow stage=5 ms=39.181 gcAge=38.935 loading=0
+COST hitch stage=5 gameMs=17.24 renderMs=52.83 gpuMs=8.50
+IRAVU slow stage=5 ms=49.345 gcAge=38.985 loading=0
+IRAVU stage=6 age=100.734512 residual=0.015003
+COST stage=5 n=331 gameMs=6.261 renderMs=15.792 gpuMs=8.601 peakGpu=11.468 rigid=0
+COST hitch stage=6 gameMs=8.64 renderMs=29.24 gpuMs=8.31
+IRAVU slow stage=6 ms=37.839 gcAge=39.516 loading=0
+COST hitch stage=6 gameMs=18.46 renderMs=104.42 gpuMs=8.68
+IRAVU slow stage=6 ms=106.572 gcAge=39.622 loading=0
+COST hitch stage=6 gameMs=26.86 renderMs=48.13 gpuMs=9.73
+IRAVU slow stage=6 ms=38.039 gcAge=39.661 loading=0
+COST hitch stage=6 gameMs=14.18 renderMs=32.56 gpuMs=9.15
+IRAVU slow stage=6 ms=33.503 gcAge=39.694 loading=0
+COST hitch stage=6 gameMs=10.07 renderMs=31.54 gpuMs=8.49
+IRAVU slow stage=6 ms=33.354 gcAge=40.189 loading=0
+COST hitch stage=6 gameMs=13.11 renderMs=105.52 gpuMs=9.24
+IRAVU slow stage=6 ms=120.032 gcAge=40.309 loading=0
+COST hitch stage=6 gameMs=31.61 renderMs=60.59 gpuMs=9.37
+IRAVU slow stage=6 ms=45.513 gcAge=40.354 loading=0
+DEADAIR PASS normal power and joke
+COST hitch stage=6 gameMs=14.80 renderMs=48.80 gpuMs=8.61
+IRAVU slow stage=6 ms=68.466 gcAge=40.953 loading=0
+COST hitch stage=6 gameMs=36.87 renderMs=80.45 gpuMs=9.25
+IRAVU slow stage=6 ms=58.976 gcAge=41.012 loading=0
+COST hitch stage=6 gameMs=25.67 renderMs=36.92 gpuMs=9.50
+IRAVU slow stage=6 ms=36.598 gcAge=41.048 loading=0
+COST hitch stage=6 gameMs=8.94 renderMs=34.21 gpuMs=8.57
+IRAVU slow stage=6 ms=49.425 gcAge=41.469 loading=0
+COST hitch stage=6 gameMs=27.21 renderMs=116.58 gpuMs=9.14
+IRAVU slow stage=6 ms=107.068 gcAge=41.576 loading=0
+COST hitch stage=6 gameMs=28.51 renderMs=43.10 gpuMs=9.56
+IRAVU slow stage=6 ms=39.635 gcAge=41.616 loading=0
+COST hitch stage=6 gameMs=12.47 renderMs=82.98 gpuMs=8.69
+IRAVU slow stage=6 ms=101.624 gcAge=42.093 loading=0
+COST hitch stage=6 gameMs=35.25 renderMs=62.15 gpuMs=9.79
+IRAVU slow stage=6 ms=42.771 gcAge=42.136 loading=0
+COST hitch stage=6 gameMs=8.73 renderMs=54.51 gpuMs=8.59
+IRAVU slow stage=6 ms=85.904 gcAge=42.574 loading=0
+COST hitch stage=6 gameMs=48.85 renderMs=124.12 gpuMs=9.10
+IRAVU slow stage=6 ms=95.806 gcAge=42.670 loading=0
+COST hitch stage=6 gameMs=28.85 renderMs=42.36 gpuMs=9.55
+IRAVU slow stage=6 ms=39.960 gcAge=42.710 loading=0
+COST hitch stage=6 gameMs=12.70 renderMs=100.23 gpuMs=9.02
+IRAVU slow stage=6 ms=116.354 gcAge=43.179 loading=0
+COST hitch stage=6 gameMs=36.16 renderMs=79.03 gpuMs=9.65
+IRAVU slow stage=6 ms=61.170 gcAge=43.241 loading=0
+IRAVU stage=7 age=104.726288 residual=0.006711
+COST stage=6 n=240 gameMs=6.646 renderMs=16.708 gpuMs=8.491 peakGpu=11.162 rigid=0
+COST hitch stage=7 gameMs=11.51 renderMs=41.68 gpuMs=5.01
+IRAVU slow stage=7 ms=61.965 gcAge=43.720 loading=0
+COST hitch stage=7 gameMs=32.45 renderMs=109.48 gpuMs=5.24
+IRAVU slow stage=7 ms=97.211 gcAge=43.817 loading=0
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+COST hitch stage=7 gameMs=10.64 renderMs=36.55 gpuMs=5.30
+IRAVU slow stage=7 ms=52.832 gcAge=44.208 loading=0
+COST hitch stage=7 gameMs=39.01 renderMs=110.37 gpuMs=5.23
+IRAVU slow stage=7 ms=105.822 gcAge=44.314 loading=0
+COST hitch stage=7 gameMs=13.37 renderMs=47.86 gpuMs=4.74
+IRAVU slow stage=7 ms=59.815 gcAge=44.806 loading=0
+COST hitch stage=7 gameMs=28.49 renderMs=96.34 gpuMs=5.28
+IRAVU slow stage=7 ms=82.956 gcAge=44.889 loading=0
+COST hitch stage=7 gameMs=22.14 renderMs=33.32 gpuMs=5.49
+IRAVU slow stage=7 ms=35.128 gcAge=44.924 loading=0
+COST hitch stage=7 gameMs=8.55 renderMs=23.55 gpuMs=4.76
+IRAVU slow stage=7 ms=43.609 gcAge=45.340 loading=0
+COST hitch stage=7 gameMs=30.56 renderMs=109.99 gpuMs=5.16
+IRAVU slow stage=7 ms=109.993 gcAge=45.450 loading=0
+COST hitch stage=7 gameMs=10.24 renderMs=62.71 gpuMs=4.82
+IRAVU slow stage=7 ms=85.586 gcAge=45.960 loading=0
+COST hitch stage=7 gameMs=44.86 renderMs=114.19 gpuMs=5.23
+IRAVU slow stage=7 ms=93.059 gcAge=46.053 loading=0
+COST hitch stage=7 gameMs=14.60 renderMs=36.58 gpuMs=4.68
+IRAVU slow stage=7 ms=54.336 gcAge=46.497 loading=0
+COST hitch stage=7 gameMs=36.24 renderMs=88.26 gpuMs=5.18
+IRAVU slow stage=7 ms=68.209 gcAge=46.566 loading=0
+COST hitch stage=7 gameMs=16.22 renderMs=50.09 gpuMs=5.05
+IRAVU slow stage=7 ms=127.486 gcAge=47.118 loading=0
+IRAVU stage=8 age=108.752464 residual=0.000000
+COST stage=7 n=291 gameMs=6.510 renderMs=13.767 gpuMs=4.962 peakGpu=8.268 rigid=0
+COST hitch stage=8 gameMs=9.65 renderMs=28.97 gpuMs=4.80
+IRAVU slow stage=8 ms=61.744 gcAge=47.558 loading=0
+COST hitch stage=8 gameMs=45.19 renderMs=130.47 gpuMs=5.22
+IRAVU slow stage=8 ms=107.564 gcAge=47.665 loading=0
+COST hitch stage=8 gameMs=34.10 renderMs=45.64 gpuMs=5.74
+IRAVU slow stage=8 ms=36.510 gcAge=47.702 loading=0
+COST hitch stage=8 gameMs=12.77 renderMs=94.31 gpuMs=5.48
+IRAVU slow stage=8 ms=123.401 gcAge=48.215 loading=0
+DEADAIR PASS working pocket lighter
+COST hitch stage=8 gameMs=51.83 renderMs=85.33 gpuMs=6.13
+IRAVU slow stage=8 ms=59.367 gcAge=48.274 loading=0
+COST hitch stage=8 gameMs=11.03 renderMs=82.53 gpuMs=5.40
+IRAVU slow stage=8 ms=110.010 gcAge=48.694 loading=0
+COST hitch stage=8 gameMs=45.93 renderMs=120.23 gpuMs=5.76
+IRAVU slow stage=8 ms=95.376 gcAge=48.790 loading=0
+COST hitch stage=8 gameMs=9.24 renderMs=28.40 gpuMs=5.16
+IRAVU slow stage=8 ms=43.369 gcAge=49.113 loading=0
+COST hitch stage=8 gameMs=25.70 renderMs=119.74 gpuMs=5.72
+IRAVU slow stage=8 ms=126.331 gcAge=49.239 loading=0
+COST hitch stage=8 gameMs=48.12 renderMs=76.32 gpuMs=5.92
+IRAVU slow stage=8 ms=56.091 gcAge=49.296 loading=0
+COST hitch stage=8 gameMs=38.28 renderMs=33.80 gpuMs=6.67
+IRAVU slow stage=8 ms=34.056 gcAge=49.330 loading=0
+COST hitch stage=8 gameMs=11.31 renderMs=27.46 gpuMs=5.52
+IRAVU slow stage=8 ms=37.248 gcAge=49.620 loading=0
+COST hitch stage=8 gameMs=21.68 renderMs=158.09 gpuMs=5.92
+IRAVU slow stage=8 ms=150.285 gcAge=49.771 loading=0
+COST hitch stage=8 gameMs=8.31 renderMs=27.41 gpuMs=5.22
+IRAVU slow stage=8 ms=51.071 gcAge=50.144 loading=0
+COST hitch stage=8 gameMs=35.71 renderMs=105.23 gpuMs=5.68
+IRAVU slow stage=8 ms=103.781 gcAge=50.248 loading=0
+COST hitch stage=8 gameMs=50.32 renderMs=117.31 gpuMs=5.85
+IRAVU slow stage=8 ms=109.713 gcAge=50.358 loading=0
+COST hitch stage=8 gameMs=37.04 renderMs=53.91 gpuMs=6.04
+IRAVU slow stage=8 ms=39.712 gcAge=50.398 loading=0
+COST hitch stage=8 gameMs=14.21 renderMs=139.19 gpuMs=5.34
+IRAVU slow stage=8 ms=151.757 gcAge=50.824 loading=0
+IRAVU stage=9 age=112.232590 residual=0.000000
+COST stage=8 n=196 gameMs=7.532 renderMs=17.855 gpuMs=5.361 peakGpu=6.673 rigid=0
+COST hitch stage=9 gameMs=9.51 renderMs=73.19 gpuMs=5.45
+IRAVU slow stage=9 ms=96.336 gcAge=51.245 loading=0
+COST hitch stage=9 gameMs=35.68 renderMs=114.43 gpuMs=5.84
+IRAVU slow stage=9 ms=94.700 gcAge=51.340 loading=0
+COST hitch stage=9 gameMs=24.94 renderMs=35.63 gpuMs=6.44
+IRAVU slow stage=9 ms=34.601 gcAge=51.374 loading=0
+COST hitch stage=9 gameMs=13.67 renderMs=91.07 gpuMs=5.31
+IRAVU slow stage=9 ms=105.552 gcAge=51.780 loading=0
+COST hitch stage=9 gameMs=32.67 renderMs=61.71 gpuMs=6.04
+IRAVU slow stage=9 ms=46.799 gcAge=51.827 loading=0
+COST hitch stage=9 gameMs=10.22 renderMs=26.26 gpuMs=5.30
+IRAVU slow stage=9 ms=36.300 gcAge=52.174 loading=0
+COST hitch stage=9 gameMs=22.47 renderMs=118.24 gpuMs=5.81
+IRAVU slow stage=9 ms=125.274 gcAge=52.300 loading=0
+COST hitch stage=9 gameMs=42.97 renderMs=68.51 gpuMs=6.31
+IRAVU slow stage=9 ms=51.237 gcAge=52.351 loading=0
+COST hitch stage=9 gameMs=9.20 renderMs=36.84 gpuMs=5.72
+IRAVU slow stage=9 ms=57.021 gcAge=52.690 loading=0
+COST hitch stage=9 gameMs=31.67 renderMs=133.62 gpuMs=5.72
+IRAVU slow stage=9 ms=123.206 gcAge=52.813 loading=0
+COST hitch stage=9 gameMs=31.08 renderMs=48.41 gpuMs=5.93
+IRAVU slow stage=9 ms=40.015 gcAge=52.853 loading=0
+COST hitch stage=9 gameMs=10.35 renderMs=32.54 gpuMs=5.23
+IRAVU slow stage=9 ms=50.675 gcAge=53.197 loading=0
+COST hitch stage=9 gameMs=32.49 renderMs=152.96 gpuMs=6.03
+IRAVU slow stage=9 ms=141.226 gcAge=53.339 loading=0
+COST hitch stage=9 gameMs=8.80 renderMs=32.17 gpuMs=5.33
+IRAVU slow stage=9 ms=62.853 gcAge=53.735 loading=0
+COST hitch stage=9 gameMs=41.32 renderMs=111.01 gpuMs=5.85
+IRAVU slow stage=9 ms=89.007 gcAge=53.824 loading=0
+COST hitch stage=9 gameMs=12.78 renderMs=42.84 gpuMs=5.66
+IRAVU slow stage=9 ms=68.314 gcAge=54.248 loading=0
+COST hitch stage=9 gameMs=41.84 renderMs=98.91 gpuMs=5.75
+IRAVU slow stage=9 ms=71.212 gcAge=54.319 loading=0
+COST hitch stage=9 gameMs=13.04 renderMs=44.91 gpuMs=5.78
+IRAVU slow stage=9 ms=64.818 gcAge=54.723 loading=0
+COST hitch stage=9 gameMs=34.17 renderMs=145.93 gpuMs=5.86
+IRAVU slow stage=9 ms=127.115 gcAge=54.850 loading=0
+COST hitch stage=9 gameMs=28.34 renderMs=48.53 gpuMs=6.10
+IRAVU slow stage=9 ms=44.995 gcAge=54.895 loading=0
+COST hitch stage=9 gameMs=8.03 renderMs=25.28 gpuMs=5.33
+IRAVU slow stage=9 ms=42.022 gcAge=55.143 loading=0
+COST hitch stage=9 gameMs=27.98 renderMs=120.32 gpuMs=5.79
+IRAVU slow stage=9 ms=149.444 gcAge=55.292 loading=0
+COST hitch stage=9 gameMs=55.26 renderMs=94.63 gpuMs=6.77
+IRAVU slow stage=9 ms=51.711 gcAge=55.344 loading=0
+COST hitch stage=9 gameMs=10.10 renderMs=29.46 gpuMs=5.35
+IRAVU slow stage=9 ms=49.453 gcAge=55.632 loading=0
+COST hitch stage=9 gameMs=34.50 renderMs=106.80 gpuMs=5.96
+IRAVU slow stage=9 ms=104.381 gcAge=55.737 loading=0
+COST hitch stage=9 gameMs=53.56 renderMs=73.17 gpuMs=5.90
+IRAVU slow stage=9 ms=57.262 gcAge=55.794 loading=0
+COST hitch stage=9 gameMs=9.34 renderMs=64.53 gpuMs=5.45
+IRAVU slow stage=9 ms=83.924 gcAge=56.128 loading=0
+COST hitch stage=9 gameMs=32.06 renderMs=113.05 gpuMs=6.05
+IRAVU slow stage=9 ms=98.185 gcAge=56.226 loading=0
+COST hitch stage=9 gameMs=11.10 renderMs=43.94 gpuMs=5.58
+IRAVU slow stage=9 ms=60.158 gcAge=56.596 loading=0
+COST hitch stage=9 gameMs=30.41 renderMs=128.52 gpuMs=6.19
+IRAVU slow stage=9 ms=114.074 gcAge=56.710 loading=0
+COST hitch stage=9 gameMs=34.34 renderMs=38.65 gpuMs=6.16
+IRAVU slow stage=9 ms=36.854 gcAge=56.747 loading=0
+COST hitch stage=9 gameMs=15.97 renderMs=113.84 gpuMs=5.72
+IRAVU slow stage=9 ms=127.323 gcAge=57.136 loading=0
+COST hitch stage=9 gameMs=41.18 renderMs=62.66 gpuMs=6.01
+IRAVU slow stage=9 ms=46.726 gcAge=57.183 loading=0
+COST hitch stage=9 gameMs=8.60 renderMs=40.37 gpuMs=5.38
+IRAVU slow stage=9 ms=79.302 gcAge=57.594 loading=0
+COST hitch stage=9 gameMs=49.83 renderMs=110.54 gpuMs=6.05
+IRAVU slow stage=9 ms=80.004 gcAge=57.674 loading=0
+COST hitch stage=9 gameMs=11.56 renderMs=103.72 gpuMs=5.35
+IRAVU slow stage=9 ms=119.372 gcAge=58.124 loading=0
+COST hitch stage=9 gameMs=32.99 renderMs=73.38 gpuMs=5.97
+IRAVU slow stage=9 ms=55.977 gcAge=58.180 loading=0
+COST hitch stage=9 gameMs=11.14 renderMs=92.89 gpuMs=6.10
+IRAVU slow stage=9 ms=118.972 gcAge=58.715 loading=0
+COST hitch stage=9 gameMs=47.20 renderMs=81.41 gpuMs=6.00
+IRAVU slow stage=9 ms=54.993 gcAge=58.770 loading=0
+IRAVU stage=10 age=120.236633 residual=0.000000
+COST stage=9 n=478 gameMs=7.008 renderMs=16.748 gpuMs=5.510 peakGpu=6.769 rigid=0
+DEADAIR PASS thunder interrupts witnessed dance
+COST hitch stage=10 gameMs=8.60 renderMs=57.86 gpuMs=5.36
+IRAVU slow stage=10 ms=74.859 gcAge=59.198 loading=0
+COST hitch stage=10 gameMs=29.88 renderMs=113.57 gpuMs=5.97
+IRAVU slow stage=10 ms=102.018 gcAge=59.300 loading=0
+COST hitch stage=10 gameMs=27.91 renderMs=43.03 gpuMs=6.12
+IRAVU slow stage=10 ms=39.017 gcAge=59.339 loading=0
+COST hitch stage=10 gameMs=8.76 renderMs=58.02 gpuMs=5.33
+IRAVU slow stage=10 ms=76.906 gcAge=59.695 loading=0
+COST hitch stage=10 gameMs=33.53 renderMs=122.71 gpuMs=5.97
+IRAVU slow stage=10 ms=107.175 gcAge=59.803 loading=0
+COST hitch stage=10 gameMs=8.23 renderMs=28.03 gpuMs=6.10
+IRAVU slow stage=10 ms=37.781 gcAge=60.192 loading=0
+COST hitch stage=10 gameMs=20.33 renderMs=154.36 gpuMs=6.06
+IRAVU slow stage=10 ms=156.317 gcAge=60.348 loading=0
+COST hitch stage=10 gameMs=39.03 renderMs=54.99 gpuMs=6.92
+IRAVU slow stage=10 ms=43.306 gcAge=60.391 loading=0
+IRAVU stage=11 age=121.887505 residual=0.000000
+COST stage=10 n=110 gameMs=5.826 renderMs=14.951 gpuMs=5.626 peakGpu=7.160 rigid=0
+COST hitch stage=11 gameMs=12.79 renderMs=109.54 gpuMs=5.83
+IRAVU slow stage=11 ms=133.185 gcAge=60.840 loading=0
+COST hitch stage=11 gameMs=55.88 renderMs=80.47 gpuMs=6.07
+IRAVU slow stage=11 ms=56.729 gcAge=60.897 loading=0
+COST hitch stage=11 gameMs=37.81 renderMs=9.60 gpuMs=5.50
+IRAVU slow stage=11 ms=37.195 gcAge=0.003 loading=0
+COST hitch stage=11 gameMs=10.32 renderMs=101.92 gpuMs=5.46
+IRAVU slow stage=11 ms=122.047 gcAge=0.365 loading=0
+COST hitch stage=11 gameMs=36.79 renderMs=80.60 gpuMs=6.09
+IRAVU slow stage=11 ms=64.534 gcAge=0.430 loading=0
+COST hitch stage=11 gameMs=13.10 renderMs=63.02 gpuMs=5.76
+IRAVU slow stage=11 ms=78.848 gcAge=0.817 loading=0
+COST hitch stage=11 gameMs=33.15 renderMs=105.95 gpuMs=5.99
+IRAVU slow stage=11 ms=93.000 gcAge=0.910 loading=0
+COST hitch stage=11 gameMs=29.43 renderMs=44.64 gpuMs=6.07
+IRAVU slow stage=11 ms=39.195 gcAge=0.949 loading=0
+COST hitch stage=11 gameMs=11.64 renderMs=84.48 gpuMs=5.73
+IRAVU slow stage=11 ms=104.804 gcAge=1.361 loading=0
+COST hitch stage=11 gameMs=39.21 renderMs=99.54 gpuMs=6.08
+IRAVU slow stage=11 ms=87.630 gcAge=1.448 loading=0
+COST hitch stage=11 gameMs=12.31 renderMs=111.86 gpuMs=6.15
+IRAVU slow stage=11 ms=151.622 gcAge=1.969 loading=0
+COST hitch stage=11 gameMs=63.97 renderMs=88.19 gpuMs=6.06
+IRAVU slow stage=11 ms=46.971 gcAge=2.016 loading=0
+COST hitch stage=11 gameMs=15.49 renderMs=90.10 gpuMs=5.54
+IRAVU slow stage=11 ms=119.757 gcAge=2.525 loading=0
+COST hitch stage=11 gameMs=53.94 renderMs=67.06 gpuMs=6.82
+IRAVU slow stage=11 ms=37.184 gcAge=2.562 loading=0
+IRAVU stage=12 age=125.325516 residual=0.037984
+COST stage=11 n=221 gameMs=6.688 renderMs=14.972 gpuMs=5.576 peakGpu=7.222 rigid=0
+COST hitch stage=12 gameMs=12.28 renderMs=112.15 gpuMs=5.85
+IRAVU slow stage=12 ms=133.356 gcAge=3.102 loading=0
+COST hitch stage=12 gameMs=44.99 renderMs=57.86 gpuMs=6.25
+IRAVU slow stage=12 ms=36.579 gcAge=3.139 loading=0
+COST hitch stage=12 gameMs=9.53 renderMs=31.13 gpuMs=6.06
+IRAVU slow stage=12 ms=43.888 gcAge=3.584 loading=0
+COST hitch stage=12 gameMs=24.27 renderMs=104.34 gpuMs=5.84
+IRAVU slow stage=12 ms=119.820 gcAge=3.704 loading=0
+COST hitch stage=12 gameMs=52.97 renderMs=68.63 gpuMs=6.05
+IRAVU slow stage=12 ms=41.450 gcAge=3.745 loading=0
+COST hitch stage=12 gameMs=10.00 renderMs=88.89 gpuMs=5.50
+IRAVU slow stage=12 ms=107.416 gcAge=4.229 loading=0
+COST hitch stage=12 gameMs=35.84 renderMs=103.54 gpuMs=6.47
+IRAVU slow stage=12 ms=88.164 gcAge=4.317 loading=0
+COST hitch stage=12 gameMs=12.47 renderMs=32.70 gpuMs=5.46
+IRAVU slow stage=12 ms=35.190 gcAge=4.716 loading=0
+COST hitch stage=12 gameMs=16.10 renderMs=122.80 gpuMs=5.80
+IRAVU slow stage=12 ms=122.246 gcAge=4.838 loading=0
+COST hitch stage=12 gameMs=25.57 renderMs=38.94 gpuMs=5.94
+IRAVU slow stage=12 ms=36.074 gcAge=4.874 loading=0
+DEADAIR PASS death and lasting damage
+COST hitch stage=12 gameMs=9.63 renderMs=29.86 gpuMs=5.37
+IRAVU slow stage=12 ms=37.257 gcAge=5.249 loading=0
+COST hitch stage=12 gameMs=18.12 renderMs=114.05 gpuMs=5.92
+IRAVU slow stage=12 ms=117.006 gcAge=5.366 loading=0
+COST hitch stage=12 gameMs=8.91 renderMs=26.46 gpuMs=5.48
+IRAVU slow stage=12 ms=49.278 gcAge=5.828 loading=0
+COST hitch stage=12 gameMs=34.07 renderMs=101.11 gpuMs=5.94
+IRAVU slow stage=12 ms=89.044 gcAge=5.917 loading=0
+COST hitch stage=12 gameMs=30.48 renderMs=42.32 gpuMs=5.99
+IRAVU slow stage=12 ms=33.353 gcAge=5.951 loading=0
+COST hitch stage=12 gameMs=11.08 renderMs=34.07 gpuMs=5.41
+IRAVU slow stage=12 ms=41.478 gcAge=6.357 loading=0
+COST hitch stage=12 gameMs=20.50 renderMs=95.43 gpuMs=6.22
+IRAVU slow stage=12 ms=92.761 gcAge=6.450 loading=0
+COST hitch stage=12 gameMs=28.63 renderMs=37.43 gpuMs=6.82
+IRAVU slow stage=12 ms=35.319 gcAge=6.485 loading=0
+COST hitch stage=12 gameMs=10.93 renderMs=81.57 gpuMs=5.24
+IRAVU slow stage=12 ms=111.876 gcAge=6.952 loading=0
+COST hitch stage=12 gameMs=47.31 renderMs=102.22 gpuMs=6.06
+IRAVU slow stage=12 ms=72.856 gcAge=7.025 loading=0
+COST hitch stage=12 gameMs=10.47 renderMs=50.18 gpuMs=5.40
+IRAVU slow stage=12 ms=68.118 gcAge=7.454 loading=0
+COST hitch stage=12 gameMs=29.98 renderMs=109.58 gpuMs=6.02
+IRAVU slow stage=12 ms=94.738 gcAge=7.549 loading=0
+COST hitch stage=12 gameMs=11.78 renderMs=26.22 gpuMs=5.60
+IRAVU slow stage=12 ms=53.290 gcAge=7.948 loading=0
+COST hitch stage=12 gameMs=43.29 renderMs=107.70 gpuMs=5.98
+IRAVU slow stage=12 ms=103.728 gcAge=8.051 loading=0
+COST hitch stage=12 gameMs=45.40 renderMs=56.51 gpuMs=6.20
+IRAVU slow stage=12 ms=34.015 gcAge=8.085 loading=0
+COST hitch stage=12 gameMs=11.23 renderMs=62.88 gpuMs=5.30
+IRAVU slow stage=12 ms=118.449 gcAge=8.536 loading=0
+COST hitch stage=12 gameMs=70.09 renderMs=120.26 gpuMs=6.24
+IRAVU slow stage=12 ms=65.654 gcAge=8.602 loading=0
+COST hitch stage=12 gameMs=13.61 renderMs=58.50 gpuMs=5.39
+IRAVU slow stage=12 ms=75.722 gcAge=8.982 loading=0
+COST hitch stage=12 gameMs=32.92 renderMs=97.19 gpuMs=5.96
+IRAVU slow stage=12 ms=78.956 gcAge=9.061 loading=0
+COST hitch stage=12 gameMs=13.51 renderMs=119.54 gpuMs=5.91
+IRAVU slow stage=12 ms=137.572 gcAge=9.617 loading=0
+COST hitch stage=12 gameMs=43.91 renderMs=61.06 gpuMs=6.05
+IRAVU slow stage=12 ms=42.493 gcAge=9.660 loading=0
+COST hitch stage=12 gameMs=14.38 renderMs=100.34 gpuMs=5.86
+IRAVU slow stage=12 ms=109.453 gcAge=10.174 loading=0
+COST hitch stage=12 gameMs=10.49 renderMs=28.51 gpuMs=5.24
+IRAVU slow stage=12 ms=40.569 gcAge=10.706 loading=0
+COST hitch stage=12 gameMs=24.92 renderMs=95.89 gpuMs=5.73
+IRAVU slow stage=12 ms=85.832 gcAge=10.792 loading=0
+DEADAIR PASS walk leg 61 X=650.123 Y=244.355 Z=90.000
+COST hitch stage=12 gameMs=27.40 renderMs=35.68 gpuMs=5.89
+IRAVU slow stage=12 ms=39.041 gcAge=10.831 loading=0
+COST hitch stage=12 gameMs=10.80 renderMs=52.37 gpuMs=5.39
+IRAVU slow stage=12 ms=79.877 gcAge=11.321 loading=0
+COST hitch stage=12 gameMs=41.04 renderMs=120.65 gpuMs=5.71
+IRAVU slow stage=12 ms=101.269 gcAge=11.422 loading=0
+COST hitch stage=12 gameMs=11.48 renderMs=26.84 gpuMs=5.25
+IRAVU slow stage=12 ms=42.543 gcAge=11.844 loading=0
+COST hitch stage=12 gameMs=28.43 renderMs=110.16 gpuMs=5.61
+IRAVU slow stage=12 ms=107.460 gcAge=11.952 loading=0
+DEADAIR PASS walk leg 62 X=469.980 Y=244.026 Z=90.000
+COST hitch stage=12 gameMs=10.80 renderMs=61.24 gpuMs=5.19
+IRAVU slow stage=12 ms=79.375 gcAge=12.421 loading=0
+COST hitch stage=12 gameMs=32.78 renderMs=79.56 gpuMs=5.84
+IRAVU slow stage=12 ms=62.765 gcAge=12.484 loading=0
+COST hitch stage=12 gameMs=10.44 renderMs=34.68 gpuMs=5.08
+IRAVU slow stage=12 ms=36.795 gcAge=13.018 loading=0
+COST hitch stage=12 gameMs=15.78 renderMs=66.64 gpuMs=5.10
+IRAVU slow stage=12 ms=72.649 gcAge=13.090 loading=0
+COST hitch stage=12 gameMs=24.02 renderMs=42.47 gpuMs=5.48
+IRAVU slow stage=12 ms=34.712 gcAge=13.125 loading=0
+DEADAIR PASS walk leg 63 X=218.501 Y=235.465 Z=90.000
+COST hitch stage=12 gameMs=12.21 renderMs=39.93 gpuMs=5.19
+IRAVU slow stage=12 ms=45.476 gcAge=13.764 loading=0
+COST hitch stage=12 gameMs=19.69 renderMs=96.19 gpuMs=5.71
+IRAVU slow stage=12 ms=92.802 gcAge=13.857 loading=0
+COST hitch stage=12 gameMs=12.41 renderMs=27.99 gpuMs=6.03
+IRAVU slow stage=12 ms=33.086 gcAge=13.921 loading=0
+DEADAIR PASS walk leg 64 X=160.579 Y=332.297 Z=90.000
+COST hitch stage=12 gameMs=13.22 renderMs=35.00 gpuMs=5.11
+IRAVU slow stage=12 ms=36.255 gcAge=14.578 loading=0
+COST hitch stage=12 gameMs=17.21 renderMs=36.94 gpuMs=5.47
+IRAVU slow stage=12 ms=34.158 gcAge=14.612 loading=0
+DEADAIR PASS walk leg 65 X=207.574 Y=309.126 Z=90.000
+DEADAIR PASS walk leg 66 X=161.787 Y=236.731 Z=90.000
+DEADAIR PASS walk leg 67 X=130.080 Y=137.740 Z=90.000
+IRAVU stage=13 age=139.420090 residual=0.000000
+COST stage=12 n=1020 gameMs=6.283 renderMs=13.905 gpuMs=5.382 peakGpu=7.337 rigid=0
+DEADAIR PASS continuous traversal through both locks
+CAST updates=10680 poses=42683 poseUs=187.21 behaviourUs=17.12 gpuMeanMs=0.000 contacts=0
+IRAVU workUs=132.15 peakOneShots=5
+IRAVU ritual n=2229 fps=63.28 low1=8.45 median=10.47 p95=35.13 p99=106.57 worst=139.83
+IRAVU death n=957 fps=63.55 low1=7.31 median=9.12 p95=51.71 p99=123.21 worst=156.32
+IRAVU route n=10678 fps=73.81 low1=9.20 median=10.20 p95=26.27 p99=79.38 worst=156.32
+DEADAIR END errors=0 seated=1
+[2026.12.18-17.10.10:183][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.18-17.10.10:183][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+PASS lines 49   samples over 33 ms 267   GC within 50 ms 2   loading 0   audio underrun lines 2   system VRAM peak MiB unsampled
+[2026.12.18-17.11.19:175][ 71]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1
+[2026.12.18-17.12.10:193][247]LogAudioMixer: Display: Audio Buffer Underrun (starvation) detected. InstanceID=1

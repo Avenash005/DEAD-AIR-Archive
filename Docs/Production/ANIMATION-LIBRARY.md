@@ -35,3 +35,7 @@ NightMotion.cpp layers movement onto the shared 20-bone male cast. Mani, Ravi an
 ## Phase 2E | Osai
 
 Comfort.cpp layers Selva's shoulder check, crouch, shaking, arm guard and relaxation and Mani's listening turns and forward lean onto the existing joint controls. The chair follows a timed path. EchoEffects.cpp controls the toss, fall, cloth movement, hinge, apparition tilt and approach. The latter is a rigid supernatural glide. Human review is required for hand contact, foot sliding, doorway clearance and camera crossings.
+
+## Phase 2F | Minsaram
+
+LineMotion.cpp reuses the wrist rig for a two-hand note lift and return, left-hand receiver hold, empty right palm, drawer reach and flower seating. The receiver interpolates from the original phone transform to a camera-relative listening pose and back. The flex is a straight scaled mesh. Mani turns toward sounds, glances back and leans into the discovery. Selva's live shoulder tremor gives way to a still pose with closed eyes after the observation gate. These are procedural joint and prop transforms. Review finger contact, motion near walls, extreme FOV, lighter continuity and doorway crossings in a foreground session.
