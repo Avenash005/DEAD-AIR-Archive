@@ -17,7 +17,8 @@ $options=@($map,'-ini:Engine:[/Script/WindowsTargetPlatform.WindowsTargetSetting
 if ($FullFilm) {
     if ($Mode -ne 'Walk' -or (Get-PSDrive D).Free -lt 25GB) {throw 'Need 10 GiB over reserve for full walk capture'}
     $log=Join-Path $work 'FullWalk.log'
-    $options=$options[0..($options.Count-2)]+@("-abslog=""$log""",'-FullFilm','-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0')
+    $null=New-Item -ItemType Directory -Force -Path "$work\Film\Saved\Phase2H\Shots"
+    $options=$options[0..($options.Count-2)]+@("-abslog=""$log""",'-FullFilm',('-UserDir="{0}\Film"' -f $work),'-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0')
 }
 if ($Mode -eq 'Probe') { $options+='-benchmark','-fps=24' }
 if ($Mode -eq 'Test') {

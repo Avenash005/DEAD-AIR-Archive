@@ -39,7 +39,7 @@ def read(name):
     return log
 def film(full=False):
     log=read('FullWalk' if full else 'StandaloneTake')
-    base=stage
+    base=work/'Film/Saved' if full else stage
     label='FullStory' if full else 'Standalone'
     frames=re.findall(r'OSAI frame=(\d+) t=([\d.]+)',log)
     times=[float(t) for _,t in frames]

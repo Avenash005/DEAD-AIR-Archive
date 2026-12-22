@@ -142,9 +142,14 @@ bool UHomeOpening::VerifyEnding(float Dt)
         if (T>2.45 && !F.Lit) Strike();
         break;
     case BeatType::Reveal:
-        if (!Probe || T>1.2) Aim({670,275,142});
-        if (Probe && T>1.4 && T<2.36) Aim({670,275,190});
-        if (T>2.02 && T<2.39) Shot("22a-Face");
+        // Hold the familiar shirt and face first. Look down far enough to see the empty floor.
+        if (Probe || D->RunMode=="Take")
+        {
+            if (!Probe || T>1.2) Aim({670,275,T<2.9?182.:48.});
+            if (T>2.02 && T<2.39) Shot("22a-Face");
+            if (T>3.66) Shot("22b-Floor");
+        }
+        else Aim({670,275,142});
         if (T>2.6)
         {
             Shot("22-Arun");
@@ -159,7 +164,14 @@ bool UHomeOpening::VerifyEnding(float Dt)
             if (T<.22) Pawn->SetActorLocation({154,344,90});
             if (T<2.4) {Aim(Props["Portrait"]->GetActorLocation());if (T>1.8) Shot("23-Four");break;}
         }
-        if (T>1) {Go({336,244,90});Aim({386,190,49});}
+        if (D->RunMode=="Take" && T<=1.35) Aim({670,275,173});
+        else if (D->RunMode=="Take" && P.X>562)
+        {
+            // Pass along the bedroom side of the passage, clear of Arun's hand.
+            Go(P.X>758?FVector(735,207,90):FVector(537,213,90));
+            Aim({522,234,131});
+        }
+        else if (T>1) {Go({336,244,90});Aim({386,190,49});}
         break;
     case BeatType::Rattle:
         Aim({386,190,90});
@@ -190,6 +202,7 @@ bool UHomeOpening::VerifyEnding(float Dt)
         if (F.Lit && Ritual->Flick<.32f) Shot("29-Strike");
         break;
     case BeatType::Encounter:
+        if (T>.11) Shot("29a-Lit");
         if (T>.56) {Shot("30-Figure");Test(Scene.Figures[0]->IsVisible() && F.Lit,TEXT("single encounter after relight"));}
         if (T>2.79) Shot("31-Breath");
         break;

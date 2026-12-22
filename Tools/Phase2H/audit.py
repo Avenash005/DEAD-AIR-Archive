@@ -44,9 +44,12 @@ def assets():
     h=digest(exe)
     check(h==digest(root/'Binaries/Win64/Main01.exe'),'Matching staged executable SHA256 '+h)
     check(len(re.findall(r'^    \{"', (root/'Source/Main01/Horror.cpp').read_text(),re.M))==16,'Sixteen existing director rules')
-    for key in ('Fifty','KitchenTool','TV','Exit','Lighter','Portrait','News','Meal','Face','Flame'):
-        code=''.join(p.read_text(encoding='utf-8-sig') for p in (root/'Source/Main01').glob('*.cpp'))
-        check('"'+key in code, 'Source binding '+key)
+    dependencies=(work/'Dependencies.txt').read_text()
+    check('Line project packages 314, direct engine dependencies 1, missing 0' in dependencies,dependencies.splitlines()[0])
+    (out/'Dependencies.txt').write_text(dependencies)
+    check('DEADAIR PASS existing window and facade kit bound' in (work/'StandaloneWalk.log').read_text(errors='replace'),'Window, existing architectural materials and runtime components resolved')
+    mixer=(out/'Mixer.txt').read_text()
+    check(mixer.count('digital zero')>=3, 'Digital silence sampled during two blackouts and credits')
 
 def route():
     for name in ['IncomingWalk','StandaloneWalk','FullWalk']:
@@ -66,7 +69,7 @@ def route():
             check('DEADAIR PASS '+event in log,name+' '+event)
     for prefix in ('Standalone','FullStory'):
         check('decode passed' in (out/(prefix+'Capture.txt')).read_text(),prefix+' decoded')
-    check(len(list(out.glob('*.jpg')))>=23,'Ending stills present')
+    check(len(list(out.glob('*.jpg')))>=27,'Ending stills present')
     settings=read('StandaloneTest')
     for label in ('1080p','gain adjustment','ambience adjustment','subtitle toggle','picture save and reload with existing controls','reduced flashes'):
         check('DEADAIR PASS '+label in settings,'Settings '+label)
