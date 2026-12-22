@@ -43,3 +43,7 @@ LineMotion.cpp reuses the wrist rig for a two-hand note lift and return, left-ha
 ## Phase 2G | Arun at the door
 
 [Arun at the door](AWAKENING-CHOREOGRAPHY.md) uses the Phase 2D bind hierarchy. FFriends lowers Karthik's hands and raises them to brace. WakeMotion.cpp controls Mani's relief, recognition, guard and collapse, Arun's suspended posture, isolated head turn, interrupted gait, floor reach, wrist-driven prop, rush and recovery. The TV shares Strain with the actual event. Check wrist correction and knee contact by eye. These are code-authored poses on the existing editable rigs.
+
+## Phase 2H | Final blackout
+
+The player controls the cautious approach. WakeMotion.cpp uses Arun's recovered posture and a separate motionless elevated pose with lowered head and arms. Friends.cpp and Disturbance.cpp resume the original lighter hand, strike and flame, with a short lateral gust. Ending.cpp sequences three dishes and the outward door arc. Aftermath.cpp poses the figure around the torso, animates three neighbours as whole bodies, uses Karthik's original rig on the ground and drives a first-person window crossing plus a separate reduced-motion cut. The departure reuses the close figure. Body lean and foot sliding still need review. See [source and blocking](BLACK-ENTITY-DESIGN.md).

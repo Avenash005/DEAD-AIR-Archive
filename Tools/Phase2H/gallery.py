@@ -12,7 +12,7 @@ files=sorted(folder.glob('*.jpg'))
 assert len(files)==sum(len(labels) for _,labels in groups)
 html="""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEAD AIR ? Phase 2H screenings</title>
+<title>DEAD AIR | Phase 2H screenings</title>
 <style>
 :root{color-scheme:dark;background:#090e10;color:#efe4cc;font:16px/1.55 system-ui}
 body{margin:4vw auto 6em;width:min(1160px,92vw)}

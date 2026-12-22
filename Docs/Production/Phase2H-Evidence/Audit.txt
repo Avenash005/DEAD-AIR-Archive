@@ -1,0 +1,230 @@
+All tracked content and prior rig and Line sources unchanged
+12 maps present beyond pointer size
+Earlier author log reports 314 hard references checked in the same Line map
+ArtSource/Phase2H/Neighbours.blend present
+ArtSource/Phase2D/Friends.blend present
+Content/Line/L_Minsaram.umap present
+Content/Line/Meshes/SM_KitchenTool.uasset present
+Main01-Windows.pak present
+Main01-Windows.ucas present
+Main01-Windows.utoc present
+Matching staged executable SHA256 18737d0f91f771d4f4f356c316945d08351c5a7adad0a9e1ccd358f47e1def03
+Sixteen existing director rules
+Line project packages 314, direct engine dependencies 1, missing 0
+Window, existing architectural materials and runtime components resolved
+Digital silence sampled during two blackouts and credits
+IncomingWalk ordered LINE beat
+IncomingWalk ordered WAKE beat
+IncomingWalk ordered IRAVU stage
+IncomingWalk continuous arrival to dinner
+IncomingWalk single note pocketed
+IncomingWalk exact four second story interval
+IncomingWalk death and lasting damage
+IncomingWalk optional events selected in live traversal
+IncomingWalk prior call and repair
+IncomingWalk personal payment before pocket check
+IncomingWalk empty pocket revealed
+IncomingWalk disconnect and silence
+IncomingWalk discovery precedes power with two marks
+IncomingWalk lights fan hum radio and fitted flower
+IncomingWalk released tool and confused Arun
+IncomingWalk   paired hitches 42   PSO miss lines 51
+  stage 33 GT 28.11 RT 46.67 GPU 5.31 wall 129.753 ms GC age 12.652 s async 0
+  stage 0 GT 2.03 RT 13.28 GPU 8.04 wall 109.421 ms GC age 0.745 s async 0
+  stage 34 GT 39.64 RT 122.45 GPU 5.38 wall 97.517 ms GC age 16.292 s async 0
+  stage 31 GT 10.58 RT 87.86 GPU 5.33 wall 91.189 ms GC age 29.323 s async 0
+  stage 34 GT 18.90 RT 36.94 GPU 5.83 wall 59.939 ms GC age 16.195 s async 0
+  stage 34 GT 11.87 RT 49.41 GPU 5.32 wall 59.019 ms GC age 28.738 s async 0
+  opening n=7760 mean GT RT GPU ms 2.390 9.275 8.396
+  first death n=1760 mean GT RT GPU ms 2.549 7.420 5.423
+  prediction n=601 mean GT RT GPU ms 3.166 11.163 8.604
+  hinge n=469 mean GT RT GPU ms 3.032 10.671 8.713
+  levitation n=591 mean GT RT GPU ms 3.015 10.158 8.279
+  walk n=1254 mean GT RT GPU ms 3.050 10.368 8.359
+  pickup n=303 mean GT RT GPU ms 3.275 10.552 8.025
+  displacement n=114 mean GT RT GPU ms 3.218 10.173 7.252
+  struggle n=524 mean GT RT GPU ms 3.075 9.542 6.696
+  black n=428 mean GT RT GPU ms 2.835 7.721 4.412
+  reset n=264 mean GT RT GPU ms 2.882 9.853 7.757
+  3 audio underrun lines
+StandaloneWalk ordered LINE beat
+StandaloneWalk ordered WAKE beat
+StandaloneWalk ordered IRAVU stage
+StandaloneWalk continuous arrival to dinner
+StandaloneWalk single note pocketed
+StandaloneWalk exact four second story interval
+StandaloneWalk death and lasting damage
+StandaloneWalk optional events selected in live traversal
+StandaloneWalk prior call and repair
+StandaloneWalk personal payment before pocket check
+StandaloneWalk empty pocket revealed
+StandaloneWalk disconnect and silence
+StandaloneWalk discovery precedes power with two marks
+StandaloneWalk lights fan hum radio and fitted flower
+StandaloneWalk released tool and confused Arun
+StandaloneWalk   paired hitches 19   PSO miss lines 52
+  stage 40 GT 5.30 RT 239.48 GPU 8.09 wall 238.598 ms GC age 7.706 s async 0
+  stage 0 GT 2.33 RT 25.57 GPU 8.09 wall 160.788 ms GC age 0.536 s async 0
+  stage 40 GT 21.84 RT 84.69 GPU 8.78 wall 80.913 ms GC age 8.460 s async 0
+  stage 22 GT 16.27 RT 62.59 GPU 5.29 wall 63.948 ms GC age 12.685 s async 0
+  stage 40 GT 7.53 RT 45.76 GPU 9.96 wall 57.062 ms GC age 8.379 s async 0
+  stage 43 GT 11.89 RT 50.61 GPU 8.94 wall 53.511 ms GC age 32.364 s async 0
+  opening n=8052 mean GT RT GPU ms 2.143 8.929 8.222
+  first death n=1682 mean GT RT GPU ms 2.691 7.767 5.373
+  prediction n=638 mean GT RT GPU ms 2.717 10.522 8.428
+  hinge n=528 mean GT RT GPU ms 2.727 9.478 8.487
+  levitation n=607 mean GT RT GPU ms 2.941 9.882 8.014
+  walk n=1338 mean GT RT GPU ms 2.871 9.717 8.111
+  pickup n=349 mean GT RT GPU ms 2.713 9.142 7.794
+  displacement n=127 mean GT RT GPU ms 2.948 9.097 7.149
+  struggle n=595 mean GT RT GPU ms 2.796 8.405 6.476
+  black n=470 mean GT RT GPU ms 2.650 7.033 4.313
+  reset n=281 mean GT RT GPU ms 2.855 9.276 7.637
+  blackout n=365 mean GT RT GPU ms 2.654 7.228 4.207
+  discovery n=1242 mean GT RT GPU ms 2.672 7.893 4.771
+  dishes n=546 mean GT RT GPU ms 2.507 7.524 4.857
+  door n=693 mean GT RT GPU ms 2.584 7.536 5.001
+  figure n=424 mean GT RT GPU ms 2.530 7.639 4.670
+  flight n=362 mean GT RT GPU ms 2.203 6.780 5.491
+  residents n=1257 mean GT RT GPU ms 2.575 7.639 5.504
+  balcony n=1285 mean GT RT GPU ms 2.423 7.319 5.200
+  0 audio underrun lines
+FullWalk ordered LINE beat
+FullWalk ordered WAKE beat
+FullWalk ordered IRAVU stage
+FullWalk continuous arrival to dinner
+FullWalk single note pocketed
+FullWalk exact four second story interval
+FullWalk death and lasting damage
+FullWalk optional events selected in live traversal
+FullWalk prior call and repair
+FullWalk personal payment before pocket check
+FullWalk empty pocket revealed
+FullWalk disconnect and silence
+FullWalk discovery precedes power with two marks
+FullWalk lights fan hum radio and fitted flower
+FullWalk released tool and confused Arun
+StandaloneWalk 75 percent preset at start
+StandaloneWalk clean asset load and assertions
+StandaloneWalk all ending transitions once in order, fourth mark after blackout
+StandaloneWalk early strike blocked
+StandaloneWalk suspended Arun four marks
+StandaloneWalk only the landing
+StandaloneWalk silence and entrance sealed
+StandaloneWalk flame extinguished
+StandaloneWalk forced through living room window
+StandaloneWalk figure returns inside
+StandaloneWalk completed credits saved
+StandaloneWalk main menu returned
+StandaloneWalk new game on landing
+StandaloneTake 75 percent preset at start
+StandaloneTake clean asset load and assertions
+StandaloneTake all ending transitions once in order, fourth mark after blackout
+StandaloneTake early strike blocked
+StandaloneTake suspended Arun four marks
+StandaloneTake only the landing
+StandaloneTake silence and entrance sealed
+StandaloneTake flame extinguished
+StandaloneTake forced through living room window
+StandaloneTake figure returns inside
+StandaloneTake completed credits saved
+StandaloneTake main menu returned
+StandaloneTake new game on landing
+StandaloneProbe 75 percent preset at start
+StandaloneProbe clean asset load and assertions
+StandaloneProbe all ending transitions once in order, fourth mark after blackout
+StandaloneProbe early strike blocked
+StandaloneProbe suspended Arun four marks
+StandaloneProbe only the landing
+StandaloneProbe silence and entrance sealed
+StandaloneProbe flame extinguished
+StandaloneProbe forced through living room window
+StandaloneProbe figure returns inside
+StandaloneProbe completed credits saved
+StandaloneProbe main menu returned
+StandaloneProbe new game on landing
+FullWalk 75 percent preset at start
+FullWalk clean asset load and assertions
+FullWalk all ending transitions once in order, fourth mark after blackout
+FullWalk early strike blocked
+FullWalk suspended Arun four marks
+FullWalk only the landing
+FullWalk silence and entrance sealed
+FullWalk flame extinguished
+FullWalk forced through living room window
+FullWalk figure returns inside
+FullWalk completed credits saved
+FullWalk main menu returned
+FullWalk new game on landing
+StandaloneTest 75 percent preset at start
+StandaloneTest clean asset load and assertions
+StandaloneTest all ending transitions once in order, fourth mark after blackout
+StandaloneTest early strike blocked
+StandaloneTest suspended Arun four marks
+StandaloneTest only the landing
+StandaloneTest silence and entrance sealed
+StandaloneTest flame extinguished
+StandaloneTest forced through living room window
+StandaloneTest figure returns inside
+StandaloneTest completed credits saved
+StandaloneTest main menu returned
+StandaloneTest new game on landing
+Standalone decoded
+FullStory decoded
+Ending stills present
+Settings 1080p
+Settings gain adjustment
+Settings ambience adjustment
+Settings subtitle toggle
+Settings picture save and reload with existing controls
+Settings reduced flashes
+Director audio and interruption controls
+Three seeded director traces
+StandaloneRecover 4 passing checks
+StandaloneRecall90 2 passing checks
+StandaloneRecall5 11 passing checks
+StandaloneRecall6 11 passing checks
+StandaloneRecall7 11 passing checks
+StandaloneRecall91 5 passing checks
+StandaloneRecall14 11 passing checks
+StandaloneRecall100 3 passing checks
+StandaloneRecall101 3 passing checks
+StandaloneRecall102 3 passing checks
+StandaloneRecall103 3 passing checks
+StandaloneRecall104 3 passing checks
+StandaloneRecall105 3 passing checks
+StandaloneRecall106 3 passing checks
+StandaloneRecall107 3 passing checks
+StandaloneRecall108 3 passing checks
+StandaloneRecall109 3 passing checks
+StandaloneRecall110 3 passing checks
+StandaloneRecall111 3 passing checks
+StandaloneRecall112 5 passing checks
+Continued from mid-throw through power reset
+StandaloneRecall113 3 passing checks
+StandaloneRecall114 3 passing checks
+StandaloneRecall115 4 passing checks
+StandaloneRecall116 4 passing checks
+StandaloneRecall117 4 passing checks
+StandaloneRecall118 4 passing checks
+StandaloneRecall201 4 passing checks
+StandaloneRecall202 4 passing checks
+StandaloneRecall203 4 passing checks
+StandaloneRecall204 4 passing checks
+StandaloneRecall205 4 passing checks
+StandaloneRecall206 4 passing checks
+StandaloneRecall207 4 passing checks
+StandaloneRecall208 4 passing checks
+StandaloneRecall209 4 passing checks
+StandaloneRecall210 4 passing checks
+StandaloneRecall211 4 passing checks
+StandaloneRecall212 4 passing checks
+StandaloneRecall213 4 passing checks
+StandaloneRecall214 4 passing checks
+StandaloneRecall215 4 passing checks
+StandaloneRecall216 4 passing checks
+StandaloneRecall217 4 passing checks
+Cast 58 passing legacy checks
+Iravu 49 passing legacy checks
+Osai 59 passing legacy checks
+Line 86 passing legacy checks

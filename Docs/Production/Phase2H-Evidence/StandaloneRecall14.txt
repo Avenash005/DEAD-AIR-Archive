@@ -1,0 +1,25 @@
+EVENING preset=0 requestedPercentage=75
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=103860
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=109340
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95636
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95676
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=94172
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=44408
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=-1106042778 stage=8 barks=1 settled=2
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS single note setup restored
+DEADAIR PASS beat and pocket state restored
+DEADAIR PASS offscreen transition and part ownership restored
+DEADAIR PASS receiver reconstructed
+DEADAIR PASS director history and chair restored
+DEADAIR PASS both doors stay locked
+DEADAIR PASS CRT headline and first death damage persist
+DEADAIR PASS chair persists
+DEADAIR PASS kitchen tool stays scenery
+DEADAIR PASS only expected faces crossed
+DEADAIR PASS lighter and circuit agree
+DEADAIR END errors=0 line=14
+[2026.12.22-19.27.33:576][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.22-19.27.33:576][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  3
+PASS lines 11   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 0   system VRAM peak MiB unsampled

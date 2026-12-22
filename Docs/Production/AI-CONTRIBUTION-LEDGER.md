@@ -31,3 +31,7 @@ The author supplied the event order, dialogue, restrictions and a partially impl
 ## Phase 2G | Arun at the door
 
 Codex recovered the incoming 2F workspace and implemented the Wake route, Tanglish caption timing, rig curves, prop and light cues, CRT capture, saves, Development checks, evidence tools and documentation. The story came from the user. No runtime AI, recorded voice or purchase. Human direction, language review, foreground input and final mix approval remain open. See the [report](PHASE-2G-REPORT.md).
+
+## Phase 2H | Final blackout
+
+The author supplied the canonical ending, gameplay constraints and production brief. OpenAI Codex wrote the FinalAir controller, blocking, close and exterior geometry generator, caption variation, sound timing, HUD, save integration, QA, recording tools and production notes. Blender 5.3 generated editable geometry. Unreal Engine 5.9 rendered the game. FFmpeg encoded the viewport and mixer output. No runtime inference, voice generation, paid service or publishing. Human review of pacing, Tamil, speech, visual comfort and final credits is pending.

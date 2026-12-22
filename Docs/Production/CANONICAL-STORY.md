@@ -15,3 +15,11 @@ The friends are Karthik, Mani, Ravi, Selva and Arun, five young adult Indian men
 11. Black. Rain returns slowly. Residents surround the protagonist below. Look up to the figure watching at the apartment. It turns and disappears inside. Static. DEAD AIR.
 
 Never explain the curse or the relationship between entities.
+
+## Phase 2H | Final blackout
+
+In chapter 9 Arun's final change remains unseen. His face joins Mani, Ravi and Selva under a fourth red cross. Karthik alone is unmarked. The knife remains on the floor. Nobody explains the warning, the missing fifty or the earlier call.
+
+In chapter 10 dishes rise and fall before light spills in through the open front door. It closes on approach. The next flame shows the dark figure leaning toward it. A breath puts it out. A force throws Karthik through the living-room window. The earlier impact beside the hallway window left him inside.
+
+In chapter 11 Karthik lies motionless in the rain. Residents gather below. The figure turns back into the apartment. The empty balcony gives way to television interference, DEAD AIR and credits. There is no further scene.

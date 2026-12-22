@@ -131,3 +131,15 @@ The existing Mani_line_power__25 starts at Power +0.25. Keep its relieved delive
 | Mani_whisper | Mani | Shit, man... | Shit, man... | Whisper +0.35, 2.45 s | Almost under breath, arms still | AirCatch |
 | Arun_where | Arun | Dei... enna aachu da? | Hey... what happened? | Question +0, 3 s | Disoriented, scan the hall | Chink and Inlay precede line |
 | Arun_what | Arun | Enna nadandhuchu? | What happened here? | Question +3.34, 3.45 s | Ask again, empty hand lowered | RadioAir, Carrier |
+
+## Phase 2H | Final blackout
+
+FinalAir replaces the first recovery cue for this route only. The actor takes remain unrecorded. Review the Tanglish with a Chennai speaker. Use the English subtitle toggle for translations.
+
+| ID | Actor | Spoken | English | Start and duration | Direction |
+|---|---|---|---|---|---|
+| Arun_where_H | Arun | Dei Karthik... enna aachu da? | Hey... what happened? | Question +0, 3 s | Search Karthik's face, unsteady |
+| Arun_what | Arun | Enna nadandhuchu? | What happened here? | Question +3.34, 3.45 s | Lower the empty hand |
+| Neighbours_H | Residents | Indistinct background voices | No intelligible words | Street +3.1 | Quiet concern, current Susurrus placeholder |
+
+Karthik's breath and the air at the flame have no words. There is no narration or concluding speech.

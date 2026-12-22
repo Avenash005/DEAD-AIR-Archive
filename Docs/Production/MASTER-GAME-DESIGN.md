@@ -17,3 +17,7 @@ Minsaram extends the evening to temporary power restoration. A casual exchange a
 Let the apartment feel occupied again. Mani's relief lasts long enough for the player to move about. The television shows two familiar people in the passage while one is still next to Karthik and the other is asleep. Mani calls Karthik to the set. A hinge, the landing and spaced footsteps lead attention from the bedroom to the kitchen.
 
 Reserve first-person displacement for the sudden rush. Let the returning fan and music play against Mani's stillness. End with Arun's empty hand and confused question. Keep the paper, photograph and entrance available for quiet inspection. See [the blocking](AWAKENING-CHOREOGRAPHY.md).
+
+## Phase 2H | Final blackout
+
+Let the player take time to read Arun's expression. The same light that reveals his stillness must later reveal the shape approaching Karthik. The front door should draw attention through ordinary corridor light and a hinge sound. After the slam, leave a long quiet gap. End the first-person experience at the living-room window. The residents' gaze takes us back to the balcony. Hold on its emptiness before the receiver title. See [ending choreography](ENDING-CHOREOGRAPHY.md).

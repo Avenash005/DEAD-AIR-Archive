@@ -9,7 +9,7 @@
 | 2E | Seed replay, companion behaviour, safe disturbances |
 | 2F | [Minsaram investigation](INVESTIGATION-DESIGN.md) through restored power. Voice, human play and performance review pending |
 | 2G | [Arun at the door](PHASE-2G-REPORT.md) through the dropped knife and question. Human review pending |
-| 2H | Blackouts, forced exit and aftermath |
+| 2H | [Canonical ending](PHASE-2H-REPORT.md) through credits and menu. Human review pending |
 | 3 | Complete 30–40 minute route and recovery matrix |
 | 4 | Consented performances, audio mix and animation review |
 | 5 | Accessibility, optimization, standalone Windows build and external testing |

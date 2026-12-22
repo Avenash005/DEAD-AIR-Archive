@@ -52,3 +52,7 @@ The Line map inherits the Echo tag and all 16 rules. While the office decision i
 ## Phase 2G | Arun at the door
 
 Office plus Power keeps FLineStory::Free false. FHorror advances its clock and follow route, settles active movement and returns before optional selection. History, cooldowns and seed stay serialized. Signal through Question suppress thunder and ordinary footsteps. Authored sounds use the three existing channels and Scares gain. Reduced flashes suppress CRT cuts and struggle flicker, shorten visible displacement and slow the light return. The opaque blackout still occurs.
+
+## Phase 2H | Final blackout
+
+Office and Power keep FLineStory::Free false. FHorror::Tick settles any active selection and retains the seed, counters and cooldowns. FLineStory::Locked also suppresses the ordinary E prompt during the ending. LineQuiet blocks footsteps, lightning pulses and thunder. Ending.cpp uses the same three FHorror spatial channels and scare volume control. The ignition remains on the original effects path. Monsoon keeps the rain geometry moving while RoomGain silences its ordinary audio. The aperture and exterior shots bring rain back separately. No additional random rule can trigger the ending.

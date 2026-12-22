@@ -25,3 +25,7 @@ The project generators in Tools/Phase2F use local Blender geometry, original fic
 ## Phase 2G | Arun at the door
 
 Local project rigs, meshes, surfaces, original radio music and synthesized effects retain their earlier terms. The CRT image is rendered from the apartment. Motion and sound timing are code-authored. No outside video, commercial music, performance, voice service, third-party model or purchase. Evidence uses Unreal viewport output and the game mix.
+
+## Phase 2H | Final blackout
+
+The new figure and residents are project-authored procedural geometry. The Blender source embeds the existing original T_Cloth texture. The apartment, weather, effects, glyphs and poses retain the earlier provenance. The recordings use the Unreal viewport and game mix. No purchased asset, external voice, commercial music, downloaded footage or additional third-party model was introduced. Final distribution and credit review remains open.

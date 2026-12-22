@@ -25,3 +25,7 @@ Content/Ritual contains L_Iravu, L_Five, six rigged meshes, two skeletons, the s
 ## Phase 2G | Arun at the door
 
 Reuse L_Minsaram, the Phase 2D cast and hands, CRT Programme parameter, KitchenTool, five portrait overlays and the existing sound banks. A colour target, material instance, two body proxies, tool proxy and scene capture exist only during prediction. No new baked mesh, audio, movie or Blender scene in the cook. [Evidence](Phase2G-Evidence/) stays outside it.
+
+## Phase 2H | Final blackout
+
+[Neighbours.blend](../../ArtSource/Phase2H/Neighbours.blend) and [FinalFigures.inl](../../Source/Main01/FinalFigures.inl) share the original [loft generator](../../Tools/Phase2H/figures.py). Four meshes use the Phase 2D Cloth palette. Existing panels provide the lower storeys, rail and doorway. The street, rain sheets, CRT material, lighter, faces, dinnerware, hands and five original rigs stay in the existing Line cook. The HUD draws interference and uses the receiver bitmap alphabet. Trip, Breath, Cloth, Scrape, Chink, Hinge, Rush, DropRoom, Knot, Pant, Smash, Susurrus, Arc and Snap come from the project banks.

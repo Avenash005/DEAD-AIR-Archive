@@ -15,3 +15,7 @@ The [Line integration](HORROR-DIRECTOR-IMPLEMENTATION.md) restricts disturbances
 ## Phase 2G | Arun at the door
 
 The same 16 events remain available earlier. After the fuse the room stays quiet. Mani and the set lead attention. Optional events remain suspended through the final free exploration.
+
+## Phase 2H | Final blackout
+
+The only active cues after the recovery are mandatory. The power state closes selection, and FinalAir owns the landing light, lighter, window and view until credits. Protect the portrait, paper, radio, dropped tool and clues. Only the three upper dinner plates move during the last disturbance.

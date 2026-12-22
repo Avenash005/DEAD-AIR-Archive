@@ -1,0 +1,15 @@
+FinalAir stereo take. Approximate windows relative to the scripted clock.
+  5.56 to   7.56 s   ordinary household    peak  2934   RMS -35.8 dBFS
+  9.71 to  10.71 s   first dark gap        peak     0   RMS digital zero
+ 10.84 to  11.49 s   first ignition        peak  2747   RMS -44.1 dBFS
+ 25.17 to  26.77 s   hinge                 peak  1605   RMS -40.3 dBFS
+ 30.33 to  31.23 s   impact                peak  3033   RMS -40.5 dBFS
+ 31.98 to  34.13 s   silence               peak     0   RMS digital zero
+ 34.44 to  35.07 s   second ignition       peak  2390   RMS -47.7 dBFS
+ 37.33 to  38.07 s   air                   peak  4715   RMS -41.0 dBFS
+ 38.67 to  39.59 s   window                peak  4287   RMS -34.6 dBFS
+ 44.21 to  47.21 s   street                peak  3031   RMS -35.1 dBFS
+ 51.49 to  53.49 s   balcony               peak  3401   RMS -32.5 dBFS
+ 59.74 to  60.84 s   static cue            peak  1293   RMS -45.8 dBFS
+ 61.16 to  61.98 s   title cue             peak     1   RMS -121.7 dBFS
+ 66.28 to  68.28 s   credits               peak     0   RMS digital zero
