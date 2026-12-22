@@ -9,5 +9,8 @@ if (!(Test-Path "$stage\Content\Paks\*pak")) {throw 'Missing Line cook. Run Tool
 $null=New-Item -ItemType Directory -Force "$root\Saved\Phase2G"
 & "$engine\Engine\Build\BatchFiles\Build.bat" Main01 Win64 Development "-Project=$root\Main01.uproject" -WaitMutex -NoHotReloadFromIDE -NoXGE -MaxParallelActions=4
 if ($LASTEXITCODE) {throw 'Development build failed'}
+if (Get-Process Wake -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq "$stage\Binaries\Win64\Wake.exe" }) {
+    throw 'Close the Phase 2G game before replacing the staged executable.'
+}
 Copy-Item -LiteralPath "$root\Binaries\Win64\Main01.exe" -Destination "$stage\Binaries\Win64\Wake.exe"
 if ((Get-FileHash "$stage\Binaries\Win64\Wake.exe").Hash -ne (Get-FileHash "$root\Binaries\Win64\Main01.exe").Hash) {throw 'Copy mismatch'}

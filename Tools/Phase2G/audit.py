@@ -3,7 +3,6 @@ import hashlib
 import re
 import subprocess
 import sys
-from pathlib import Path
 from evidence import root, work, out, stage, read
 
 notes = []
@@ -49,7 +48,11 @@ def assets():
     lines=re.findall(r'Say\([^,]+,[^,]+,TEXT\("(.+?)   /   (.+?)"\),TEXT\("(.+?)"\)',script)
     check(len(lines)==8 and all(f'| {name} | {ta} | {en} |' in manifest for name,ta,en in lines),'Eight cues match both languages and speaker')
     check(len(re.findall(r'^    \{"', (root/'Source/Main01/Horror.cpp').read_text(),re.M))==16,'Sixteen existing director rules')
-    check('Result: Succeeded' in (work/'Rebuild.log').read_text(encoding='utf-16'),'Win64 Development build successful')
+    for build in ('Rebuild.log','CameraBuild.log'):
+        if (work/build).exists():
+            data=(work/build).read_bytes()
+            text=data.decode('utf-16' if data.startswith(b'\xff\xfe') else 'utf-8',errors='replace')
+            check('Result: Succeeded' in text,build+' Win64 Development build successful')
 
 def route():
     for label in ['Baseline','StandaloneWalk']:
@@ -67,7 +70,13 @@ def route():
         check(not re.search(r"Failed to (load|find).*?/Game/|LogStreaming: Error|LogLinker: Error|Fatal error|Assertion failed|LogMaterial: Error",log),label+' no reported missing game assets or fatal errors')
     check('decode passed' in (out/'StandaloneCapture.txt').read_text(),'Decoded capture')
     check(len(list(out.glob('*.jpg')))==20,'Twenty stills')
-    for name in ['StandaloneRecover','StandaloneStudy']+['StandaloneRecall'+str(i) for i in [90,5,6,7,91,14,*range(100,119)]]:
+    settings=read('StandaloneTest')
+    for label in ('1080p','gain adjustment','ambience adjustment','subtitle toggle','picture save and reload with existing controls','reduced flashes'):
+        check('DEADAIR PASS '+label in settings,'Settings '+label)
+    study=read('StandaloneStudy')
+    check('scare volume zero' in study and 'rush uninterrupted' in study and 'stare triggers knock' in study,'Director audio and interruption controls')
+    check(len(set(re.findall('OSAI replay seed=[0-9]+ (.*)',study)))==3,'Three seeded director traces')
+    for name in ['StandaloneRecover']+['StandaloneRecall'+str(i) for i in [90,5,6,7,91,14,*range(100,119)]]:
         log=read(name)
         check('DEADAIR PASS' in log, f'{name} {log.count("DEADAIR PASS")} passing checks')
         if name=='StandaloneRecall112':

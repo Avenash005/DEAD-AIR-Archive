@@ -102,7 +102,14 @@ bool UHomeOpening::VerifyWake(float Dt)
     {
         Aim(Mani);
         if (T>1) {Shot("03-Recognition");Test(!Wake->Camera && TV->GetMaterial(3)==D->Feeds[1].Get() && Translation.Contains(TEXT("me,")),TEXT("recognition and original programme"));}
-        if (T>3.6) Go(R.Here().Y<222 || R.Here().X<565?FVector(578,244,90):FVector(661,285,90));
+        if (Take)
+        {
+            // Let Mani go first. Follow the centre lane, then watch from his right.
+            if (T>4.65 && T<5.55) Go({359,242,90});
+            if (T>=5.55) Go(R.Here().X<545?FVector(565,245,90):FVector(686,282,90));
+            if (T>6.55) Aim({665,148,129},9);
+        }
+        else if (T>3.6) Go(R.Here().Y<222 || R.Here().X<565?FVector(578,244,90):FVector(661,285,90));
     }
     else if (B<=W::Whisper)
     {
@@ -114,7 +121,8 @@ bool UHomeOpening::VerifyWake(float Dt)
         }
         else
         {
-            Aim(Arun+FVector(0,0,B==W::Look?124.:91.));
+            if (Take && B==W::Rise && T<3.7) Aim({688,34,126});
+            else Aim(Arun+FVector(0,0,B==W::Look?124.:91.));
             if (B==W::Rise && T>4.29) {Shot("05-Float"); Test(Arun.Z>40,TEXT("elevated above floor"));}
             if (B==W::Landing && T>.5) {Shot("06-Landing");Test(Arun.Z==0,TEXT("landed before head turn"));}
             if (B==W::Look && T>3.1) Shot("07-Turn");
@@ -125,8 +133,19 @@ bool UHomeOpening::VerifyWake(float Dt)
         Aim(Arun+FVector(0,0,B==W::Reach?48.:102.));
         if (B==W::Crossing)
         {
-            if (T>4.4 && T<8) Go({665,405,90});
-            if (T>8) Go({656,469,90});
+            if (Take)
+            {
+                // Clear the bedroom centre line. Wait for both feet to pass the kitchen jamb.
+                if (T<7.8) Go({803,243,90});
+                else if (T<8.8) Go({665,245,90});
+                else if (T<9.75) Go({665,421,90});
+                else Go({659,544,90});
+            }
+            else
+            {
+                if (T>4.4 && T<8) Go({665,405,90});
+                if (T>8) Go({656,469,90});
+            }
             if (T>8.6) Shot("09-Walk");
         }
         if (B==W::Reach && T>1.65) Shot("10-Pickup");
@@ -134,7 +153,7 @@ bool UHomeOpening::VerifyWake(float Dt)
         {
             if (T>.65) Test(Tool->GetActorLocation().Z>30 && FVector::Dist2D(Tool->GetActorLocation(),Arun)<95,TEXT("same prop held"));
             if (T>2.6) Shot("11-Knife");
-            if (T>2.85 && !Probe) Go(R.Here().Y>381?FVector(665,351,90):R.Here().Y>278?FVector(665,240,90):FVector(790,245,90));
+            if (T>2.85 && !Probe && !Take) Go(R.Here().Y>381?FVector(665,351,90):R.Here().Y>278?FVector(665,240,90):FVector(790,245,90));
         }
     }
     else if (B==W::Attack && T>.085) Shot("12-Rush");

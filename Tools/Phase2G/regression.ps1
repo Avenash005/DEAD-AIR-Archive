@@ -13,7 +13,7 @@ foreach ($name in $Suites) {
     $log="$work\Legacy$name.log"
     $mode=if ($name -eq 'Cast') {'Route'} else {'Walk'}
     $options=@("/Game/$($maps[$name])",'-BaseFromWorkingDir',"-UserDir=""$work\Legacy$name""","-abslog=""$log""",
-        '-NoSplash','-NoAnalytics','-unattended','-NoVSync','-RenderOffscreen','-windowed','-ForceRes','-ResX=960','-ResY=540',
+        '-NoSplash','-NoAnalytics','-unattended','-NoVSync','-RenderOffscreen','-windowed','-ForceRes','-ResX=1920','-ResY=1080',
         '-DeadAirQA','-EchoSeed=4071',"-AirMode=$mode",'-AudioMixer','-AudioMixerNull','-benchmark','-fps=30')
     $job=Start-Process -FilePath $exe -WindowStyle Hidden -PassThru -WorkingDirectory $dir -ArgumentList $options
     if (!$job.WaitForExit(610000)) {throw "Timeout in $name"}

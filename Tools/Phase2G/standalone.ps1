@@ -1,4 +1,4 @@
-param([ValidateSet('Walk','Recall','Recover','Probe','Take','Study')][string]$Mode='Walk',[int]$Seed=4071,[int]$Beat=118)
+param([ValidateSet('Walk','Recall','Recover','Probe','Take','Study','Test')][string]$Mode='Walk',[int]$Seed=4071,[int]$Beat=118)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot\..\..").Path
 $work=Join-Path $root 'Saved\Phase2G'
@@ -14,6 +14,10 @@ if ($Mode -in 'Recover','Recall') { $map+='?ResumeAir' }
 $options=@($map,'-ini:Engine:[/Script/WindowsTargetPlatform.WindowsTargetSettings]:AudioNumBuffersToEnqueue=3','-NoSplash','-NoAnalytics','-unattended','-RenderOffscreen','-windowed',
     '-NoVSync','-ForceRes','-ResX=1920','-ResY=1080','-DeadAirQA',"-EchoSeed=$Seed","-AirMode=$Mode","-RecallBeat=$Beat",
     '-ExecCmds="t.MaxFPS 0,r.VSync 0"','-AudioMixer','-AudioMixerNull',"-abslog=""$log""")
+if ($Mode -eq 'Test') {
+    # Isolate the previous still suite's files. Fixed steps are for assertions only.
+    $options+=('-UserDir="{0}\Fixed"' -f $work),'-benchmark','-fps=30'
+}
 if ($Mode -eq 'Take') {
     $options+='-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0'
 }
