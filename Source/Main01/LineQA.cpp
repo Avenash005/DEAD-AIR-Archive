@@ -58,6 +58,8 @@ bool UHomeOpening::VerifyLine(float Dt)
             Test(Q.Active.IsNone() && !R.Pick() && !Call->HasPart(),TEXT("no further chapter or duplicate part"));
         }
     };
+    if (Wake && V==B::Power && (T>=6 || D->RunMode=="Recover" || D->RunMode=="Recall" || Take || D->RunMode=="Probe"))
+        return VerifyWake(Dt);
     if (D->RunMode=="Recover" || D->RunMode=="Recall")
     {
         int32 Id=15;

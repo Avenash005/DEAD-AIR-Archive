@@ -176,11 +176,13 @@ private:
     friend struct FRitual;
     friend struct FHorror;
     friend struct FLineStory;
+    friend struct FAwakening;
     float RoomGain=1;
     bool Outage=false;
     UPROPERTY() TObjectPtr<class UHomeOpening> Home;
     UPROPERTY() TObjectPtr<UReceiverSettings> Settings;
     bool Title=false, Menu=false;
+    bool WakeRoute=false;
     float Fade=0, Roll=0, Lift=0, Finish=0, Feedback=0;
     int32 Row=0;
     void MenuInput(FKey Key);

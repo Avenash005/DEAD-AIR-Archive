@@ -66,7 +66,16 @@ void UHomeOpening::VerifyNight(float Dt)
         {
             auto B=F.WireStory.Beat;
             Phase=22+int(B);
-            if (B>=ELineBeat::Fit) ReturnFrames.Add(Ms);
+            if (Wake && B==ELineBeat::Power && F.WireStory.Time>=6)
+            {
+                if (!BeforeWake.Num()) BeforeWake=Times;
+                Phase=38+int(F.Wake.Beat);
+                WakeFrames.Add(Ms);
+                if (F.Wake.Beat==EWake::Prediction) PredictionFrames.Add(Ms);
+                if (F.Wake.Beat>=EWake::Door && F.Wake.Beat<=EWake::Turn) AwakeFrames.Add(Ms);
+                if (F.Wake.Beat==EWake::Attack || F.Wake.Beat==EWake::Struggle) AttackFrames.Add(Ms);
+            }
+            else if (B>=ELineBeat::Fit) ReturnFrames.Add(Ms);
             else if (B>=ELineBeat::Search) SearchFrames.Add(Ms);
             else if (B>=ELineBeat::Lift) CallFrames.Add(Ms);
         }
@@ -356,6 +365,11 @@ void UHomeOpening::VerifyNight(float Dt)
         Stats(TEXT("ritual"),StormFrames);
         Stats(TEXT("death"),DeathFrames);
         Stats(TEXT("route"),Times);
+        Stats(TEXT("throughFuse"),BeforeWake);
+        Stats(TEXT("wake"),WakeFrames);
+        Stats(TEXT("prediction"),PredictionFrames);
+        Stats(TEXT("possession"),AwakeFrames);
+        Stats(TEXT("attack"),AttackFrames);
         Stats(TEXT("explore"),EchoFrames);
         if (Call) {
             Stats(TEXT("telephone"),CallFrames);

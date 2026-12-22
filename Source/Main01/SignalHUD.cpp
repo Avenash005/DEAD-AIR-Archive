@@ -136,7 +136,8 @@ void ABroadcastHUD::DrawHUD()
 #if !UE_BUILD_SHIPPING
             if (D->bTest && !Opening->DebugText().IsEmpty()) Label(Opening->DebugText(),32*S,26*S,1.1f,Mint);
 #endif
-            Veil(D->Fade);
+            if (D->WakeRoute && D->Fade>=1) DrawRect(FLinearColor::Black,0,0,W,H);
+            else Veil(D->Fade);
             return;
         }
         if (D->Roll>0)

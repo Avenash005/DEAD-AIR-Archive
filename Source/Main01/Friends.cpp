@@ -1,4 +1,5 @@
 #include "Friends.h"
+#include "Awakening.h"
 #include "LineStory.h"
 #include "Home.h"
 #include "Ritual.h"
@@ -157,6 +158,12 @@ void FFriends::Hands()
     const float S=FMath::Tan(FMath::DegreesToRadians(Home.D->Settings->Fov*.5f));
     float lift=inspect||wrap?6:plate||wire?3:0;
     if (Home.Ritual && F.Lighter) lift=5-Home.Ritual->Flick*6;
+    if (Home.Wake && F.WireStory.Beat==ELineBeat::Power)
+    {
+        float Brace=F.Wake.Beat==EWake::Attack?Ease(F.Wake.Time*2):
+            F.Wake.Beat==EWake::Struggle?1-Ease(F.Wake.Time):0;
+        lift=5-8*Ease(F.WireStory.Time)+Brace*8;
+    }
     if (Home.Ritual && F.Night==ENight::Questions)
     {
         float contact=Ease(F.Elapsed*1.6)*Ease(5-F.Elapsed);
@@ -193,6 +200,7 @@ void FFriends::Perform(int k,float Dt)
 {
     auto& R=People[k];
     auto& F=*Home.Facts;
+    if (Home.Wake && Home.Wake->Perform(k,R)) return;
     const float t=Home.Age;
     const bool Lab=Studio && Home.D->bTest && Home.D->RunMode=="Lab";
     const float d=F.DinnerTime, s=F.SleepTime;

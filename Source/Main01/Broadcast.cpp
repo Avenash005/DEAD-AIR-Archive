@@ -116,6 +116,7 @@ void ABroadcastDirector::BeginPlay()
 {
     Super::BeginPlay();
     bTest=FParse::Param(FCommandLine::Get(),TEXT("DeadAirQA"));
+    WakeRoute=ActorHasTag("Line") && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("Wake"));
     const bool Resume=UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("ResumeAir"));
     if (ActorHasTag("Home")) Home=NewObject<UHomeOpening>(this);
     State=Resume && !Home ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest,ActorHasTag("Monsoon")),0)) : nullptr;
@@ -352,7 +353,7 @@ void ABroadcastDirector::ReloadPuzzle(bool bResume)
     }
     bReloading=true;
     UGameplayStatics::OpenLevel(this,FName(*UGameplayStatics::GetCurrentLevelName(this,true)),true,
-                               bResume?TEXT("ResumeAir"):TEXT(""));
+                               WakeRoute?(bResume?TEXT("Wake?ResumeAir"):TEXT("Wake")):(bResume?TEXT("ResumeAir"):TEXT("")));
 }
 
 void ABroadcastDirector::Use()

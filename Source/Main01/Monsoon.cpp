@@ -171,7 +171,7 @@ void ABroadcastDirector::Weather(float Dt)
     if (T>=Strike)
     {
         NearStrike=!NearStrike;
-        Flash=Settings->Reduced?0.f:.58f;
+        Flash=Settings->Reduced || (WakeRoute && LineQuiet)?0.f:.58f;
         Thunder=T+(NearStrike?1.16f:3.72f);
         Strike=T+(NearStrike?13.3f:17.7f);
         UE_LOG(LogTemp,Display,TEXT("MONSOON lightning %.3f delay=%.2f"),T,Thunder-T);

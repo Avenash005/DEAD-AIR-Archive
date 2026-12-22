@@ -60,7 +60,7 @@ void FLineStory::Props()
         else Pose.Blend(Hand,Final,V==B::Power?1.:Rise((T-.25)/1.35));
         Part->SetActorTransform(Pose);
     }
-    if (State.Silent)
+    if (State.Silent && F.Wake.Beat<=EWake::Reach)
         A["KitchenTool"]->SetActorLocationAndRotation({842,623,2},FRotator(89,31,0));
 }
 void FLineStory::Hands(FFriendRig& Rig)
@@ -104,6 +104,8 @@ FVector FLineStory::Lead() const
 {
     if (State.Beat==B::Available && State.Time<6) return {757,646,0};
     if (State.Beat<=B::Cut) return {127,222,0};
+    if (D.WakeRoute && State.Beat==B::Power)
+        return F.Wake.Beat>EWake::Recognition || (F.Wake.Beat==EWake::Recognition && F.Wake.Time>=3.45)?FVector(596,231,0):FVector(394,190,0);
     if (State.Beat==B::Power) return {733,298,0};
     if (State.Beat==B::Grief || FVector::Dist2D(R.Here(),F.Echo.Selva)<225) return {698,594,0};
     auto P=R.Here();
@@ -120,7 +122,9 @@ void FLineStory::Face(int K,float& Facing) const
     }
     else if (R.Walk<.1)
     {
-        auto Goal=State.Beat==B::Grief?F.Echo.Selva:R.Here();
+        auto Goal=State.Beat==B::Power && D.WakeRoute?
+            (F.Wake.Beat<EWake::Recognition?FVector(460,92,100):FVector(670,50,90)):
+            State.Beat==B::Grief?F.Echo.Selva:R.Here();
         if (F.Echo.Clock<F.Echo.ListenUntil && !Found()) Goal=F.Echo.Interest;
         Facing=(Goal-F.Echo.Mani).Rotation().Yaw;
     }

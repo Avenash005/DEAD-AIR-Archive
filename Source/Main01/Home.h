@@ -77,12 +77,31 @@ struct FLineSave
     UPROPERTY() double Reminder=15;
 };
 
+UENUM()
+enum class EWake : uint8
+{
+    Relief, Signal, Prediction, Recognition, Door, Rise, Landing, Look, Whisper,
+    Crossing, Reach, Turn, Attack, Struggle, Black, Return, Drop, Question, Still
+};
+
+USTRUCT()
+struct FWakeSave
+{
+    GENERATED_BODY()
+    UPROPERTY() EWake Beat=EWake::Relief;
+    UPROPERTY() double Time=0;
+    UPROPERTY() double Seen=0;
+    UPROPERTY() FVector Origin=FVector::ZeroVector;
+    UPROPERTY() FRotator Direction=FRotator::ZeroRotator;
+};
+
 UCLASS()
 class UHomeSave : public USaveGame
 {
     GENERATED_BODY()
 public:
     UPROPERTY() FEchoSave Echo;
+    UPROPERTY() FWakeSave Wake;
     UPROPERTY() FLineSave WireStory;
     UPROPERTY() ENight Night=ENight::Dinner;
     UPROPERTY() double Elapsed=0;
@@ -132,6 +151,10 @@ private:
     friend struct FRitual;
     friend struct FHorror;
     friend struct FLineStory;
+    friend struct FAwakening;
+    TSharedPtr<struct FAwakening> Wake;
+    bool VerifyWake(float Dt);
+    TArray<double> BeforeWake,PredictionFrames,AwakeFrames,AttackFrames,WakeFrames;
     TSharedPtr<struct FLineStory> Call;
     bool VerifyLine(float Dt);
     TSharedPtr<struct FHorror> Horror;

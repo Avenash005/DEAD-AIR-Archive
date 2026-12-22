@@ -1,4 +1,5 @@
 ﻿#include "LineStory.h"
+#include "Awakening.h"
 #include "Horror.h"
 #include "Ritual.h"
 #include "Broadcast.h"
@@ -63,7 +64,7 @@ void FLineStory::Init()
     if (D.bTest && (D.RunMode=="Take" || D.RunMode=="Probe"))
     {
         F.Echo.Stage=ERespite::Office;
-        if (D.RunMode=="Probe") UGameplayStatics::SetGlobalTimeDilation(&D,3);
+        if (D.RunMode=="Probe" && !D.WakeRoute) UGameplayStatics::SetGlobalTimeDilation(&D,3);
         F.Echo.Screamed=F.Echo.SawChair=F.Echo.GaveWater=true;
         F.Echo.Mani={195,232,0};
         F.Echo.Time=9;
@@ -83,7 +84,7 @@ void FLineStory::Proof(int Id)
 {
 #if !UE_BUILD_SHIPPING
     if (D.bTest && D.RunMode=="Walk")
-        UGameplayStatics::SaveGameToSlot(&F,FString::Printf(TEXT("Minsaram_Proof_%d"),Id),0);
+        UGameplayStatics::SaveGameToSlot(&F,(D.WakeRoute?FString(TEXT("Wake")):FString(TEXT("Minsaram")))+FString::Printf(TEXT("_Proof_%d"),Id),0);
 #endif
 }
 bool FLineStory::Held() const
@@ -94,7 +95,7 @@ bool FLineStory::Held() const
 bool FLineStory::Locked() const
 {
     auto V=State.Beat;
-    return Held() || (V==B::Available && State.Time<5.5 && F.Echo.Stage==ERespite::Office)
+    return (H.Wake && F.Wake.Beat>=EWake::Signal && F.Wake.Beat<EWake::Still) || Held() || (V==B::Available && State.Time<5.5 && F.Echo.Stage==ERespite::Office)
         || (V==B::Ready && State.Time<4.6) || (V==B::Return && State.Time<1.5)
         || V==B::Cut || V==B::Grief || (V==B::Search && State.Time<14)
         || (V==B::Missing && State.Time<8.7) || (V==B::Power && State.Time<5.4);
@@ -162,6 +163,12 @@ void FLineStory::Begin(B Next)
 bool FLineStory::Use(FName Key)
 {
     if (Locked()) return true;
+    if (H.Wake && State.Beat==B::Power)
+    {
+        if (Key=="Exit") {H.Tell(TEXT("Still locked."));return true;}
+        if (Key=="Door") {H.Tell(F.Wake.Beat>=EWake::Door?TEXT("The bedroom is open."):TEXT("Still locked."));return true;}
+        if (Key=="Portrait" && F.Marks==7) {H.Tell(TEXT("Ravi. Selva. Mani."));return true;}
+    }
     B V=State.Beat;
     if (Key=="Phone")
     {
@@ -272,7 +279,8 @@ void FLineStory::Tick(float Dt)
         else if (V==B::Ready && State.Hint<2) R.Talk(TEXT("Mani   /   Andha poo... fuse box-la vechudalaama?"),TEXT("That little flower... shall we try it in the panel?"),4);
         ++State.Hint;State.Reminder=State.Time+27;
     }
-    int Mode=V>=B::Speak && V<=B::Pocket?1:V==B::Power?2:0;
+    if (H.Wake && V==B::Power) H.Wake->Tick(Dt);
+    int Mode=F.Wake.Beat==EWake::Black?0:V>=B::Speak && V<=B::Pocket?1:V==B::Power?2:0;
     if (Mode!=SoundMode)
     {
         Loop->Stop();SoundMode=Mode;

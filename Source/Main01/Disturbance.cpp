@@ -172,21 +172,25 @@ void FRitual::Present()
                 FRotator(11*sin(i+T*7),0,7*cos(i+T*9)),(1-U)*11+.4);
         }
     }
-    D.Outage=S>=N::Dark && F.WireStory.Beat!=ELineBeat::Power;
+    bool Dark=F.Wake.Beat==EWake::Black;
+    D.Outage=Dark || (S>=N::Dark && F.WireStory.Beat!=ELineBeat::Power);
     bool Fault=S==N::Storm && !D.Settings->Reduced && ((T>1.6 && T<1.85)||(T>4 && T<4.15)||(T>5.8 && T<6.23));
     if (Fault!=Glitch)
     {
         Glitch=Fault;
         Props["TV"]->FindComponentByClass<UStaticMeshComponent>()->SetMaterial(3,D.Feeds[Fault?0:1]);
     }
-    bool Off=D.Outage || Fault;
+    double U=F.Wake.Time;
+    bool Interrupted=F.Wake.Beat==EWake::Struggle && !D.Settings->Reduced &&
+        ((U>.32 && U<.82) || (U>1.64 && U<2.33) || (U>3.29 && U<3.76));
+    bool Off=D.Outage || Fault || Interrupted;
     if (PreviousLight!=int(Off))
     {
         PreviousLight=Off;
         for (auto* L:Lamps) L->SetVisibility(!Off);
         for (auto* A:Emitters) A->SetActorHiddenInGame(Off);
     }
-    Glow->SetIntensity(!D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:3200);
+    Glow->SetIntensity(Dark || !D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:3200);
     Carrier->SetVolumeMultiplier(D.RoomGain*(D.Outage?.17f:.08f)*D.Settings->Gain(true));
     FVector Eye; FRotator Look;
     H.PC->GetPlayerViewPoint(Eye,Look);

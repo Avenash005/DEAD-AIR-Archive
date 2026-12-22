@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "Awakening.h"
 #include "Ritual.h"
 #include "Horror.h"
 #include "LineStory.h"
@@ -10,20 +11,21 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 
-bool UHomeOpening::Stationary() const {return Sat || (Call && Call->Held());}
+bool UHomeOpening::Stationary() const {return Sat || (Wake && Wake->Held()) || (Call && Call->Held());}
 
 FString UHomeOpening::Slot() const
 {
     if (D->ActorHasTag("Line"))
     {
-        if (!D->bTest) return TEXT("Minsaram_v1");
+        FString Prefix=D->WakeRoute?TEXT("Wake"):TEXT("Minsaram");
+        if (!D->bTest) return Prefix+TEXT("_v1");
         if (D->RunMode=="Recall")
         {
             int32 Beat=0;
             FParse::Value(FCommandLine::Get(),TEXT("RecallBeat="),Beat);
-            return FString::Printf(TEXT("Minsaram_Proof_%d"),Beat);
+            return Prefix+FString::Printf(TEXT("_Proof_%d"),Beat);
         }
-        return FString(TEXT("Minsaram_QA_"))+(D->RunMode=="Recover"?FString("Walk"):D->RunMode);
+        return Prefix+TEXT("_QA_")+(D->RunMode=="Recover"?FString("Walk"):D->RunMode);
     }
     if (D->ActorHasTag("Echo"))
     {
@@ -86,6 +88,7 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
             {
                 Call=MakeShared<FLineStory>(*this);
                 Call->Init();
+                if (D->WakeRoute) Wake=MakeShared<FAwakening>(*this);
             }
         }
     }

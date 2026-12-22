@@ -51,8 +51,8 @@ bool UHomeOpening::VerifyEcho(float Dt)
     {
         FilmStart=Now;
         NightStamp=Now;
-        UAudioMixerBlueprintLibrary::StartRecordingOutput(this,60);
-        UGameViewportClient::OnScreenshotCaptured().AddLambda([LineMap=Call.IsValid()](int32 W,int32 Height,const TArray<FColor>& Pixels)
+        UAudioMixerBlueprintLibrary::StartRecordingOutput(this,Wake?110:60);
+        UGameViewportClient::OnScreenshotCaptured().AddLambda([LineMap=Call.IsValid(),Awake=Wake.IsValid()](int32 W,int32 Height,const TArray<FColor>& Pixels)
         {
             static int Frame=0;
             TArray<FColor> Small;
@@ -60,7 +60,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
             Small.SetNumUninitialized((W/Scale)*(Height/Scale));
             for (int Y=0;Y<Height/Scale;++Y) for (int X=0;X<W/Scale;++X)
                 Small[Y*(W/Scale)+X]=Pixels[Scale*Y*W+Scale*X];
-            FString File=FPaths::ProjectSavedDir()/(LineMap?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/FString::Printf(TEXT("View%04d.bgra"),Frame++);
+            FString File=FPaths::ProjectSavedDir()/(Awake?TEXT("Phase2G/Shots"):LineMap?TEXT("Phase2F/Shots"):TEXT("Phase2E/Shots"))/FString::Printf(TEXT("View%04d.bgra"),Frame++);
             FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Small.GetData()),Small.Num()*4),*File);
         });
     }
@@ -69,11 +69,11 @@ bool UHomeOpening::VerifyEcho(float Dt)
         EchoFrames.Add(1000*(Now-NightStamp));
         NightStamp=Now;
     }
-    if (Film && FilmFrame>=0 && FilmFrame<(Call?880:1200) && Now>=FilmNext && !FScreenshotRequest::IsScreenshotRequested())
+    if (Film && FilmFrame>=0 && FilmFrame<(Wake?2200:Call?880:1200) && Now>=FilmNext && !FScreenshotRequest::IsScreenshotRequested())
     {
         UE_LOG(LogTemp,Display,TEXT("OSAI frame=%d t=%.6f"),FilmFrame++,Now-FilmStart);
         FScreenshotRequest::RequestScreenshot(false);
-        FilmNext=Now+(Call?.065:.051);
+        FilmNext=Now+(Wake?.045:Call?.065:.051);
     }
     if (Call && (D->RunMode=="Probe" || Film || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
     auto Done=[&]()

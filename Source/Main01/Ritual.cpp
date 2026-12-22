@@ -131,7 +131,7 @@ void FRitual::Focus()
     if (F.Night==N::Ready) Try("Spirit",3,39,TEXT("Touch pointer"));
     if (F.Night>=N::Dark)
     {
-        Try("Door",128,60,TEXT("Try bedroom"));
+        if (F.Wake.Beat<EWake::Door) Try("Door",128,60,TEXT("Try bedroom"));
         Try("Exit",120,61,TEXT("Try front door"));
         Try("News",1,24,TEXT("Read paper"));
         Try("Portrait",0,31,TEXT("Inspect photograph"));
