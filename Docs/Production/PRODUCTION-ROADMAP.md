@@ -7,8 +7,8 @@
 | 2C | Original rigged cast, dialogue, routes and gestures |
 | 2D | Dinner conversation, ritual, four-second reset and first death |
 | 2E | Seed replay, companion behaviour, safe disturbances |
-| 2F | [Minsaram](PHASE-2F-REPORT.md) through restored power. Voice, human play and performance review pending |
-| 2G | Prediction, awakening and companion sequence |
+| 2F | [Minsaram investigation](INVESTIGATION-DESIGN.md) through restored power. Voice, human play and performance review pending |
+| 2G | [Arun at the door](PHASE-2G-REPORT.md) through the dropped knife and question. Human review pending |
 | 2H | Blackouts, forced exit and aftermath |
 | 3 | Complete 30–40 minute route and recovery matrix |
 | 4 | Consented performances, audio mix and animation review |

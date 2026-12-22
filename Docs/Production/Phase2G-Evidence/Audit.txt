@@ -1,0 +1,115 @@
+All tracked content and prior rig and Line sources unchanged
+12 maps present beyond pointer size
+Earlier author log reports 314 hard references checked in the same Line map
+ArtSource/Phase2D/Friends.blend present
+Content/Line/L_Minsaram.umap present
+Content/Line/Meshes/SM_KitchenTool.uasset present
+Main01-Windows.pak present
+Main01-Windows.ucas present
+Main01-Windows.utoc present
+Matching staged executable SHA256 eb0acd2ced8526da114acfab5a977cd864b79bc07cfc9a520777be16e6e8fa9b
+Eight cues match both languages and speaker
+Sixteen existing director rules
+Rebuild.log Win64 Development build successful
+CameraBuild.log Win64 Development build successful
+Baseline ordered visit, repair, loss, investigation and restoration
+Baseline continuous arrival to dinner
+Baseline single note pocketed
+Baseline prior call and repair
+Baseline personal payment before pocket check
+Baseline empty pocket revealed
+Baseline disconnect and silence
+Baseline discovery precedes power with two marks
+Baseline lights fan hum radio and fitted flower
+Baseline   paired hitches 54   PSO miss lines 36
+  stage 30 GT 6.95 RT 11.67 GPU 5.11 wall 1060.389 ms GC age 23.218 s async 0
+  stage 30 GT 3.55 RT 13.60 GPU 5.26 wall 199.989 ms GC age 23.532 s async 0
+  stage 30 GT 5.51 RT 14.65 GPU 5.16 wall 134.986 ms GC age 21.902 s async 0
+  stage 30 GT 21.85 RT 115.22 GPU 5.56 wall 121.072 ms GC age 24.095 s async 0
+  stage 0 GT 3.39 RT 112.27 GPU 122.33 wall 111.275 ms GC age 1.003 s async 0
+  stage 20 GT 9.98 RT 87.76 GPU 5.51 wall 96.180 ms GC age 60.686 s async 0
+  opening n=8055 mean GT RT GPU ms 2.319 8.981 8.114
+  first death n=1712 mean GT RT GPU ms 2.727 7.628 5.315
+  3 audio underrun lines
+StandaloneWalk ordered visit, repair, loss, investigation and restoration
+StandaloneWalk continuous arrival to dinner
+StandaloneWalk single note pocketed
+StandaloneWalk prior call and repair
+StandaloneWalk personal payment before pocket check
+StandaloneWalk empty pocket revealed
+StandaloneWalk disconnect and silence
+StandaloneWalk discovery precedes power with two marks
+StandaloneWalk lights fan hum radio and fitted flower
+StandaloneWalk   paired hitches 36   PSO miss lines 52
+  stage 0 GT 2.05 RT 120.17 GPU 9.39 wall 120.306 ms GC age 0.637 s async 0
+  stage 0 GT 16.57 RT 115.50 GPU 9.43 wall 110.939 ms GC age 4.637 s async 0
+  stage 26 GT 15.82 RT 101.86 GPU 5.66 wall 108.780 ms GC age 31.638 s async 0
+  stage 22 GT 10.35 RT 92.68 GPU 5.45 wall 102.055 ms GC age 10.419 s async 0
+  stage 6 GT 8.62 RT 87.23 GPU 8.80 wall 97.388 ms GC age 43.428 s async 0
+  stage 16 GT 20.37 RT 92.30 GPU 5.56 wall 86.179 ms GC age 31.873 s async 0
+  opening n=8151 mean GT RT GPU ms 2.185 8.838 8.154
+  first death n=1689 mean GT RT GPU ms 2.706 7.731 5.352
+  prediction n=656 mean GT RT GPU ms 2.819 10.212 8.399
+  hinge n=512 mean GT RT GPU ms 2.841 9.778 8.412
+  levitation n=577 mean GT RT GPU ms 3.084 10.399 8.098
+  walk n=1320 mean GT RT GPU ms 2.946 9.855 8.106
+  pickup n=351 mean GT RT GPU ms 2.829 9.135 7.738
+  displacement n=127 mean GT RT GPU ms 3.145 9.103 7.094
+  struggle n=612 mean GT RT GPU ms 2.814 8.177 6.448
+  black n=471 mean GT RT GPU ms 2.777 7.020 4.275
+  reset n=295 mean GT RT GPU ms 2.701 8.826 7.584
+  0 audio underrun lines
+75 percent upscaled preset
+StandaloneWalk eighteen forward transitions exactly once
+StandaloneWalk third face changed under blackout
+StandaloneWalk endpoints
+StandaloneWalk no reported missing game assets or fatal errors
+StandaloneProbe eighteen forward transitions exactly once
+StandaloneProbe third face changed under blackout
+StandaloneProbe endpoints
+StandaloneProbe no reported missing game assets or fatal errors
+StandaloneTake eighteen forward transitions exactly once
+StandaloneTake third face changed under blackout
+StandaloneTake endpoints
+StandaloneTake no reported missing game assets or fatal errors
+Decoded capture
+Twenty stills
+Settings 1080p
+Settings gain adjustment
+Settings ambience adjustment
+Settings subtitle toggle
+Settings picture save and reload with existing controls
+Settings reduced flashes
+Director audio and interruption controls
+Three seeded director traces
+StandaloneRecover 4 passing checks
+StandaloneRecall90 2 passing checks
+StandaloneRecall5 11 passing checks
+StandaloneRecall6 11 passing checks
+StandaloneRecall7 11 passing checks
+StandaloneRecall91 5 passing checks
+StandaloneRecall14 11 passing checks
+StandaloneRecall100 3 passing checks
+StandaloneRecall101 3 passing checks
+StandaloneRecall102 3 passing checks
+StandaloneRecall103 3 passing checks
+StandaloneRecall104 3 passing checks
+StandaloneRecall105 3 passing checks
+StandaloneRecall106 3 passing checks
+StandaloneRecall107 3 passing checks
+StandaloneRecall108 3 passing checks
+StandaloneRecall109 3 passing checks
+StandaloneRecall110 3 passing checks
+StandaloneRecall111 3 passing checks
+StandaloneRecall112 5 passing checks
+Continued from mid-throw through power reset
+StandaloneRecall113 3 passing checks
+StandaloneRecall114 3 passing checks
+StandaloneRecall115 4 passing checks
+StandaloneRecall116 4 passing checks
+StandaloneRecall117 4 passing checks
+StandaloneRecall118 4 passing checks
+Cast 58 passing legacy checks
+Iravu 49 passing legacy checks
+Osai 59 passing legacy checks
+Line 86 passing legacy checks

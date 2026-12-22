@@ -27,3 +27,7 @@ Codex authored the local event rules, scheduler, save changes, pose and route co
 ## Phase 2F | Minsaram
 
 The author supplied the event order, dialogue, restrictions and a partially implemented workspace. The resume checkpoint preserves that map, original generators, exports, code and launch scripts. Codex extended input-driven QA, capture, restoration checks, staging, caption protection, dialogue export, analysis and documentation. Evidence comes from scripted Unreal runs. The electrician is text-only. No voice generation, runtime model or paid service. Human work remains for spoken performance, Tamil review, contact and scene pacing.
+
+## Phase 2G | Arun at the door
+
+Codex recovered the incoming 2F workspace and implemented the Wake route, Tanglish caption timing, rig curves, prop and light cues, CRT capture, saves, Development checks, evidence tools and documentation. The story came from the user. No runtime AI, recorded voice or purchase. Human direction, language review, foreground input and final mix approval remain open. See the [report](PHASE-2G-REPORT.md).

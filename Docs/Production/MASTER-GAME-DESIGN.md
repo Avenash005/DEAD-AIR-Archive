@@ -11,3 +11,9 @@ The author’s eleven chapters in [canon](CANONICAL-STORY.md) supersede all prot
 ## Phase 2F | Minsaram
 
 Minsaram extends the evening to temporary power restoration. A casual exchange about tomorrow's tea establishes a single fifty-rupee note. The electrician's account of being paid collides with an empty pocket and a locked apartment. The player follows Mani's suggestions and a matching flower motif through the [investigation](INVESTIGATION-DESIGN.md). No objective list, money UI or forced camera turn is added. End on the sound of the fan and Mani's brief relief.
+
+## Phase 2G | Arun at the door
+
+Let the apartment feel occupied again. Mani's relief lasts long enough for the player to move about. The television shows two familiar people in the passage while one is still next to Karthik and the other is asleep. Mani calls Karthik to the set. A hinge, the landing and spaced footsteps lead attention from the bedroom to the kitchen.
+
+Reserve first-person displacement for the sudden rush. Let the returning fan and music play against Mani's stillness. End with Arun's empty hand and confused question. Keep the paper, photograph and entrance available for quiet inspection. See [the blocking](AWAKENING-CHOREOGRAPHY.md).

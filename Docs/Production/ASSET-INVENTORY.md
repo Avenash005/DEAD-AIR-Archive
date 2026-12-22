@@ -21,3 +21,7 @@ Content/Ritual contains L_Iravu, L_Five, six rigged meshes, two skeletons, the s
 ## Phase 2F | Minsaram
 
 [Editable generators](../../Tools/Phase2F/) and [exports](../../ArtSource/Phase2F/) supply eight meshes and thirteen mono effects for /Game/Line/L_Minsaram. Meshes are Fifty, Receiver, Cradle, Flex, Drawer, Socket, Rosette and KitchenTool. The map retains the Osai actors and materials. Recording references live in dialogue.json. See [source hashes](Phase2F-Evidence/SourceHashes.json).
+
+## Phase 2G | Arun at the door
+
+Reuse L_Minsaram, the Phase 2D cast and hands, CRT Programme parameter, KitchenTool, five portrait overlays and the existing sound banks. A colour target, material instance, two body proxies, tool proxy and scene capture exist only during prediction. No new baked mesh, audio, movie or Blender scene in the cook. [Evidence](Phase2G-Evidence/) stays outside it.

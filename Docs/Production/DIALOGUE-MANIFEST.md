@@ -1,6 +1,6 @@
-# Phase 2F dialogue and recording sheet
+# DEAD AIR dialogue and recording sheet
 
-[Current recording cues](../../ArtSource/Phase2F/dialogue.json) include take names, interruptibility and duration estimates. [Osai cues](../../ArtSource/Phase2E/dialogue.json) retain the alternate dinner and electricity office lines for the earlier map. The runtime uses Tanglish captions with optional English. VO filenames reserve future takes. No actor or synthesized voice is included. Record conversational Chennai Tamil after native speaker review. Keep the electrician ordinary and lightly puzzled. Apply telephone filtering only to his takes in the mix.
+[Minsaram recording cues](../../ArtSource/Phase2F/dialogue.json) include take names, interruptibility and duration estimates. [Osai cues](../../ArtSource/Phase2E/dialogue.json) retain the alternate dinner and electricity office lines for the earlier map. The runtime uses Tanglish captions with optional English. VO filenames reserve future takes. No actor or synthesized voice is included. Record conversational Chennai Tamil after native speaker review. Keep the electrician ordinary and lightly puzzled. Apply telephone filtering only to his takes in the mix.
 
 | ID | Actor | Spoken | Subtitle | Trigger | Direction and gesture | Seconds |
 |---|---|---|---|---|---|---:|
@@ -116,3 +116,18 @@
 | Mani_line_grief_15 | Mani | Arun... avan ulla thaniya irukkaan da. | Arun... he's in there all alone. | Grief +15 s | stunned, leave the pauses, lean towards Selva | 4.0 |
 | Mani_line_ready__4 | Mani | Enna vittu pogaadha. Velicham venum da. | Stay with me. We need the lights back. | Ready +.4 s | shaken, hesitate | 4.1 |
 | Mani_line_power__25 | Mani | Vandhuduchu... appaadaa. Konjam iru da. | It's back... thank God. Just give me a minute. | Power +.25 s | exhale, lower shoulders | 5.0 |
+
+## Phase 2G | Arun at the door
+
+The existing Mani_line_power__25 starts at Power +0.25. Keep its relieved delivery over ReturnFan. All lines below are temporary Tanglish captions with optional English. The references are effects in the current mix. No spoken takes exist. Use the cue ID for a future recorded take.
+
+| Cue ID | Speaker | Tanglish | English | Beat and duration | Direction and gesture | Audio reference |
+|---|---|---|---|---|---|---|
+| Mani_set | Mani | Dei, inga vaa... TV-a paaru. | Come here... look at the TV. | Signal +0.10, 3.1 s | Low call, face set | Arc |
+| Mani_wait | Mani | Karthik... seekiram da. | Karthik... hurry. | Signal +12, 3 s if delayed | Urgent, hold position | Carrier |
+| Mani_self | Mani | Dei... adhu naan dhaane? | Hey... that's me, isn't it? | Recognition +0.30, 3 s | Incredulous, glance at Karthik | AirCatch |
+| Mani_sleep | Mani | Avan room-la thoongittu irukkaan la? | He's asleep in the bedroom, right? | Recognition +3.65, 3.6 s | Search the passage, trail off | RadioAir |
+| Mani_door | Mani | Arun...? | Arun...? | Door +6, 3 s if delayed | Call into the room | Hinge, Knot |
+| Mani_whisper | Mani | Shit, man... | Shit, man... | Whisper +0.35, 2.45 s | Almost under breath, arms still | AirCatch |
+| Arun_where | Arun | Dei... enna aachu da? | Hey... what happened? | Question +0, 3 s | Disoriented, scan the hall | Chink and Inlay precede line |
+| Arun_what | Arun | Enna nadandhuchu? | What happened here? | Question +3.34, 3.45 s | Ask again, empty hand lowered | RadioAir, Carrier |

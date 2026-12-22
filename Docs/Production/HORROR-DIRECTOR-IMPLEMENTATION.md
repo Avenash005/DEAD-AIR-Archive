@@ -48,3 +48,7 @@ Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools\Phase2E\launc
 ## Phase 2F | Minsaram
 
 The Line map inherits the Echo tag and all 16 rules. While the office decision is active, FLineStory::Free admits only Search after 14 seconds, Missing after 8.7 seconds and Ready after 4.6 seconds. The director applies the water-stage mask and limits intensity to 1 in those windows. Recent history, focus, room, visibility, distance, time and the bark counter continue unchanged. Cut, the silent return, Grief, Fit and Power exclude events. Entering a required beat settles pending movement. The drawer, inset, rosette, note, handset assembly and kitchen tool are protected outside the rule anchors.
+
+## Phase 2G | Arun at the door
+
+Office plus Power keeps FLineStory::Free false. FHorror advances its clock and follow route, settles active movement and returns before optional selection. History, cooldowns and seed stay serialized. Signal through Question suppress thunder and ordinary footsteps. Authored sounds use the three existing channels and Scares gain. Reduced flashes suppress CRT cuts and struggle flicker, shorten visible displacement and slow the light return. The opaque blackout still occurs.

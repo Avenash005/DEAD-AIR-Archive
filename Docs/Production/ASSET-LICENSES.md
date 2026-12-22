@@ -21,3 +21,7 @@ All new figures and the cupboard leaf were built locally from procedural geometr
 ## Phase 2F | Minsaram
 
 The project generators in Tools/Phase2F use local Blender geometry, original fictional note artwork, the existing phone kit and existing surface materials. sound.py synthesizes 48 kHz mono effects and an original radio phrase with a fixed NumPy seed. No downloaded samples, real banknote scan, external actor recording, voice model or new paid license. Prior engine and project terms continue to apply. Gameplay recordings use the local Unreal viewport and mixer.
+
+## Phase 2G | Arun at the door
+
+Local project rigs, meshes, surfaces, original radio music and synthesized effects retain their earlier terms. The CRT image is rendered from the apartment. Motion and sound timing are code-authored. No outside video, commercial music, performance, voice service, third-party model or purchase. Evidence uses Unreal viewport output and the game mix.

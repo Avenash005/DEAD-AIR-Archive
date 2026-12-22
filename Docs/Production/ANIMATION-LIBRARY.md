@@ -39,3 +39,7 @@ Comfort.cpp layers Selva's shoulder check, crouch, shaking, arm guard and relaxa
 ## Phase 2F | Minsaram
 
 LineMotion.cpp reuses the wrist rig for a two-hand note lift and return, left-hand receiver hold, empty right palm, drawer reach and flower seating. The receiver interpolates from the original phone transform to a camera-relative listening pose and back. The flex is a straight scaled mesh. Mani turns toward sounds, glances back and leans into the discovery. Selva's live shoulder tremor gives way to a still pose with closed eyes after the observation gate. These are procedural joint and prop transforms. Review finger contact, motion near walls, extreme FOV, lighter continuity and doorway crossings in a foreground session.
+
+## Phase 2G | Arun at the door
+
+[Arun at the door](AWAKENING-CHOREOGRAPHY.md) uses the Phase 2D bind hierarchy. FFriends lowers Karthik's hands and raises them to brace. WakeMotion.cpp controls Mani's relief, recognition, guard and collapse, Arun's suspended posture, isolated head turn, interrupted gait, floor reach, wrist-driven prop, rush and recovery. The TV shares Strain with the actual event. Check wrist correction and knee contact by eye. These are code-authored poses on the existing editable rigs.

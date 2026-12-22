@@ -21,3 +21,11 @@ The Echo tag composes FHorror with UHomeOpening on a separate Iravu derivative. 
 The Line tag on /Game/Line/L_Minsaram composes FLineStory with FHorror and FRitual. UHomeSave stores FLineSave by value. ELineBeat and elapsed time reconstruct handset motion, caption remainder during the timed conversation, drawer position, ownership, emotional cues and power. Shown, Empty, Silent and ReadBoth capture independent facts. The earlier save continues to own locks, room damage, the portrait bitmask, paper and director history. The Minsaram_v1 slot is separate from Minsaram_QA_* and Minsaram_Proof_*.
 
 LineStory.cpp dispatches transitions and dialogue through the existing subtitle and sound channels. LineMotion.cpp supplies camera-space poses and world transforms. Monsoon.cpp maintains fan and rain layers. The map references every required mesh and effect. EchoQA.cpp records the viewport. LineQA.cpp drives the extension and checks fresh-process restores. Game code has no external inference dependency.
+
+## Phase 2G | Arun at the door
+
+The Line tag and ?Wake option on /Game/Line/L_Minsaram select the new route. R and F9 retain the option. An ordinary map launch keeps the 2F endpoint. Both use the same cooked assets.
+
+UHomeSave embeds FWakeSave. Beat and time reconstruct the door, bodies, prop, electricity, reaction and possession. Seen tracks viewing time. Origin and Direction preserve displacement. The parent retains damage, marks, empty pocket, headline and Echo history. Wake_v1, Wake_QA_* and Wake_Proof_* isolate player, traversal and recovery fixtures. Entry saves use the home serializer. Restores reconstruct remaining caption time without replaying earlier sound edges.
+
+FLineStory advances FAwakening only during Power. Movement and view ownership derive from Attack and Struggle. Still has no transition. This clock lets the [CRT](TELEVISION-PREDICTION.md) and actual event share the same joint curves without a second Sequencer timeline or an animation instance.

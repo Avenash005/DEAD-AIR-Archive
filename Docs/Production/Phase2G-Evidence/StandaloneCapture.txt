@@ -1,0 +1,1 @@
+1870 viewport samples, 91.516 s to last request, 91.328 s stereo, peak 8528/32768, decode passed, 20.42 samples/s, largest gap 0.203 s, 24 fps output

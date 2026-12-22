@@ -11,3 +11,7 @@ Separate exterior barks, knocks, whispers and flicker from higher-cost window si
 ## Phase 2F | Minsaram
 
 The [Line integration](HORROR-DIRECTOR-IMPLEMENTATION.md) restricts disturbances to quiet exploration windows. The kitchen transition and two portrait changes use observation checks and never depend on random selection. There is no event roll during the call or immediately after the line dies.
+
+## Phase 2G | Arun at the door
+
+The same 16 events remain available earlier. After the fuse the room stays quiet. Mani and the set lead attention. Optional events remain suspended through the final free exploration.
