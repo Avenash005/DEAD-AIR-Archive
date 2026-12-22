@@ -1,5 +1,6 @@
 #include "Home.h"
 #include "Awakening.h"
+#include "Ending.h"
 #include "Ritual.h"
 #include "Horror.h"
 #include "LineStory.h"
@@ -11,13 +12,13 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 
-bool UHomeOpening::Stationary() const {return Sat || (Wake && Wake->Held()) || (Call && Call->Held());}
+bool UHomeOpening::Stationary() const {return Sat || (Ending && Ending->Held()) || (Wake && Wake->Held()) || (Call && Call->Held());}
 
 FString UHomeOpening::Slot() const
 {
     if (D->ActorHasTag("Line"))
     {
-        FString Prefix=D->WakeRoute?TEXT("Wake"):TEXT("Minsaram");
+        FString Prefix=D->FinalRoute?TEXT("FinalAir"):D->WakeRoute?TEXT("Wake"):TEXT("Minsaram");
         if (!D->bTest) return Prefix+TEXT("_v1");
         if (D->RunMode=="Recall")
         {
@@ -43,7 +44,8 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
 {
     D=Owner;
     PC=GetWorld()->GetFirstPlayerController();
-    D->Title=!Resume && !D->bTest;
+    D->Title=!Resume && (!D->bTest || UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("AfterCredits")))
+        && !UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("NewAir"));
     D->Fade=1;
     Props=D->Objects;
     for (TActorIterator<AActor> It(GetWorld());It;++It)
@@ -89,6 +91,12 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
                 Call=MakeShared<FLineStory>(*this);
                 Call->Init();
                 if (D->WakeRoute) Wake=MakeShared<FAwakening>(*this);
+                if (D->FinalRoute)
+                {
+                    Ending=MakeShared<FEnding>(*this);
+                    Ritual->Flick=Facts->Final.Ignition;
+                    if (EndingBeat()!=EFinalBeat::Recovery) Remaining=0;
+                }
             }
         }
     }
@@ -127,6 +135,7 @@ void UHomeOpening::Tell(FString Text,FString English)
 void UHomeOpening::Save()
 {
     if (D->RunMode=="Record" || (D->bTest && D->RunMode=="Recall")) return;
+    if (Ending) Facts->Final.Ignition=Ritual->Flick;
     Facts->Position=PC->GetPawn()->GetActorLocation();
     Facts->Look=PC->GetControlRotation();
     if (!UGameplayStatics::SaveGameToSlot(Facts,Slot(),0)) Tell(TEXT("Could not save this evening."));
@@ -250,14 +259,19 @@ void UHomeOpening::Advance(float Dt)
         if (D->bTest) Verify(Dt);
         return;
     }
-    if (CastTeam && F.Prep==EPrep::Wrapped && Press(EKeys::I)) CastTeam->Act("Inspect");
+    if (EndingBeat()==EFinalBeat::Recovery && CastTeam && F.Prep==EPrep::Wrapped && Press(EKeys::I)) CastTeam->Act("Inspect");
+    if (EndingBeat()==EFinalBeat::Credits && Press(EKeys::R))
+    {
+        UGameplayStatics::OpenLevel(this,FName(*UGameplayStatics::GetCurrentLevelName(this,true)),true,TEXT("FinalAir?NewAir"));
+        return;
+    }
     if (Press(EKeys::R)) {D->ReloadPuzzle(false); return;}
     if (Press(EKeys::F9))
     {
         if (UGameplayStatics::DoesSaveGameExist(Slot(),0)) {D->ReloadPuzzle(true);return;}
         Tell(TEXT("No saved evening yet."));
     }
-    if (Press(EKeys::F5)) {if (!Call || Remaining<=0) Tell(TEXT("Evening saved"));Save();}
+    if (Press(EKeys::F5)) {if (EndingBeat()==EFinalBeat::Recovery && (!Call || Remaining<=0)) Tell(TEXT("Evening saved"));Save();}
     if (!F.Entered && PC->GetPawn()->GetActorLocation().X>22)
     {
         F.Entered=true;

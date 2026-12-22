@@ -19,7 +19,7 @@
 
 namespace
 {
-const FName Names[]={"Meena","Ravi","Selva","Arun","Karthik","Hands"};
+const FName CastNames[]={"Meena","Ravi","Selva","Arun","Karthik","Hands"};
 float Ease(float t){ return FMath::SmoothStep(0.f,1.f,t); }
 }
 
@@ -58,7 +58,7 @@ void FFriends::Start()
         auto* Src=It->FindComponentByClass<USkeletalMeshComponent>();
         auto* Mesh=Src?Src->GetSkeletalMeshAsset():nullptr;
         if (!Mesh || !Mesh->GetSkeleton()) continue;
-        for (int k=0;k<6;++k) if (It->ActorHasTag(k==0 && D->ActorHasTag("Ritual")?FName("Mani"):Names[k]))
+        for (int k=0;k<6;++k) if (It->ActorHasTag(k==0 && D->ActorHasTag("Ritual")?FName("Mani"):CastNames[k]))
         {
             auto& R=People[k];
             const auto& Ref=Mesh->GetRefSkeleton();
@@ -158,7 +158,7 @@ void FFriends::Hands()
     const float S=FMath::Tan(FMath::DegreesToRadians(Home.D->Settings->Fov*.5f));
     float lift=inspect||wrap?6:plate||wire?3:0;
     if (Home.Ritual && F.Lighter) lift=5-Home.Ritual->Flick*6;
-    if (Home.Wake && F.WireStory.Beat==ELineBeat::Power)
+    if (F.Final.Beat==EFinalBeat::Recovery && Home.Wake && F.WireStory.Beat==ELineBeat::Power)
     {
         float Brace=F.Wake.Beat==EWake::Attack?Ease(F.Wake.Time*2):
             F.Wake.Beat==EWake::Struggle?1-Ease(F.Wake.Time):0;
@@ -206,7 +206,7 @@ void FFriends::Perform(int k,float Dt)
     const float d=F.DinnerTime, s=F.SleepTime;
     const float phase=t*(1.8f+.12f*k)+k*2.1f;
     const float breath=FMath::Sin(phase);
-    const bool speaking=Speaker==Names[k] && Home.Remaining>0 && t-Spoken<3.3f;
+    const bool speaking=Speaker==CastNames[k] && Home.Remaining>0 && t-Spoken<3.3f;
     const bool listening=Home.Remaining>0 && !Speaker.IsNone() && !speaking;
     float lay=0,sit=0,yaw=0,pace=0;
     FVector place;
@@ -224,7 +224,7 @@ void FFriends::Perform(int k,float Dt)
     }
     else
     {
-        place=Home.Base[Names[k]].GetLocation();
+        place=Home.Base[CastNames[k]].GetLocation();
         if (k==0)
         {
             yaw=1;
@@ -293,7 +293,7 @@ void FFriends::Perform(int k,float Dt)
         else if (speaking) R.Action=EFriendAction::Converse;
         else if (t-SoundAt<1) R.Action=EFriendAction::Sound;
         else if (listening) R.Action=EFriendAction::Listen;
-        else if (Home.Target==Names[k]) R.Action=EFriendAction::Look;
+        else if (Home.Target==CastNames[k]) R.Action=EFriendAction::Look;
         else R.Action=k==0?EFriendAction::Cook:k==1?EFriendAction::Sit:k==2?EFriendAction::Window:EFriendAction::Wait;
     }
     const bool Night=Home.Ritual && d>=5 && k<3;
@@ -395,6 +395,7 @@ void FFriends::Perform(int k,float Dt)
 void FFriends::Tick(float Dt)
 {
     if (!Valid || Bare) return;
+    if (Home.EndingBeat()>=EFinalBeat::Extinguished) {People[5].Body->SetVisibility(false);return;}
     ++Updates;
     int count=Studio && Home.D->RunMode!="Lab"?5:4;
     if (Studio) People[4].Body->SetVisibility(count==5);

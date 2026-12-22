@@ -48,9 +48,9 @@ ESight URealityGate::Classify(APlayerController* PC) const
         bool Covered=true;
         for (int32 I=0; I<8; ++I)
         {
-            FVector Corner((I&1)?Bounds.Max.X:Bounds.Min.X,(I&2)?Bounds.Max.Y:Bounds.Min.Y,
+            FVector BoundsCorner((I&1)?Bounds.Max.X:Bounds.Min.X,(I&2)?Bounds.Max.Y:Bounds.Min.Y,
                            (I&4)?Bounds.Max.Z:Bounds.Min.Z);
-            FVector End=Transform.InverseTransformPosition(Corner);
+            FVector End=Transform.InverseTransformPosition(BoundsCorner);
             if (!FMath::LineBoxIntersection(Cover,Eye,End,End-Eye)) { Covered=false; break; }
         }
         if (Covered) return ESight::Occluded;

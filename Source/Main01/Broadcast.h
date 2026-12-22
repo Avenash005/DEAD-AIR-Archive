@@ -182,6 +182,8 @@ private:
     UPROPERTY() TObjectPtr<class UHomeOpening> Home;
     UPROPERTY() TObjectPtr<UReceiverSettings> Settings;
     bool Title=false, Menu=false;
+    friend struct FEnding;
+    bool FinalRoute=false;
     bool WakeRoute=false;
     float Fade=0, Roll=0, Lift=0, Finish=0, Feedback=0;
     int32 Row=0;

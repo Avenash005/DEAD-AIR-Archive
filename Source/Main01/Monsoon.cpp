@@ -1,4 +1,5 @@
 #include "Broadcast.h"
+#include "Home.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
@@ -43,6 +44,15 @@ void ABroadcastDirector::MenuInput(FKey Key)
     if (Key==EKeys::Escape || Key==EKeys::P) { SetMenu(!Menu); return; }
     if (!Menu)
     {
+        if (FinalRoute && Home && Home->EndingBeat()==EFinalBeat::Credits && Home->EndingTime()>1)
+        {
+            if (Key==EKeys::Enter)
+            {
+                bReloading=true;
+                UGameplayStatics::OpenLevel(this,FName(*UGameplayStatics::GetCurrentLevelName(this,true)),true,TEXT("FinalAir?AfterCredits"));
+            }
+            return;
+        }
         if (Title && Key==EKeys::Enter)
         {
             Title=false;
@@ -185,7 +195,7 @@ void ABroadcastDirector::Weather(float Dt)
     }
     Flash=Settings->Reduced?0:FMath::Max(0.f,Flash-Dt);
     float Pulse=FMath::Min(1.f,(.58f-Flash)*12)*FMath::Square(Flash/.58f);
-    for (auto* L:Flashes) L->SetIntensity(RoomGain*(19.f*Gust+(ActorHasTag("Evening")?920.f:1800.f)*Pulse));
+    for (auto* L:Flashes) L->SetIntensity(FinalRoute && Home->EndingBeat()!=EFinalBeat::Recovery?0:RoomGain*(19.f*Gust+(ActorHasTag("Evening")?920.f:1800.f)*Pulse));
     Delay+=Dt*(.65f+.5f*Gust);
     for (const auto& Part:Pieces)
     {

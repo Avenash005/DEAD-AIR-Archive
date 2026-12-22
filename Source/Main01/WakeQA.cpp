@@ -17,6 +17,8 @@ bool UHomeOpening::VerifyWake(float Dt)
 #if !UE_BUILD_SHIPPING
     using W=EWake;
     auto& F=*Facts;
+    if (Ending && (F.Final.Beat!=EFinalBeat::Recovery ||
+        (F.Wake.Beat==EWake::Still && D->RunMode!="Recall"))) return VerifyEnding(Dt);
     auto& S=F.Wake;
     auto& R=*Horror;
     W B=S.Beat;
@@ -49,7 +51,7 @@ bool UHomeOpening::VerifyWake(float Dt)
     {
         if (!Probe || Observed.Contains(Id) || FScreenshotRequest::IsScreenshotRequested()) return;
         Observed.Add(Id);
-        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2G/Shots")/(Id+TEXT(".png"))),false,false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/(Ending?TEXT("Phase2H/Shots"):TEXT("Phase2G/Shots"))/(Id+TEXT(".png"))),false,false,false);
     };
     FVector Mani=F.Echo.Mani+FVector(0,0,143);
     FVector Arun=Wake->Arun;

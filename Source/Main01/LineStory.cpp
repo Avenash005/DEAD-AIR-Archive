@@ -1,4 +1,5 @@
 ﻿#include "LineStory.h"
+#include "Ending.h"
 #include "Awakening.h"
 #include "Horror.h"
 #include "Ritual.h"
@@ -41,8 +42,8 @@ const FExchange Lines[]={
 {Beat::Power,.25,TEXT("Mani   /   Vandhuduchu... appaadaa. Konjam iru da."),TEXT("It's back... thank God. Just give me a minute."),5}
 };
 // Zero means wait for the player. No automatic crossing of the discovery gate.
-constexpr double Span[]={0,1,2.9,4.85,16,6.65,17.25,5.8,0,0,2.2,0,20,0,2.3,0};
-static_assert(UE_ARRAY_COUNT(Span)==int(Beat::Power)+1);
+constexpr double LineSpan[]={0,1,2.9,4.85,16,6.65,17.25,5.8,0,0,2.2,0,20,0,2.3,0};
+static_assert(UE_ARRAY_COUNT(LineSpan)==int(Beat::Power)+1);
 }
 FLineStory::FLineStory(UHomeOpening& O):H(O),F(*O.Facts),State(F.WireStory),D(*O.D),R(*O.Horror){}
 
@@ -84,7 +85,7 @@ void FLineStory::Proof(int Id)
 {
 #if !UE_BUILD_SHIPPING
     if (D.bTest && D.RunMode=="Walk")
-        UGameplayStatics::SaveGameToSlot(&F,(D.WakeRoute?FString(TEXT("Wake")):FString(TEXT("Minsaram")))+FString::Printf(TEXT("_Proof_%d"),Id),0);
+        UGameplayStatics::SaveGameToSlot(&F,(D.FinalRoute?FString(TEXT("FinalAir")):D.WakeRoute?FString(TEXT("Wake")):FString(TEXT("Minsaram")))+FString::Printf(TEXT("_Proof_%d"),Id),0);
 #endif
 }
 bool FLineStory::Held() const
@@ -95,7 +96,7 @@ bool FLineStory::Held() const
 bool FLineStory::Locked() const
 {
     auto V=State.Beat;
-    return (H.Wake && F.Wake.Beat>=EWake::Signal && F.Wake.Beat<EWake::Still) || Held() || (V==B::Available && State.Time<5.5 && F.Echo.Stage==ERespite::Office)
+    return F.Final.Beat!=EFinalBeat::Recovery || (H.Wake && F.Wake.Beat>=EWake::Signal && F.Wake.Beat<EWake::Still) || Held() || (V==B::Available && State.Time<5.5 && F.Echo.Stage==ERespite::Office)
         || (V==B::Ready && State.Time<4.6) || (V==B::Return && State.Time<1.5)
         || V==B::Cut || V==B::Grief || (V==B::Search && State.Time<14)
         || (V==B::Missing && State.Time<8.7) || (V==B::Power && State.Time<5.4);
@@ -231,7 +232,7 @@ void FLineStory::Tick(float Dt)
         H.Save();Proof(0);
     }
     Replay(Last);
-    double Duration=Span[int(State.Beat)];
+    double Duration=LineSpan[int(State.Beat)];
     if (Duration>0 && State.Time>=Duration) Begin(B(int(State.Beat)+1));
     B V=State.Beat;
     D.LineQuiet=V>=B::Lift && V<=B::Cut;
@@ -280,7 +281,8 @@ void FLineStory::Tick(float Dt)
         ++State.Hint;State.Reminder=State.Time+27;
     }
     if (H.Wake && V==B::Power) H.Wake->Tick(Dt);
-    int Mode=F.Wake.Beat==EWake::Black?0:V>=B::Speak && V<=B::Pocket?1:V==B::Power?2:0;
+    if (H.Ending && F.Wake.Beat==EWake::Still) H.Ending->Tick(Dt);
+    int Mode=F.Final.Beat!=EFinalBeat::Recovery || F.Wake.Beat==EWake::Black?0:V>=B::Speak && V<=B::Pocket?1:V==B::Power?2:0;
     if (Mode!=SoundMode)
     {
         Loop->Stop();SoundMode=Mode;

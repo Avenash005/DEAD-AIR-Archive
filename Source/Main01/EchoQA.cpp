@@ -19,7 +19,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
     if (D->RunMode=="Study") {R.Study(Dt);return true;}
     using Stage=ERespite;
 
-    bool Film=D->RunMode=="Take";
+    bool Film=!Ending && D->RunMode=="Take";
     bool Stills=D->RunMode=="Test";
     auto* Pawn=CastChecked<AApartmentVisitor>(PC->GetPawn());
     auto Test=[&](bool Good,FString What)
@@ -45,7 +45,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
         PC->InputKey(FInputKeyEventArgs(PC->GetLocalPlayer()->ViewportClient->Viewport,INPUTDEVICEID_NONE,EKeys::E,Event,FPlatformTime::Cycles64()));
         Release=Event==IE_Pressed?EKeys::E:FKey();
     };
-    if (Release.IsValid()) Key(IE_Released);
+    if (Release.IsValid() && (!Ending || Facts->Wake.Beat!=EWake::Still)) Key(IE_Released);
     double Now=FPlatformTime::Seconds();
     if (Film && !FilmStart)
     {
@@ -75,7 +75,7 @@ bool UHomeOpening::VerifyEcho(float Dt)
         FScreenshotRequest::RequestScreenshot(false);
         FilmNext=Now+(Wake?.045:Call?.065:.051);
     }
-    if (Call && (D->RunMode=="Probe" || Film || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
+    if (Call && (D->RunMode=="Probe" || D->RunMode=="Take" || Film || (Q.Stage==Stage::Office && Q.Time>=4))) return VerifyLine(Dt);
     auto Done=[&]()
     {
         UE_LOG(LogTemp,Display,TEXT("DEADAIR END errors=%d echo=%d"),D->Errors,int(Q.Stage));

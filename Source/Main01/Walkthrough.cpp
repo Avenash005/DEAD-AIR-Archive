@@ -61,7 +61,7 @@ void ABroadcastDirector::Test(float Dt)
         FPlatformMisc::RequestExit(false);
         bTest=false;
     };
-    const FVector TvSpot(339,118,90),Table(386,298,90),Kitchen(818,429,90),Panel(870,267,90);
+    const FVector TvSpot(339,118,90),Table(386,298,90),KitchenSpot(818,429,90),Panel(870,267,90);
     auto UseAt=[&](FName Id)
     {
         Check(Focus && Focus->Role==Id,FString::Printf(TEXT("trace %s (hit %s)"),*Id.ToString(),Focus?*Focus->Role.ToString():TEXT("none")));
@@ -413,7 +413,7 @@ void ABroadcastDirector::Test(float Dt)
     case 14:
         Check(!State->bRadio && !Objects["Radio"]->GetActorEnableCollision() && State->bKitchen && Wall->Current==1,TEXT("swap to kitchen, remove radio collision"));
         Check(Wall->GetOwner()->FindComponentByClass<UStaticMeshComponent>()->GetMaterial(0)==Wall->Variants[1].Surface,TEXT("kitchen surface replacement"));
-        Aim("Cooker",Kitchen,117);
+        Aim("Cooker",KitchenSpot,117);
         break;
     case 15:
         UseAt("Cooker");
@@ -461,7 +461,7 @@ void ABroadcastDirector::Test(float Dt)
         break;
     case 23:
         Check(State->bKitchen && State->Channel==3 && TVMesh->GetMaterial(3)==Feeds[3],TEXT("third feed"));
-        Aim("Cooker",Kitchen,117);
+        Aim("Cooker",KitchenSpot,117);
         break;
     case 24:
         if (!Benchmark(TEXT("kitchen"))) break;

@@ -172,7 +172,8 @@ void FRitual::Present()
                 FRotator(11*sin(i+T*7),0,7*cos(i+T*9)),(1-U)*11+.4);
         }
     }
-    bool Dark=F.Wake.Beat==EWake::Black;
+    bool Final=F.Final.Beat!=EFinalBeat::Recovery;
+    bool Dark=Final || F.Wake.Beat==EWake::Black;
     D.Outage=Dark || (S>=N::Dark && F.WireStory.Beat!=ELineBeat::Power);
     bool Fault=S==N::Storm && !D.Settings->Reduced && ((T>1.6 && T<1.85)||(T>4 && T<4.15)||(T>5.8 && T<6.23));
     if (Fault!=Glitch)
@@ -191,7 +192,7 @@ void FRitual::Present()
         for (auto* A:Emitters) A->SetActorHiddenInGame(Off);
     }
     Glow->SetIntensity(Dark || !D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:3200);
-    Carrier->SetVolumeMultiplier(D.RoomGain*(D.Outage?.17f:.08f)*D.Settings->Gain(true));
+    Carrier->SetVolumeMultiplier(Final?0:D.RoomGain*(D.Outage?.17f:.08f)*D.Settings->Gain(true));
     FVector Eye; FRotator Look;
     H.PC->GetPlayerViewPoint(Eye,Look);
     double Scale=FMath::Tan(FMath::DegreesToRadians(D.Settings->Fov*.5));
@@ -199,11 +200,13 @@ void FRitual::Present()
     FVector Tip=Grip+Look.RotateVector(FVector(0,-.7,4.55)*Scale);
     bool Lit=F.Lit && Flick<.19;
     bool Pocket=F.WireStory.Beat==ELineBeat::Payment || F.WireStory.Beat==ELineBeat::Pocket;
-    Put("Lighter",!Pocket && F.Lighter && F.WireStory.Beat!=ELineBeat::Power,Grip,Look,Scale);
-    Put("Flame",!Pocket && Lit,Tip,Look+FRotator(4*sin(H.Age*14),0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16)));
+    Put("Lighter",!Pocket && F.Lighter && (F.WireStory.Beat!=ELineBeat::Power || (Final && F.Final.Beat<EFinalBeat::Extinguished)),Grip,Look,Scale);
+    double Wind=F.Final.Beat==EFinalBeat::Encounter?FMath::SmoothStep(2.72,3.23,F.Final.Time):0;
+    Tip+=Look.RotateVector({-2*Wind,Wind*2,0});
+    Put("Flame",!Pocket && Lit,Tip,Look+FRotator(4*sin(H.Age*14)+Wind*67,0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16))*(1-.76*Wind));
     // Keep the check lit by the lighter held low, with its flame out of frame.
     Pilot->SetWorldLocation(Pocket?Eye+Look.RotateVector(FVector(16,21,-16)):Tip+Look.Vector()*13);
-    Pilot->SetIntensity(Lit?2400+95*sin(H.Age*19):0);
+    Pilot->SetIntensity(Lit?(2400+95*sin(H.Age*19))*(1-.84*Wind):0);
     Put("Pool",S>=N::After || (S==N::Drag && T>2.15),FVector(446,241,1),FRotator::ZeroRotator,
         S==N::Drag?FMath::SmoothStep(2.15,3.4,T):1.);
     if (F.Warning) Props["News"]->FindComponentByClass<UStaticMeshComponent>()->SetMaterial(1,D.Feeds[7]);

@@ -32,6 +32,12 @@ FAwakening::FAwakening(UHomeOpening& Opening):
         H.PC->GetPawn()->SetActorLocation({843,247,90});
         H.PC->SetControlRotation({-4,178,0});
         if (D.RunMode=="Probe") D.Settings->Reduced=true;
+        if (D.FinalRoute)
+        {
+            F.Marks=7;S.Beat=W::Question;F.WireStory.Time=89;
+            H.PC->SetControlRotation({-9,171,0});
+            if (D.RunMode=="Probe") H.PC->GetPawn()->SetActorLocation({843,245,90});
+        }
     }
 #endif
 }
@@ -158,7 +164,7 @@ void FAwakening::Cues(double Last)
     case W::Return: Sound(0,"ReturnFan",{725,224,228},.55f);Sound(1.1,"AirCatch",Arun,.3f,2);break;
     case W::Drop: Sound(.69,"Chink",Arun,.63f);Sound(.87,"Inlay",Arun,.31f,1);break;
     case W::Question:
-        Say(0,3,TEXT("Arun   /   Dei... enna aachu da?"),TEXT("Hey... what happened?"));
+        Say(0,3,D.FinalRoute?TEXT("Arun   /   Dei Karthik... enna aachu da?"):TEXT("Arun   /   Dei... enna aachu da?"),TEXT("Hey... what happened?"));
         Say(3.34,3.45f,TEXT("Arun   /   Enna nadandhuchu?"),TEXT("What happened here?"));break;
     default: break;
     }

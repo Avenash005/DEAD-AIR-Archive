@@ -23,6 +23,7 @@ void UHomeOpening::Verify(float Dt)
     auto* Player=CastChecked<AApartmentVisitor>(PC->GetPawn());
     auto* View=PC->GetLocalPlayer()->ViewportClient->Viewport;
     const bool Record=D->RunMode=="Record", Route=D->RunMode=="Route" || D->RunMode=="Bare";
+    if (Ending && (D->RunMode=="Take" || FParse::Param(FCommandLine::Get(),TEXT("FullFilm")))) FilmEnding();
     static int ResumeStep=0;
     static bool Reload=false;
     auto Check=[this](bool Good,const FString& Label){D->Check(Good,Label);};

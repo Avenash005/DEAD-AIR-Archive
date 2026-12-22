@@ -74,6 +74,11 @@ void AApartmentVisitor::Tick(float Dt)
     if (!PC || !PC->IsLocalController()) return;
     auto* D=Director(this);
     auto* Receiver=CastChecked<AReceiverController>(PC);
+    if (D && D->Home && D->Home->EndingBeat()>=EFinalBeat::Silence)
+    {
+        Tail=Receiver->Pending=FVector2D::ZeroVector;
+        return;
+    }
     FVector2D Delta=Receiver->Pending;
     Receiver->Pending=FVector2D::ZeroVector;
     if (D && D->Busy()) { Tail=FVector2D::ZeroVector; return; }
@@ -116,7 +121,8 @@ void ABroadcastDirector::BeginPlay()
 {
     Super::BeginPlay();
     bTest=FParse::Param(FCommandLine::Get(),TEXT("DeadAirQA"));
-    WakeRoute=ActorHasTag("Line") && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("Wake"));
+    FinalRoute=ActorHasTag("Line") && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("FinalAir"));
+    WakeRoute=FinalRoute || ActorHasTag("Line") && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("Wake"));
     const bool Resume=UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("ResumeAir"));
     if (ActorHasTag("Home")) Home=NewObject<UHomeOpening>(this);
     State=Resume && !Home ? Cast<UBroadcastSave>(UGameplayStatics::LoadGameFromSlot(Slot(bTest,ActorHasTag("Monsoon")),0)) : nullptr;
@@ -127,9 +133,11 @@ void ABroadcastDirector::BeginPlay()
     PC->SetInputMode(FInputModeGameOnly());
     PC->bShowMouseCursor=false;
     FParse::Value(FCommandLine::Get(),TEXT("AirMode="),RunMode);
+    if (bTest && FinalRoute && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("AfterCredits")))
+        RunMode=TEXT("MenuCheck");
     if (ActorHasTag("Monsoon"))
     {
-        Settings=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(SettingsSlot(),0));
+        if (UGameplayStatics::DoesSaveGameExist(SettingsSlot(),0)) Settings=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(SettingsSlot(),0));
         if (!Settings || (bTest && RunMode!="Resume")) Settings=NewObject<UReceiverSettings>(this);
         Title=!Resume && (!bTest || RunMode=="Test");
         Fade=Title?0.f:1.f;
@@ -353,6 +361,7 @@ void ABroadcastDirector::ReloadPuzzle(bool bResume)
     }
     bReloading=true;
     UGameplayStatics::OpenLevel(this,FName(*UGameplayStatics::GetCurrentLevelName(this,true)),true,
+                               FinalRoute?(bResume?TEXT("FinalAir?ResumeAir"):TEXT("FinalAir")):
                                WakeRoute?(bResume?TEXT("Wake?ResumeAir"):TEXT("Wake")):(bResume?TEXT("ResumeAir"):TEXT("")));
 }
 
@@ -513,6 +522,12 @@ void ABroadcastDirector::Tick(float Dt)
             if (Fade>=1) ReloadPuzzle(false);
             return;
         }
+        if (bReloading) return;
+        if (FinalRoute && (Title || Home->EndingBeat()==EFinalBeat::Credits) && PC->WasInputKeyJustPressed(EKeys::X))
+        {
+            FPlatformMisc::RequestExit(false);
+            return;
+        }
         Weather(Dt);
         Fade=FMath::Max(0.f,Fade-Dt*1.25f);
         Roll=FMath::Max(0.f,Roll-Dt*3.1f);
@@ -520,6 +535,16 @@ void ABroadcastDirector::Tick(float Dt)
         if (State->Stage==5) Finish+=Dt;
         if (Title)
         {
+#if !UE_BUILD_SHIPPING
+            if (bTest && FinalRoute && UGameplayStatics::HasOption(GetWorld()->GetAuthGameMode()->OptionsString,TEXT("AfterCredits")))
+            {
+                Check(!Menu && Home->EndingBeat()==EFinalBeat::Recovery,TEXT("main menu returned"));
+                MenuInput(EKeys::Enter);
+                Check(!Title && !Home->Stationary() && PC->GetPawn()->GetActorLocation().X<0,TEXT("new game on landing"));
+                UE_LOG(LogTemp,Display,TEXT("DEADAIR END errors=%d newGame=1"),Errors);
+                bTest=false;FPlatformMisc::RequestExit(false);
+            }
+#endif
             if (bTest && !Home) Test(Dt);
             return;
         }

@@ -71,6 +71,12 @@ void UHomeOpening::VerifyNight(float Dt)
                 if (!BeforeWake.Num()) BeforeWake=Times;
                 Phase=38+int(F.Wake.Beat);
                 WakeFrames.Add(Ms);
+                if (F.Final.Beat!=EFinalBeat::Recovery)
+                {
+                    Phase=60+int(F.Final.Beat);
+                    FinalFrames.Add(Ms);
+                    if (F.Final.Beat>=EFinalBeat::Street && F.Final.Beat<=EFinalBeat::Departure) StreetFrames.Add(Ms);
+                }
                 if (F.Wake.Beat==EWake::Prediction) PredictionFrames.Add(Ms);
                 if (F.Wake.Beat>=EWake::Door && F.Wake.Beat<=EWake::Turn) AwakeFrames.Add(Ms);
                 if (F.Wake.Beat==EWake::Attack || F.Wake.Beat==EWake::Struggle) AttackFrames.Add(Ms);
@@ -144,14 +150,14 @@ void UHomeOpening::VerifyNight(float Dt)
             {436,239},{664,244},{667,434},{825,579,"Stack",5},{668,425},{665,243},
             {405,244},{226,248,"Mat",2}
         };
-        const FLeg Ending[]={
+        const FLeg LastLegs[]={
             {663,244,"Door",127},{456,244},{205,235},{154,344,"Portrait"},
             {220,303,"News",1},{155,226},{126,125,"Exit",120}
         };
         bool Late=Step>=61;
         int Index=Late?Step-61:Step;
         if (Delay>0) {Delay-=Dt;return;}
-        if (Late && Index>=UE_ARRAY_COUNT(Ending))
+        if (Late && Index>=UE_ARRAY_COUNT(LastLegs))
         {
             Test(F.Bedroom && F.Front && F.ReadPhoto && F.ReadPaper && S==N::Trapped,TEXT("continuous traversal through both locks"));
             Step=72;Delay=5;return;
@@ -171,7 +177,7 @@ void UHomeOpening::VerifyNight(float Dt)
             Test(false,FString::Printf(TEXT("walk blocked at leg %d near %s target %s"),Step,*Player->GetActorLocation().ToString(),*Target.ToString()));
             End();return;
         }
-        auto Leg=Late?Ending[Index]:Opening[Index];
+        auto Leg=Late?LastLegs[Index]:Opening[Index];
         auto Delta=FVector(Leg.X,Leg.Y,90)-Player->GetActorLocation();
         if (Delta.Size2D()>14)
         {
@@ -365,6 +371,8 @@ void UHomeOpening::VerifyNight(float Dt)
         Stats(TEXT("ritual"),StormFrames);
         Stats(TEXT("death"),DeathFrames);
         Stats(TEXT("route"),Times);
+        Stats(TEXT("ending"),FinalFrames);
+        Stats(TEXT("exterior"),StreetFrames);
         Stats(TEXT("throughFuse"),BeforeWake);
         Stats(TEXT("wake"),WakeFrames);
         Stats(TEXT("prediction"),PredictionFrames);
@@ -375,6 +383,11 @@ void UHomeOpening::VerifyNight(float Dt)
             Stats(TEXT("telephone"),CallFrames);
             Stats(TEXT("investigation"),SearchFrames);
             Stats(TEXT("restoration"),ReturnFrames);
+        }
+        if (Ending && F.Final.Complete && !D->Errors)
+        {
+            D->MenuInput(EKeys::Enter);
+            return;
         }
         End();
     }

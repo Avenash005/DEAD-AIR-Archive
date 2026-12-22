@@ -76,7 +76,7 @@ void ABroadcastHUD::DrawHUD()
                 On(P.Reduced),Percent(P.Master),Percent(P.Ambience),Percent(P.Effects),Percent(P.Dialogue),
                 P.Dense?TEXT("HEAVY"):TEXT("LIGHT"),P.Shadows?TEXT("HIGH"):TEXT("LOW"),P.Detail?TEXT("HIGH"):TEXT("LOW"),On(P.Subtitles),
                 P.Picture==0?TEXT("Clean Retro"):P.Picture==1?TEXT("Classic PSX"):TEXT("Distorted Horror"),Percent(P.Scares)};
-            const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),TEXT("Reduce flashes"),
+            const TCHAR* Names[]={TEXT("Mouse sensitivity"),TEXT("Mouse smoothing"),TEXT("Field of view"),D->FinalRoute?TEXT("Reduce flashes & motion"):TEXT("Reduce flashes"),
                 TEXT("Master"),TEXT("Ambience"),TEXT("Effects"),TEXT("Dialogue"),TEXT("Rain"),TEXT("Shadows"),TEXT("Exterior detail"),TEXT("English subtitles"),TEXT("Picture"),TEXT("Scare audio")};
             float X=W*.5f-251*S,Y=H*.5f-294*S;
             DrawRect(Ink,X-31*S,Y-13*S,564*S,613*S);
@@ -93,11 +93,43 @@ void ABroadcastHUD::DrawHUD()
             Label(TEXT("UP / DOWN   Select      LEFT / RIGHT   Change      ENTER   Save & return"),X,Y+548*S,1.04f,Paper);
             return;
         }
-        if (D->Title || D->Finish>0)
+        auto Final=D->Home?D->Home->EndingBeat():EFinalBeat::Recovery;
+        double At=D->Home?D->Home->EndingTime():0;
+        if (Final>=EFinalBeat::Snow)
+        {
+            DrawRect(FLinearColor::Black,0,0,W,H);
+            if (Final==EFinalBeat::Snow)
+            {
+                FRandomStream Noise(D->Settings->Reduced?23:int(At*19));
+                for (int I=0;I<670;++I)
+                {
+                    float V=Noise.FRandRange(.01,.36)*(D->Settings->Reduced?.17f:.69f);
+                    DrawRect({V,V,V,1},Noise.FRand()*W,Noise.FRand()*H,Noise.FRand()*190*S,1.6*S);
+                }
+                return;
+            }
+            if (Final==EFinalBeat::Credits)
+            {
+                auto Credit=[&](const TCHAR* Words,float Y,float Size,FLinearColor Color)
+                {Label(Words,W*.5f,H*Y,Size,Color,true);};
+                Credit(TEXT("DEAD AIR"),.14,3.2f,Paper);
+                Credit(TEXT("CHENNAI    /    OCTOBER 1998"),.24,1.18f,Gold);
+                Credit(TEXT("Development and contributors     /     Credits pending"),.37,1.35f,Paper);
+                Credit(TEXT("Original models, artwork and sound     /     DEAD AIR project"),.43,1.35f,Paper);
+                Credit(TEXT("Unreal Engine 5.9     /     Epic Games     +     Blender 5.3"),.49,1.35f,Paper);
+                Credit(TEXT("AI-assisted development     /     OpenAI Codex"),.55,1.35f,Paper);
+                Credit(TEXT("Additional attribution and voice performances pending"),.61,1.16f,Paper);
+                if (At>1) Credit(TEXT("ENTER   Main menu        R   New game        ESC   Settings        X   Exit"),.81,1.26f,Mint);
+                return;
+            }
+        }
+        if (D->Title || D->Finish>0 || Final==EFinalBeat::EndTitle)
         {
             bool End=!D->Title;
             float A=End?FMath::SmoothStep(0.f,1.1f,D->Finish):1.f;
             Veil((End?.91f:.63f)*A);
+            bool Last=Final==EFinalBeat::EndTitle;
+            if (Last) A=1;
             if (A<.55f) return;
             float X=W*.115f,Y=H*.32f;
             for (int I=0;I<31;++I)
@@ -110,13 +142,19 @@ void ABroadcastHUD::DrawHUD()
                 {'R',{30,17,17,30,20,18,17}}, {'L',{16,16,16,16,16,16,31}},
                 {'N',{17,25,25,21,19,19,17}}, {'C',{15,16,16,16,16,16,15}}
             };
-            const FString Heading=End?TEXT("LINE CLEAR"):TEXT("DEAD AIR");
+            const FString Heading=End && !Last?TEXT("LINE CLEAR"):TEXT("DEAD AIR");
             for (int I=0;I<Heading.Len();++I)
                 if (const auto* Rows=Glyphs.Find(Heading[I]))
                     for (int J=0;J<7;++J)
                         for (int K=0;K<5;++K)
                             if ((*Rows)[J] & (16>>K))
                                 DrawRect(Paper,X+(I*61+K*10)*S,Y+(76+J*10)*S,9*S,9*S);
+            if (Last) return;
+            if (D->FinalRoute)
+            {
+                Label(TEXT("ENTER    New game           ESC    Settings           X    Exit"),X,Y+277*S,1.38f,Paper);
+                return;
+            }
             Label(End?TEXT("05 / 05     The transmission has ended."):TEXT("A signal in the monsoon"),X,Y+175*S,1.6f,Mint);
             Label(End?TEXT("R    Play again                  ESC    Settings"):TEXT("ENTER    Begin                  ESC    Settings"),X,Y+277*S,1.38f,Paper);
             return;
@@ -136,7 +174,11 @@ void ABroadcastHUD::DrawHUD()
 #if !UE_BUILD_SHIPPING
             if (D->bTest && !Opening->DebugText().IsEmpty()) Label(Opening->DebugText(),32*S,26*S,1.1f,Mint);
 #endif
-            if (D->WakeRoute && D->Fade>=1) DrawRect(FLinearColor::Black,0,0,W,H);
+            if (D->WakeRoute && D->Fade>=1)
+            {
+                DrawRect(FLinearColor::Black,0,0,W,H);
+                if (Final!=EFinalBeat::Recovery && !Opening->Prompt.IsEmpty()) Strip(Opening->Prompt,H-57*S,Mint);
+            }
             else Veil(D->Fade);
             return;
         }

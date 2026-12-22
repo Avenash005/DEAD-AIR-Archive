@@ -50,7 +50,7 @@ void Strain(FFriendRig& Rig,bool Mani,double Time)
     Rig.Commit();
 }
 struct FStep { double At; FVector Place; double Yaw; };
-const FStep Path[]={
+const FStep WakePath[]={
     {0,{665,12,0},156},{.8,{665,12,0},90},{3.68,{665,182,0},90},
     {4.45,{665,182,0},90},{8.35,{665,420,0},90},{9.62,{740,453,0},24},
     {10.08,{740,453,0},53},{11.6,{807,523,0},65},{13,{820,584,0},90}
@@ -58,9 +58,9 @@ const FStep Path[]={
 FVector March(double T,double& Yaw,double& Stride)
 {
     double Length=0;
-    for (int i=1;i<UE_ARRAY_COUNT(Path);++i)
+    for (int i=1;i<UE_ARRAY_COUNT(WakePath);++i)
     {
-        auto& A=Path[i-1];auto& B=Path[i];
+        auto& A=WakePath[i-1];auto& B=WakePath[i];
         double Delta=(B.Place-A.Place).Size();
         if (T<=B.At)
         {
@@ -71,7 +71,7 @@ FVector March(double T,double& Yaw,double& Stride)
         }
         Length+=Delta;
     }
-    return Path[UE_ARRAY_COUNT(Path)-1].Place;
+    return WakePath[UE_ARRAY_COUNT(WakePath)-1].Place;
 }
 }
 
@@ -115,6 +115,21 @@ bool FAwakening::Perform(int Index,FFriendRig& Rig)
             Rig.Joint(Right?"thighR":"thighL",Side*Gait*23);
             Rig.Joint(Right?"shinR":"shinL",-19*FMath::Max(0.,Side*Gait));
         }
+        Rig.Commit();
+        return true;
+    }
+    if (F.Final.Beat>=EFinalBeat::Reveal)
+    {
+        // Reconstruct the still figure and dropped prop even on a fresh load.
+        Arun={670,275,53};
+        Tool->SetActorLocationAndRotation({706,298,2},FRotator(90,48,0));
+        Rig.Body->SetWorldLocationAndRotation(Arun,FRotator(0,-7,0));
+        Rig.Joint("chest",-7,0,4);
+        Rig.Joint("head",-42,-14,12);
+        Rig.Joint("eyes",0,0,0,FVector::ZeroVector,FVector(1,1,.04));
+        Rig.Joint("pupils",0,0,0,FVector::ZeroVector,FVector(.01));
+        Rig.Joint("armL",3,0,7);Rig.Joint("armR",2,0,-4);
+        Rig.Joint("thighL",-4);Rig.Joint("shinR",-9);
         Rig.Commit();
         return true;
     }

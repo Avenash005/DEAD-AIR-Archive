@@ -95,12 +95,33 @@ struct FWakeSave
     UPROPERTY() FRotator Direction=FRotator::ZeroRotator;
 };
 
+UENUM()
+enum class EFinalBeat : uint8
+{
+    Recovery, Blackout, Reveal, Alone, Rattle, Opening, Threshold, Slam, Silence,
+    Encounter, Extinguished, Flight, Street, Balcony, Departure, Snow, EndTitle, Credits
+};
+
+USTRUCT()
+struct FFinalSave
+{
+    GENERATED_BODY()
+    UPROPERTY() EFinalBeat Beat=EFinalBeat::Recovery;
+    UPROPERTY() double Time=0;
+    UPROPERTY() double Seen=0;
+    UPROPERTY() float Ignition=0;
+    UPROPERTY() bool Complete=false;
+    UPROPERTY() FVector Origin=FVector::ZeroVector;
+    UPROPERTY() FRotator Direction=FRotator::ZeroRotator;
+};
+
 UCLASS()
 class UHomeSave : public USaveGame
 {
     GENERATED_BODY()
 public:
     UPROPERTY() FEchoSave Echo;
+    UPROPERTY() FFinalSave Final;
     UPROPERTY() FWakeSave Wake;
     UPROPERTY() FLineSave WireStory;
     UPROPERTY() ENight Night=ENight::Dinner;
@@ -142,6 +163,8 @@ public:
     FString Prompt,Line,Translation;
     float Remaining=0;
     bool Sat=false;
+    EFinalBeat EndingBeat() const {return Facts?Facts->Final.Beat:EFinalBeat::Recovery;}
+    double EndingTime() const {return Facts?Facts->Final.Time:0;}
     bool Stationary() const;
     const FString& DebugText() const {return EchoDebug;}
     bool Seated() const {return Facts && Facts->DinnerTime>=5;}
@@ -152,6 +175,11 @@ private:
     friend struct FHorror;
     friend struct FLineStory;
     friend struct FAwakening;
+    friend struct FEnding;
+    TSharedPtr<struct FEnding> Ending;
+    TArray<double> FinalFrames,StreetFrames;
+    bool VerifyEnding(float Dt);
+    void FilmEnding();
     TSharedPtr<struct FAwakening> Wake;
     bool VerifyWake(float Dt);
     TArray<double> BeforeWake,PredictionFrames,AwakeFrames,AttackFrames,WakeFrames;
