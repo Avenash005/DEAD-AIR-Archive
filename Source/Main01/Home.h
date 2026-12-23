@@ -211,6 +211,13 @@ private:
     float Quiet=0,Age=0;
     int Hints=0;
     bool GuideShown=false;
+    UPROPERTY() TArray<TObjectPtr<class UMaterialInstanceDynamic>> Masonry;
+    UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> ArunMat;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> Portal;
+    UPROPERTY() TObjectPtr<class UStaticMeshComponent> LivingGlass;
+    int LastStage=-1,ReviewLines=0,CostCase=-1;
+    void StartSignal();
+    void UpdateSignal();
     void Present(float Dt);
     void Focus();
     void Use();

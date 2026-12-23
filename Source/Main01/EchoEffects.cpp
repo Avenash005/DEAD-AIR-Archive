@@ -56,6 +56,12 @@ void FHorror::Play(float Dt)
         auto* Figure=H.Props["Watcher"];
         Figure->SetActorLocationAndRotation(Q.Origin,FRotator(0,90,0));
         Figure->SetActorHiddenInGame(false);
+        if (D.Signal)
+        {
+            GhostLight->SetWorldLocation(Q.Origin+FVector(28,23,155));
+            GhostLight->SetAttenuationRadius(86);
+            GhostLight->SetIntensity(1900*FMath::SmoothStep(0.,.72,T));
+        }
         // Trace to the glazing. The exterior mesh is beyond the window collision.
         auto State=Notice(A->GetActorLocation()+FVector(0,0,10),32,A);
         if (FVector::Dist2D(Here(),Q.Origin)<125) {Finish();return;}
@@ -87,8 +93,9 @@ void FHorror::Play(float Dt)
             FVector P=FMath::Lerp(Q.Origin,Q.Destination-Dir*62,Rush);
             P.Z=4+21*Rush+sin(T*17)*2;
             Girl->SetActorLocationAndRotation(P,FRotator(4+11*Rush,Dir.Rotation().Yaw,-9+4*sin(19*T)));
-            GhostLight->SetWorldLocation(P+Dir*65+FVector(0,0,108));
-            GhostLight->SetIntensity((Reduced?7800:10800)*FMath::SmoothStep(1.45,1.85,T));
+            GhostLight->SetAttenuationRadius(183);
+            GhostLight->SetWorldLocation(P+Dir*65+FVector(0,0,D.Signal?130.:108.));
+            GhostLight->SetIntensity((D.Signal?1.8:1.)*(Reduced?7800:10800)*FMath::SmoothStep(1.45,1.85,T));
             if (Cue(2.21)) Sound("Rush",P,.39f,1);
             if (Cue(2.32)) Sound(R->Sound,P,Reduced?.42f:.64f);
             Voices[0]->SetWorldLocation(P+FVector(0,0,115));

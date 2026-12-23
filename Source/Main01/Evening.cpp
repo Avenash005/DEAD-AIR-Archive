@@ -1,4 +1,5 @@
 #include "Broadcast.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Camera/CameraComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -12,7 +13,8 @@ void ABroadcastDirector::ApplyPicture()
     auto* Visitor=Cast<AApartmentVisitor>(GetWorld()->GetFirstPlayerController()->GetPawn());
     if (!Visitor || Feeds.Num()<7) return;
     const int I=FMath::Clamp(Settings->Picture,0,2);
-    const float Percent[]={75.f,50.f,40.f};
+    float Percent[]={75.f,50.f,40.f};
+    if (Signal) Percent[I]=I==0?75.f:50.f;
     // The dedicated game viewport upscales the scene before Canvas draws the HUD.
     if (GetWorld()->WorldType==EWorldType::Game)
     {
@@ -20,13 +22,13 @@ void ABroadcastDirector::ApplyPicture()
         {
             if (auto* Var=IConsoleManager::Get().FindConsoleVariable(Key)) Var->Set(Value,ECVF_SetByCode);
         };
-        Set(TEXT("r.AntiAliasingMethod"),1);
+        Set(TEXT("r.AntiAliasingMethod"),Signal?0:1);
         Set(TEXT("r.ScreenPercentage"),Percent[I]);
         Set(TEXT("r.Upscale.Quality"),0);
     }
     auto& PP=Visitor->Eye->PostProcessSettings;
     PP.WeightedBlendables.Array.Reset();
-    PP.WeightedBlendables.Array.Emplace(1.f,Feeds[4+I].Get());
+    PP.WeightedBlendables.Array.Emplace(1.f,Signal?Signal:Feeds[4+I].Get());
     PP.bOverride_SceneFringeIntensity=true;
     PP.SceneFringeIntensity=I==2 && !Settings->Reduced?.24f:0.f;
     PP.bOverride_VignetteIntensity=true;

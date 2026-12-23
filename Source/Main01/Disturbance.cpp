@@ -26,8 +26,9 @@ void FRitual::Start()
         return L;
     };
     Fire=Light(345,{1,.23f,.04f},false);
-    Pilot=Light(204,{1,.5f,.17f},true);
-    Glow=Light(510,{.26f,.56f,1},false);
+    Pilot=Light(D.Signal?176:204,{1,.46f,.125f},true);
+    Pilot->SetSourceRadius(1.5f);
+    Glow=Light(D.Signal?428:510,{.26f,.56f,1},false);
     Glow->SetWorldLocation(FVector(431,105,127));
     Carrier=NewObject<UAudioComponent>(&D);
     Carrier->bAutoActivate=false;
@@ -45,7 +46,15 @@ void FRitual::Start()
     {
         AActor* A=*It;
         if (A==&D || A==H.Props["TV"]) continue;
-        if (auto* L=A->FindComponentByClass<ULightComponent>()) Lamps.Add(L);
+        if (auto* L=A->FindComponentByClass<ULightComponent>())
+        {
+            Lamps.Add(L);
+            if (D.Signal)
+            {
+                L->SetIntensity(L->Intensity*.82f);
+                L->SetSpecularScale(.48f);
+            }
+        }
         if (A->ActorHasTag("Emitter")) Emitters.Add(A);
         // Leave a walkable gap along the bed to the dressing box.
         if (A->ActorHasTag("Movable") && A->GetActorLocation().Equals(FVector(813,99,0),1))
@@ -164,7 +173,7 @@ void FRitual::Present()
     {
         PreviousBurn=int(Burn);
         Fire->SetWorldLocation(Board()+FVector(0,0,48));
-        Fire->SetIntensity(Burn?6900+800*sin(T*17):0);
+        Fire->SetIntensity(Burn?6900+(D.Settings->Reduced?0:800*sin(T*17)):0);
         for (int i=0;i<14;++i)
         {
             double U=FMath::Frac(T*1.7+i*.319);
@@ -191,7 +200,7 @@ void FRitual::Present()
         for (auto* L:Lamps) L->SetVisibility(!Off);
         for (auto* A:Emitters) A->SetActorHiddenInGame(Off);
     }
-    Glow->SetIntensity(Dark || !D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:3200);
+    Glow->SetIntensity(Dark || !D.Outage?0:S==N::Drag && T>1.9 && T<2.35?710:(D.Signal?2800:3200));
     Carrier->SetVolumeMultiplier(Final?0:D.RoomGain*(D.Outage?.17f:.08f)*D.Settings->Gain(true));
     FVector Eye; FRotator Look;
     H.PC->GetPlayerViewPoint(Eye,Look);
@@ -203,10 +212,20 @@ void FRitual::Present()
     Put("Lighter",!Pocket && F.Lighter && (F.WireStory.Beat!=ELineBeat::Power || (Final && F.Final.Beat<EFinalBeat::Extinguished)),Grip,Look,Scale);
     double Wind=F.Final.Beat==EFinalBeat::Encounter?FMath::SmoothStep(2.72,3.23,F.Final.Time):0;
     Tip+=Look.RotateVector({-2*Wind,Wind*2,0});
-    Put("Flame",!Pocket && Lit,Tip,Look+FRotator(4*sin(H.Age*14)+Wind*67,0,7*cos(H.Age*9)),Scale*(.7+.09*sin(H.Age*16))*(1-.76*Wind));
+    // Ignition, on/off and the final breath remain exclusively story-owned.
+    const double Flicker=D.Settings->Reduced?0:.49*sin(H.Age*8.2)+.32*sin(H.Age*13.1)+.19*sin(H.Age*21.7);
+    Put("Flame",!Pocket && Lit,Tip,Look+FRotator(Flicker*8+Wind*67,0,Flicker*6),Scale*(.68+.14*Flicker)*(1-.76*Wind));
+    if (D.Signal && Lit && !Pocket)
+        Props["Flame"]->SetActorScale3D(FVector(.51,.48,.83+.19*Flicker)*Scale*(1-.76*Wind));
     // Keep the check lit by the lighter held low, with its flame out of frame.
-    Pilot->SetWorldLocation(Pocket?Eye+Look.RotateVector(FVector(16,21,-16)):Tip+Look.Vector()*13);
-    Pilot->SetIntensity(Lit?(2400+95*sin(H.Age*19))*(1-.84*Wind):0);
+    // The held rosette is 39 cm from the eye. Keep the source on its visible
+    // side as it comes into the hand and ease it back as the inset is seated.
+    const auto& Wire=F.WireStory;
+    const double NearPart=!D.Signal?0.:Wire.Beat==ELineBeat::Drawer?FMath::SmoothStep(.55,1.25,Wire.Time):
+        Wire.Beat==ELineBeat::Fit?1.-FMath::SmoothStep(.25,1.60,Wire.Time):0.;
+    Pilot->SetWorldLocation(Pocket?Eye+Look.RotateVector(FVector(16,21,-16)):
+        Tip+Look.RotateVector(FVector(13-26*NearPart,Flicker*.9,Flicker*1.3)));
+    Pilot->SetIntensity(Lit?((D.Signal?2190:2400)+215*Flicker)*(1-.84*Wind):0);
     Put("Pool",S>=N::After || (S==N::Drag && T>2.15),FVector(446,241,1),FRotator::ZeroRotator,
         S==N::Drag?FMath::SmoothStep(2.15,3.4,T):1.);
     if (F.Warning) Props["News"]->FindComponentByClass<UStaticMeshComponent>()->SetMaterial(1,D.Feeds[7]);

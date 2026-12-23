@@ -1,4 +1,6 @@
 #include "Broadcast.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/PackageName.h"
 #include "Home.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -138,7 +140,23 @@ void ABroadcastDirector::BeginPlay()
     if (ActorHasTag("Monsoon"))
     {
         if (UGameplayStatics::DoesSaveGameExist(SettingsSlot(),0)) Settings=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(SettingsSlot(),0));
-        if (!Settings || (bTest && RunMode!="Resume")) Settings=NewObject<UReceiverSettings>(this);
+        if (WakeRoute && FPackageName::DoesPackageExist(TEXT("/Game/Signal4A/M_Signal")))
+        {
+            if (auto* M=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Signal4A/M_Signal.M_Signal")))
+                Signal=UMaterialInstanceDynamic::Create(M,this);
+        }
+        if (!Settings || (bTest && RunMode!="Resume"))
+        {
+            Settings=NewObject<UReceiverSettings>(this);
+            if (Signal) Settings->Picture=1;
+        }
+#if !UE_BUILD_SHIPPING
+        if (bTest && Signal)
+        {
+            FParse::Value(FCommandLine::Get(),TEXT("AirPicture="),Settings->Picture);
+            Settings->Picture=FMath::Clamp(Settings->Picture,0,2);
+        }
+#endif
         Title=!Resume && (!bTest || RunMode=="Test");
         Fade=Title?0.f:1.f;
         InitStorm();
@@ -513,6 +531,14 @@ void ABroadcastDirector::Tick(float Dt)
         for (FKey K:Events) MenuInput(K);
         if (Menu)
         {
+#if !UE_BUILD_SHIPPING
+            if (bTest && Home && Signal && RunMode=="Gallery")
+            {
+                MenuInput(EKeys::Escape);
+                Home->Advance(0);
+                return;
+            }
+#endif
             if (bTest && !Home) Test(Dt);
             return;
         }

@@ -200,6 +200,8 @@ void FHorror::Follow(float Dt)
     FVector Target=Here();
     // Keep the line between the player and the apparition clear. He can turn in place.
     if (Q.Active=="Bars" || Q.Active=="Approach") {Walk=0;return;}
+    // Do not run ahead of the sliding chair or anticipate the kitchen impact.
+    if (Q.Stage==Phase::Chair && !Q.Screamed) {Walk=0;return;}
     bool Later=H.Call && Q.Stage==Phase::Office;
     bool BesideSelva=(!Later && Q.Stage>=Phase::Chair) ||
         (Q.Stage==Phase::Explore && FVector::Dist2D(Target,Corner)<230);
@@ -240,7 +242,8 @@ FVector FHorror::ActorPose(int K,float& Pace,float& Facing) const
     if (K==0)
     {
         Pace=Walk;
-        if (Q.Stage>=Phase::Chair) Goal=Corner;
+        if (Q.Stage==Phase::Chair && !Q.Screamed) Goal=H.Props["HallChair"]->GetActorLocation();
+        else if (Q.Stage>=Phase::Chair) Goal=Corner;
         Facing=Walk>.1?Turn:(Goal-P).Rotation().Yaw;
     }
     else

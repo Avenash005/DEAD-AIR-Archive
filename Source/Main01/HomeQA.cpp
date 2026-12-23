@@ -1,5 +1,9 @@
 #include "Home.h"
+#include "Camera/CameraComponent.h"
 #include "Friends.h"
+#include "Ritual.h"
+#include "Ending.h"
+#include "Components/PointLightComponent.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
@@ -33,9 +37,40 @@ void UHomeOpening::Verify(float Dt)
         D->bTest=false;
         FPlatformMisc::RequestExit(false);
     };
+    // Inspect an isolated copy of an actual Walk checkpoint. Keep the saved
+    // camera and let the game advance identically for all three pictures.
+    if (D->Signal && D->RunMode=="Inspect")
+    {
+        int Id=0;
+        FParse::Value(FCommandLine::Get(),TEXT("RecallBeat="),Id);
+        if (Step==0)
+        {
+            const auto& F=*Facts;
+            const bool Matches=(Id==10 && F.WireStory.Beat==ELineBeat::Drawer) ||
+                (Id==300 && F.Night==ENight::Questions) ||
+                (Id==301 && F.Night==ENight::Dark) ||
+                (Id==302 && F.Night==ENight::Dance && F.Lit) ||
+                (Id==303 && F.Night==ENight::Storm) ||
+                (Id==105 && F.Wake.Beat==EWake::Rise) ||
+                (Id==206 && F.Final.Beat==EFinalBeat::Threshold) ||
+                (Id==209 && F.Final.Beat==EFinalBeat::Encounter);
+            const int Expected=Id>=300?1:Id>=200?5:Id==10?3:4;
+            Check(Resuming && Matches && LastStage==Expected,TEXT("restored picture stage and story beat"));
+            Check(!D->Settings->Reduced && D->Settings->Warp && D->Settings->Jitter,TEXT("normal motion on restored view"));
+        }
+        const int Frame=Id==209?61:Id==105?47:Id==10?43:32;
+        if (Step==Frame)
+        {
+            FString File=FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/FString::Printf(TEXT("Beat%d.png"),Id);
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false,false);
+        }
+        if (++Step>Frame+6) End();
+        return;
+    }
     if (Call && (D->RunMode=="Recall" || D->RunMode=="Recover")) {VerifyLine(Dt);return;}
     if (Horror && (D->RunMode=="Study" || (D->RunMode=="Take" || D->RunMode=="Probe"))) {VerifyEcho(Dt);return;}
-    if (Ritual && (Step>=60 || D->RunMode=="Walk" || D->RunMode=="Recover")) {VerifyNight(Dt);return;}
+    const bool Lights=D->Signal && D->RunMode=="LightCosts";
+    if (Ritual && !Lights && D->RunMode!="Resolution" && D->RunMode!="Costs" && (Step>=60 || D->RunMode=="Walk" || D->RunMode=="Recover")) {VerifyNight(Dt);return;}
     if (D->RunMode=="Resume")
     {
         if (ResumeStep==0)
@@ -75,6 +110,64 @@ void UHomeOpening::Verify(float Dt)
         UE_LOG(LogTemp,Display,TEXT("CAST still=%s time=%.4f"),*File,Now-Stamp);
         ++Step;
         Delay=.07f;
+        return;
+    }
+    if (D->Signal && (D->RunMode=="Resolution" || D->RunMode=="Costs" || Lights))
+    {
+        if (Lights && Age<=.75f) return;
+        const bool Bench=Lights || D->RunMode=="Costs";
+        const int Heights[]={180,270,360,540};
+        // Repeat in reverse to expose thermal and cache drift.
+        const int Cases=Lights?6:Bench?20:8;
+        const int Span=Bench?240:55;
+        int Index=Step/Span, Frame=Step%Span;
+        if (Index>=Cases) {End();return;}
+        if (!Frame && Lights)
+        {
+            int Id=0;
+            FParse::Value(FCommandLine::Get(),TEXT("RecallBeat="),Id);
+            auto* Lamp=Id==206?Ending->Landing:Ritual->Pilot;
+            if (Index==0)
+            {
+                Check(Resuming && Lamp && Lamp->Intensity>0 && (Id==206?
+                    Facts->Final.Beat==EFinalBeat::Threshold:Facts->Night==ENight::Dance),
+                    TEXT("restored active light for comparison"));
+                if (D->Errors) {End();return;}
+            }
+            CostCase=Index<3?Index:5-Index;
+            Lamp->SetVisibility(CostCase!=2);
+            Lamp->SetCastShadows(CostCase==0);
+            Stamp=Now;
+        }
+        else if (!Frame)
+        {
+            D->Strike=10000;
+            bool Detail=!Bench && Index>=4;
+            Player->SetActorLocation(Detail?FVector(252,311,90):FVector(93,243,90),false,nullptr,ETeleportType::TeleportPhysics);
+            PC->SetControlRotation(Detail?FRotator(-41,74,0):FRotator(-9,-17,0));
+            ReviewLines=Bench?360:Heights[Index%4];
+            CostCase=Bench?(Index>=10?19-Index:Index):-1;
+            auto& Post=Player->Eye->PostProcessSettings;
+            Post.WeightedBlendables.Array[0].Weight=CostCase==0?0.f:1.f;
+            Times.Reset();
+            Stamp=FPlatformTime::Seconds();
+        }
+        if (!Bench && Frame==46)
+        {
+            FString Id=FString::Printf(TEXT("Lines%d-%d.png"),ReviewLines,Index/4);
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/Id),false,false,false);
+        }
+        if (Bench)
+        {
+            if (Frame>=60)
+            {
+                UE_LOG(LogTemp,Display,TEXT("SAMPLE pass=%d case=%d ms=%.4f game=%.4f render=%.4f gpu=%.4f"),Index,CostCase,
+                    (Now-Stamp)*1000,FPlatformTime::ToMilliseconds(GGameThreadTime),
+                    FPlatformTime::ToMilliseconds(GRenderThreadTime),FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
+            }
+            Stamp=Now;
+        }
+        ++Step;
         return;
     }
     if (Evening && (D->RunMode=="Presets" || D->RunMode=="Profiles"))
@@ -128,7 +221,18 @@ void UHomeOpening::Verify(float Dt)
             {TEXT("Window"),274,126,-4,-100},{TEXT("Entry"),158,224,-28,-142},
             {TEXT("Bedroom"),713,-90,-18,5},{TEXT("Hall"),606,236,-6,2}};
         int Index=Step/2;
-        if (Index>=UE_ARRAY_COUNT(Views)) {End();return;}
+        if (Index>=UE_ARRAY_COUNT(Views))
+        {
+            if (D->Signal && Step==2*UE_ARRAY_COUNT(Views))
+            {
+                D->MenuInput(EKeys::Escape);
+                D->Row=14;
+                FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots/Settings.png")),false,false,false);
+                ++Step;
+                return;
+            }
+            End();return;
+        }
         auto V=Views[Index];
         if (Step++%2==0)
         {
@@ -285,12 +389,30 @@ void UHomeOpening::Verify(float Dt)
             if (Evening && !Route)
             {
                 D->Row=12;
+                if (D->Signal)
+                {
+                    for (int i=14;i<18;++i)
+                    {
+                        D->Row=i;
+                        for (int j=0;j<10;++j) D->MenuInput(EKeys::Left);
+                    }
+                    D->Row=12;
+                }
                 int Prior=D->Settings->Picture;
                 D->MenuInput(EKeys::Right);
                 D->MenuInput(EKeys::Enter);
                 auto* Read=Cast<UReceiverSettings>(UGameplayStatics::LoadGameFromSlot(D->SettingsSlot(),0));
                 Check(Read && Read->Picture==(Prior+1)%3 && Read->Subtitles && Read->Sensitivity==10,TEXT("picture save and reload with existing controls"));
                 D->MenuInput(EKeys::Escape);
+                if (D->Signal)
+                {
+                    Check(Read && !Read->Jitter && !Read->Interference && !Read->Fringe && !Read->Warp,TEXT("four distortion controls persist at zero"));
+                    for (int i=14;i<18;++i)
+                    {
+                        D->Row=i;
+                        for (int j=0;j<10;++j) D->MenuInput(EKeys::Right);
+                    }
+                }
                 D->Row=12;
                 D->MenuInput(EKeys::Left);
             }

@@ -65,7 +65,7 @@ void ABroadcastDirector::MenuInput(FKey Key)
     if (Key==EKeys::Enter) { SetMenu(false); return; }
     if (Key==EKeys::Down || Key==EKeys::Up)
     {
-        int Count=ActorHasTag("Echo")?14:ActorHasTag("Evening")?13:Home?12:11;
+        int Count=Signal?18:ActorHasTag("Echo")?14:ActorHasTag("Evening")?13:Home?12:11;
         Row=(Row+(Key==EKeys::Down?1:Count-1))%Count;
         return;
     }
@@ -87,6 +87,10 @@ void ABroadcastDirector::MenuInput(FKey Key)
         case 10: S.Detail=!S.Detail; break;
         case 11: S.Subtitles=!S.Subtitles; break;
         case 13: Adjust(S.Scares);break;
+        case 14: Adjust(S.Jitter,10);break;
+        case 15: Adjust(S.Interference,10);break;
+        case 16: Adjust(S.Fringe,10);break;
+        case 17: Adjust(S.Warp,10);break;
         case 12: S.Picture=(S.Picture+3+Dir)%3;break;
     }
     ApplySettings();

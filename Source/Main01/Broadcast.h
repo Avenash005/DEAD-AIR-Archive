@@ -98,6 +98,10 @@ public:
     UPROPERTY() bool Detail=true;
     UPROPERTY() bool Subtitles=true;
     UPROPERTY() int32 Picture=0;
+    UPROPERTY() int32 Jitter=100;
+    UPROPERTY() int32 Warp=100;
+    UPROPERTY() int32 Fringe=100;
+    UPROPERTY() int32 Interference=100;
     float Gain(bool Bed=false,bool Voice=false) const
     {
         return .0001f*Master*(Voice?Dialogue:(Bed?Ambience:Effects));
@@ -190,6 +194,8 @@ private:
     void MenuInput(FKey Key);
     void SetMenu(bool Open);
     void ApplySettings();
+    // The camera blendable owns this instance. Keep the unversioned map layout intact.
+    class UMaterialInstanceDynamic* Signal=nullptr;
     void ApplyPicture();
     void LightStudy(int Index);
     void InitStorm();

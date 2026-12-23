@@ -194,7 +194,7 @@ void FEnding::Interior()
     Door->SetActorEnableCollision(U==0);
     FRotator Rotation(0,180+90*U,0);
     Door->SetActorLocationAndRotation(FVector(4,70.5,0)+Rotation.RotateVector({0,-52.5,0}),Rotation);
-    Landing->SetIntensity(37000*U);
+    Landing->SetIntensity((D.Signal?112000:37000)*U);
     if (Beat>=EFinalBeat::Rattle) Disturb();
     if (Beat==EFinalBeat::Encounter)
     {

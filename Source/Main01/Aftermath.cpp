@@ -91,7 +91,8 @@ void FEnding::Stage()
         L->RegisterComponent();
         return L;
     };
-    Landing=Light({-44,122,158},565,{.42f,.69f,1});
+    Landing=Light({-38,122,151},524,{1,.97f,.89f});
+    Landing->SetSourceRadius(18);
     Landing->SetCastShadows(true);
     StreetLamp=Light({90,-410,-166},850,{1,.58f,.31f});
     BalconyLamp=Light({360,-53,220},830,{.42f,.68f,1});

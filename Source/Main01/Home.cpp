@@ -1,4 +1,5 @@
 #include "Home.h"
+#include "UnrealClient.h"
 #include "Awakening.h"
 #include "Ending.h"
 #include "Ritual.h"
@@ -61,6 +62,9 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
         if (It->ActorHasTag("HomeStack")) Props.Add("Stack",*It);
     }
     for (auto& Pair:Props) Base.Add(Pair.Key,Pair.Value->GetActorTransform());
+#if !UE_BUILD_SHIPPING
+    if (D->Signal && D->bTest) FParse::Value(FCommandLine::Get(),TEXT("AirLines="),ReviewLines);
+#endif
     if (Resume) Facts=Cast<UHomeSave>(UGameplayStatics::LoadGameFromSlot(Slot(),0));
     if (!Facts) Facts=NewObject<UHomeSave>(this);
     else
@@ -100,6 +104,7 @@ void UHomeOpening::Start(ABroadcastDirector* Owner,bool Resume)
             }
         }
     }
+    StartSignal();
     Present(0);
     if (Ritual && Seated()) Ritual->Tick(0);
     if (CastTeam) CastTeam->Tick(0);
@@ -248,6 +253,14 @@ void UHomeOpening::Use()
 
 void UHomeOpening::Advance(float Dt)
 {
+#if !UE_BUILD_SHIPPING
+    // Keep the restored camera, lamp and actors still across light comparisons.
+    if (D->bTest && D->Signal && D->RunMode=="LightCosts" && Age>.75f)
+    {
+        Verify(Dt);
+        return;
+    }
+#endif
     Age+=Dt;
     Quiet+=Dt;
     Remaining-=Dt;
@@ -311,5 +324,29 @@ void UHomeOpening::Advance(float Dt)
     if (Ritual && Seated()) Ritual->Tick(Dt);
     else if (Ritual) Ritual->Television();
     if (CastTeam) CastTeam->Tick(Dt);
-    if (D->bTest) Verify(Dt);
+    UpdateSignal();
+    if (D->bTest)
+    {
+        Verify(Dt);
+#if !UE_BUILD_SHIPPING
+        if (D->Signal && FScreenshotRequest::IsScreenshotRequested() && !FilmStart)
+        {
+            FVector Eye; FRotator View;
+            PC->GetPlayerViewPoint(Eye,View);
+            UE_LOG(LogTemp,Display,TEXT("CAMERA %s %s %s night=%d line=%d wake=%d ending=%d outage=%d flame=%d preset=%d reduced=%d"),
+                *FPaths::GetBaseFilename(FScreenshotRequest::GetFilename()),*Eye.ToString(),*View.ToString(),int(F.Night),int(F.WireStory.Beat),
+                int(F.Wake.Beat),int(F.Final.Beat),int(D->Outage),int(F.Lit),D->Settings->Picture,int(D->Settings->Reduced));
+        }
+        if (D->Signal && D->RunMode=="Walk" && Call)
+        {
+            int Id=F.Night==ENight::Questions?300:F.Night==ENight::Dark?301:F.Night==ENight::Dance?302:F.Night==ENight::Storm?303:0;
+            if (Id && F.Elapsed>.2 && !Observed.Contains(FString::FromInt(Id)))
+            {
+                Observed.Add(FString::FromInt(Id));
+                Save();
+                Call->Proof(Id);
+            }
+        }
+#endif
+    }
 }

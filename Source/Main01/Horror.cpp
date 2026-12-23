@@ -268,7 +268,8 @@ void FHorror::Mood(float Level)
     auto* Eye=CastChecked<AApartmentVisitor>(H.PC->GetPawn())->Eye.Get();
     auto& PP=Eye->PostProcessSettings;
     PP.bOverride_ColorGain=Level<1;
-    float Light=.055f+.945f*Level;
+    float Floor=D.Signal?.105f:.055f;
+    float Light=Floor+(1-Floor)*Level;
     PP.ColorGain=FVector4(Light,Light,Light,1);
     H.Ritual->Carrier->SetVolumeMultiplier(.17f*D.Settings->Gain(true)*Level);
     if (Level==0)
