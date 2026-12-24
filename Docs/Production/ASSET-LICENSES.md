@@ -1,5 +1,11 @@
 # Rights and release review
 
+## Phase 4A
+
+The material graphs and shader code are project-specific. The existing Cloth palette, limewash, ceramic, oxide, in-game sounds, characters and household assets retain their earlier provenance. No outside reference images, textures, fonts, recordings or new model imports were used. Evidence comes from the packaged viewport and game mixer. FFmpeg encodes the local review copy. No new purchase or distribution decision.
+
+## Earlier production
+
 Phase 2C uses original procedural meshes, bind weights, armatures and poses from Tools/Phase2C and Source/Main01/Friends.cpp. The Blender scene embeds the original T_Cloth palette. T_Beach projects the same mesh data. Its caption is rasterized using Pillow's bundled Aileron Regular. No font file is redistributed. Existing plates, charger, apartment, mix and sounds retain their earlier provenance. The casts and movements are original and use no likeness scans, motion packs, voice recordings or cloned voices. The Unreal basic cube is only used for the rehearsal backdrop. No external purchases.
 
 Phase 2B uses original geometry from Tools/Phase2B/models.py with the Phase 1B Blender helpers. Tools/Phase2B/art.py draws the portrait, newspaper, woven pattern, Mylapore print, tile fields and wear maps with the existing hand-built bitmap alphabet. Tools/Phase2B/author.py creates the materials and scene, including custom HLSL. The CRT reuses the project’s Marina artwork. All audio comes from the earlier project generators listed below. The named reference games supplied no files, characters or artwork. No new third-party media, typeface, paid asset or service was used.

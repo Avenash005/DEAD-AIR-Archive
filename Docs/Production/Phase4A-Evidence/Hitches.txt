@@ -1,0 +1,8 @@
+Peak system VRAM 4612 MiB over 578 polls
+Closed stage samples 75471, weighted mean game, render, GPU ms 2.661, 7.571, 4.332
+16 over 33 ms, 1 over 100 ms
+[2026.12.23-07.14.05:138][  6]LogTemp: Display: COST hitch stage=0 gameMs=2.55 renderMs=8.99 gpuMs=6.10
+[2026.12.23-07.14.05:138][  6]LogTemp: Display: IRAVU slow stage=0 ms=143.673 gcAge=0.609 loading=0
+[2026.12.23-07.14.05:164][  7]LogRHI: Display: Encountered a new graphics PSO: 1902698113 (PSOPrecacheState: Missed)
+[2026.12.23-07.14.05:600][ 54]LogRHI: Display: Encountered a new graphics PSO: 2281390437 (PSOPrecacheState: Missed)
+Audio underrun messages 0

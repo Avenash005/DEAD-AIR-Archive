@@ -1,0 +1,8 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=1 intensity=0.23 night=9 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS restored active light for comparison
+DEADAIR END errors=0 seated=1

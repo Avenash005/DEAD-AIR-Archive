@@ -1,0 +1,25 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=0 intensity=0.00 night=0 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+EVENING preset=0 requestedPercentage=75
+CAMERA Preset0-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+EVENING preset=1 requestedPercentage=50
+CAMERA Preset1-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+EVENING preset=2 requestedPercentage=50
+CAMERA Preset2-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+EVENING preset=0 requestedPercentage=75
+CAMERA Preset0-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+EVENING preset=1 requestedPercentage=50
+CAMERA Preset1-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+EVENING preset=2 requestedPercentage=50
+CAMERA Preset2-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+EVENING preset=0 requestedPercentage=75
+CAMERA Preset0-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+EVENING preset=1 requestedPercentage=50
+CAMERA Preset1-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+EVENING preset=2 requestedPercentage=50
+CAMERA Preset2-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+DEADAIR END errors=0 seated=0

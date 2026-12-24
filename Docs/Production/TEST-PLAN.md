@@ -1,5 +1,17 @@
 # Test gates
 
+## Phase 4A | Windows Development
+
+Run from D:\Main001. For local PowerShell scripts use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` followed by the script path and arguments. Keep at least 15 GiB free. Existing earlier builds supply the independent comparison executable and older map cooks.
+
+1. Preserve `phase4a-start`. With the 2H FinalAir.exe use `Tools\Phase4A\run.ps1 Gallery -Before` and repeat with Presets, Test, Wake, Probe and Study. Verify the ten LOOK rows match after capture. Keep both builds and the user's saves separate.
+2. For changed materials run `Tools\Phase4A\author.ps1` and `Tools\Phase4A\build.ps1`. For C++ alone on a populated stage use `build.ps1 -CodeOnly`. Run `Tools\Phase4A\dependencies.ps1` and require all five graphs plus the map graph. Check shader compilation, bindings, asserts and the executable hash.
+3. Run `Tools\Phase4A\verify.ps1` for the unrecorded walk, effect tests, recording, fixed scenes, three pictures, eight restored scenes, 16:10 check, fresh-process recovery matrix and story fixtures. Use `-UseWalk` only with a completed walk and its proof saves. Run `Tools\Phase4A\regression.ps1` separately for earlier maps. Exclude other runs and recording from timings.
+4. Run `Tools\Phase4A\run.ps1 Costs -Profile` separately, then `python Tools/Phase4A/evidence.py walk perf profile film gallery audit`. Require an end marker without failures, correct stages on reload, agreement between saved camera poses across presets, a decodable recording and working local links. Check the sample rate and longest gap. Inspect every wall time above 100 ms against nearby thread, GPU, collection, loading and pipeline messages.
+5. Use the [short review route](DISTORTED-REALITY-DESIGN.md) on the target display. Check the lighter against a wall and down the hall, contact around the chair, note, paper and photo, frame stability, visibility through the bars, attack and white doorway. Compare the saved presets with all four effects at zero, reduced motion, subtitles off, both FOV limits and different audio gains. Test speaker output and manual F5/F9. Record human findings separately from scripted assertions.
+
+## Earlier test gates
+
 Start clean and walk across the threshold. Check that only relevant verbs appear. Try first aid and plates early. Revisit completed interactions and read the paper and photograph. Test the charger before and after kitchen work. Follow the cook's request, prepare vegetables, open the bedroom, retrieve and apply the bandage. Verify persistence after restore and fresh restart. Watch Arun reach bed and the others sit around four plates. No supernatural event or objective list may appear.
 
 Exercise input gain, pause, subtitle visibility, audio settings and recovery. Use real view traces and movement when possible. Separate repositioned test steps from continuous navigation. Inspect rendered images for intersections. Measure 1080p outside capture, monitor machine GPU usage and free space, and compare original packages against phase2a-start. Report errors, missing dependencies, skipped cases and packaging limits.

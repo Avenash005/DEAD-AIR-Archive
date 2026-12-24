@@ -1,5 +1,11 @@
 # DEAD AIR | Evening picture guide
 
+## Phase 4A | FinalAir
+
+Use [the picture guide and review route](DISTORTED-REALITY-DESIGN.md) for the current Windows Development stage. Start with Distorted PSX. Look for warm plaster, a deep blue window, a clearly separated cast and fresh wear near the painted band. The regularity of the opening gives the ritual something to disturb. Keep the silhouettes still enough to read in the four-second reprieve. Restore a nearly steady picture with power. Let white landing light draw the eye without a route marker. Use the [paired frames](Phase4A-Evidence/index.html) to check the effect on clues and faces.
+
+The following 2B targets describe the preserved earlier stage. The newer grade, sampling and comfort settings are specific to the new package.
+
 The ordinary evening should feel like five people have come in from the rain. Keep the ochre light above the green dado, the red oxide floor and cool light through the grilles. Use the colour of a surface to show age. Leave a few bright edges on steel. Keep food, the first-aid box, phone and electrical fittings within the same palette as the rest of the room.
 
 ## Scene and display

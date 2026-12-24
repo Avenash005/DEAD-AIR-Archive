@@ -46,3 +46,6 @@ Docs/Production/Phase2H-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
 ArtSource/Phase2H/*.blend filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase4A-Evidence/*.png filter=lfs diff=lfs merge=lfs -text
 Docs/Production/Phase4A-Evidence/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Docs/Production/Phase4A-Evidence/*.txt text eol=lf
+Docs/Production/Phase4A-Evidence/*.csv text eol=lf
+Docs/Production/Phase4A-Evidence/*.html text eol=lf

@@ -1,0 +1,102 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=2 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=3 intensity=0.38 night=13 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS eligible after blackout
+DEADAIR PASS dialogue suppresses events
+DEADAIR PASS interaction suppresses events
+DEADAIR PASS early comfort refused
+DEADAIR PASS missed photo hint
+DEADAIR PASS missed paper hint
+DEADAIR PASS seed 1998 repeatable
+OSAI replay seed=1998 Bedroom Wall Dogs Bars Steps Dogs Wall Entrance Dogs Empty Wall Bars
+DEADAIR PASS seed 4071 repeatable
+OSAI replay seed=4071 Dogs Steps Bars Bedroom Steps PrintFall Dogs Bars Whisper Dogs Wall Empty
+DEADAIR PASS seed 870312 repeatable
+OSAI replay seed=870312 Dogs Wall Bedroom Whisper Bars PrintFall Dogs Steps Empty Bars Dogs Empty
+DEADAIR PASS different seeded draws
+OSAI bark=1 near=0 range=420.1 source=X=230.000 Y=-163.000 Z=58.000
+OSAI seed=4071 time=41.03 room=1 event=Dogs next=61.9 tension=0.52
+DEADAIR PASS active event exclusive
+DEADAIR PASS quiet gap
+DEADAIR PASS individual cooldown
+DEADAIR PASS two event history
+DEADAIR PASS cooldown expires
+OSAI bark=2 near=0 range=420.1 source=X=230.000 Y=-163.000 Z=58.000
+OSAI seed=4071 time=83.63 room=1 event=Dogs next=104.5 tension=0.52
+DEADAIR PASS two exterior barks
+OSAI bark=3 near=1 range=52.0 source=X=237.000 Y=205.000 Z=87.000
+OSAI seed=4071 time=126.23 room=1 event=Dogs next=155.4 tension=0.52
+DEADAIR PASS third bark behind listener
+CAMERA Spatial X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=90.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+OSAI seed=4071 time=128.97 room=1 event=Wall next=154.2 tension=0.52
+DEADAIR PASS wall knock anchor
+CAMERA Debug X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=90.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS window observed
+DEADAIR PASS hidden endpoints eligible
+OSAI seed=4071 time=131.70 room=1 event=Vanish next=156.5 tension=0.52
+DEADAIR PASS only approved prop moved
+CAMERA Displaced X=419.000 Y=268.000 Z=165.000 P=-52.000000 Y=87.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS unobserved window eligible
+OSAI seed=4071 time=134.30 room=1 event=Bars next=173.6 tension=0.52
+DEADAIR PASS window appears
+CAMERA Window X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=-90.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS approach dismisses watcher
+OSAI seed=4071 time=241.67 room=1 event=Bars next=281.1 tension=0.52
+CAMERA Stare X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=-90.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS stare triggers knock
+DEADAIR PASS passage clear
+OSAI seed=4071 time=245.13 room=2 event=Approach next=281.1 tension=0.05
+DEADAIR PASS silence before appearance
+CAMERA Quiet X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS visitor arrives
+CAMERA Visitor X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS rush uninterrupted
+CAMERA Approach X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+DEADAIR PASS room restored and major capped
+DEADAIR PASS saved counters damage cooldown stream
+DEADAIR PASS hall clear
+OSAI seed=4071 time=251.10 room=1 event=Approach next=287.1 tension=0.05
+DEADAIR PASS silence before appearance
+CAMERA ReducedQuiet X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+DEADAIR PASS visitor arrives
+CAMERA ReducedVisitor X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+DEADAIR PASS rush uninterrupted
+CAMERA ReducedRush X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+DEADAIR PASS room restored and major capped
+DEADAIR PASS saved counters damage cooldown stream
+CAMERA Restored X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+OSAI story=3 clock=257.07 room=1 water=0
+DEADAIR PASS no optional event during chair
+DEADAIR PASS chair recovery room 1
+OSAI story=3 clock=257.67 room=2 water=0
+DEADAIR PASS no optional event during chair
+DEADAIR PASS chair recovery room 2
+OSAI story=3 clock=258.27 room=4 water=0
+DEADAIR PASS no optional event during chair
+DEADAIR PASS chair recovery room 4
+OSAI story=6 clock=258.87 room=4 water=0
+OSAI story=7 clock=258.97 room=4 water=0
+DEADAIR PASS stay nearby alternative
+DEADAIR PASS stare and approaches counted
+DEADAIR PASS closed bedroom occludes sample
+DEADAIR PASS scare volume zero
+OSAI seed=4071 time=259.67 room=1 event=Cupboard next=288.0 tension=0.52
+OSAI seed=4071 time=259.67 room=1 event=Steel next=282.2 tension=0.30
+OSAI seed=4071 time=259.67 room=1 event=Tumbler next=279.0 tension=0.17
+OSAI seed=4071 time=259.67 room=1 event=PrintFall next=277.6 tension=0.10
+OSAI seed=4071 time=259.67 room=1 event=SeatShift next=278.1 tension=0.06
+DEADAIR PASS interrupted props settle safely
+DEADAIR PASS late exploration still eligible
+DEADAIR PASS invalid companion position recovers
+OSAI seed=4071 time=480.67 room=2 event=Approach next=516.7 tension=0.05
+DEADAIR PASS late player receives a scheduled event
+OSAI delayed event=Approach focus=None freeze=0.00 dialogue=-1.00
+DEADAIR PASS late event leaves comfort available
+OSAI story=5 clock=485.87 room=4 water=0
+DEADAIR PASS delayed return starts protected conversation
+DEADAIR PASS companion stands aside
+CAMERA Return X=809.000 Y=533.000 Z=165.000 P=-34.000000 Y=66.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+DEADAIR END errors=0 study=15

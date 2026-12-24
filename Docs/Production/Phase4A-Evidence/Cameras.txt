@@ -1,0 +1,304 @@
+LOOK is the pawn pose. CAMERA is the camera at screenshot request. Units are cm and degrees.
+Night, line, wake and ending use ENight, ELineBeat, EWake and EFinalBeat in Source/Main01/Home.h.
+2H reports LOOK for fixed room pairs only. The paired route follows the same QA inputs at a fixed 30 Hz.
+Outage and flame are story flags. They do not measure luminance or transient light intensity.
+Before Gallery EVENING preset=0 requestedPercentage=75
+Before Gallery LOOK Living X=93.000 Y=243.000 Z=90.000 P=-9.000000 Y=-17.000000 R=0.000000
+Before Gallery LOOK Kitchen X=744.000 Y=551.000 Z=90.000 P=-18.000000 Y=-4.000000 R=0.000000
+Before Gallery LOOK Table X=209.000 Y=302.000 Z=90.000 P=-30.000000 Y=58.000000 R=0.000000
+Before Gallery LOOK Paper X=252.000 Y=311.000 Z=90.000 P=-41.000000 Y=74.000000 R=0.000000
+Before Gallery LOOK Portrait X=142.000 Y=362.000 Z=90.000 P=1.000000 Y=91.000000 R=0.000000
+Before Gallery LOOK TV X=345.000 Y=157.000 Z=90.000 P=-25.000000 Y=-26.000000 R=0.000000
+Before Gallery LOOK Window X=274.000 Y=126.000 Z=90.000 P=-4.000000 Y=-100.000000 R=0.000000
+Before Gallery LOOK Entry X=158.000 Y=224.000 Z=90.000 P=-28.000000 Y=-142.000000 R=0.000000
+Before Gallery LOOK Bedroom X=713.000 Y=-90.000 Z=90.000 P=-18.000000 Y=5.000000 R=0.000000
+Before Gallery LOOK Hall X=606.000 Y=236.000 Z=90.000 P=-6.000000 Y=2.000000 R=0.000000
+After Gallery EVENING preset=1 requestedPercentage=50
+After Gallery LOOK Living X=93.000 Y=243.000 Z=90.000 P=-9.000000 Y=-17.000000 R=0.000000
+After Gallery CAMERA Living X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Kitchen X=744.000 Y=551.000 Z=90.000 P=-18.000000 Y=-4.000000 R=0.000000
+After Gallery CAMERA Kitchen X=744.000 Y=551.000 Z=165.000 P=-18.000000 Y=-4.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Table X=209.000 Y=302.000 Z=90.000 P=-30.000000 Y=58.000000 R=0.000000
+After Gallery CAMERA Table X=209.000 Y=302.000 Z=165.000 P=-30.000000 Y=58.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Paper X=252.000 Y=311.000 Z=90.000 P=-41.000000 Y=74.000000 R=0.000000
+After Gallery CAMERA Paper X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Portrait X=142.000 Y=362.000 Z=90.000 P=1.000000 Y=91.000000 R=0.000000
+After Gallery CAMERA Portrait X=142.000 Y=362.000 Z=165.000 P=1.000000 Y=91.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK TV X=345.000 Y=157.000 Z=90.000 P=-25.000000 Y=-26.000000 R=0.000000
+After Gallery CAMERA TV X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Window X=274.000 Y=126.000 Z=90.000 P=-4.000000 Y=-100.000000 R=0.000000
+After Gallery CAMERA Window X=274.000 Y=126.000 Z=165.000 P=-4.000000 Y=-100.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Entry X=158.000 Y=224.000 Z=90.000 P=-28.000000 Y=-142.000000 R=0.000000
+After Gallery CAMERA Entry X=158.000 Y=224.000 Z=165.000 P=-28.000000 Y=-142.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Bedroom X=713.000 Y=-90.000 Z=90.000 P=-18.000000 Y=5.000000 R=0.000000
+After Gallery CAMERA Bedroom X=713.000 Y=-90.000 Z=165.000 P=-18.000000 Y=5.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery LOOK Hall X=606.000 Y=236.000 Z=90.000 P=-6.000000 Y=2.000000 R=0.000000
+After Gallery CAMERA Hall X=606.000 Y=236.000 Z=165.000 P=-6.000000 Y=2.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Gallery CAMERA Settings X=606.000 Y=236.000 Z=165.000 P=-6.000000 Y=2.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=1 requestedPercentage=50
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+Before Test EVENING preset=0 requestedPercentage=75
+After Test EVENING preset=1 requestedPercentage=50
+After Test CAMERA 01-entry X=-115.000 Y=123.000 Z=165.150 P=0.000000 Y=0.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=2 requestedPercentage=50
+After Test EVENING preset=1 requestedPercentage=50
+After Test CAMERA 02-arrival X=241.753 Y=123.000 Z=165.150 P=0.000000 Y=0.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 03-weather X=141.000 Y=210.000 Z=165.000 P=-9.316876 Y=-63.279254 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 04-photo X=155.000 Y=324.000 Z=165.000 P=0.699618 Y=95.606166 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 05-news X=221.000 Y=303.000 Z=165.000 P=-35.725334 Y=60.433424 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 06-kitchen X=760.000 Y=465.000 Z=165.000 P=-11.419037 Y=-28.996407 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 07-cut X=837.000 Y=512.000 Z=165.000 P=-28.973244 Y=1.321976 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 08-bandage X=714.000 Y=-48.276 Z=165.000 P=-40.587506 Y=7.253195 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test EVENING preset=1 requestedPercentage=50
+After Test CAMERA Bandage X=714.000 Y=-48.276 Z=165.000 P=-40.587506 Y=7.253195 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 09-sleep X=750.000 Y=-139.000 Z=165.000 P=-39.671123 Y=45.430787 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 10-return X=249.000 Y=198.000 Z=165.000 P=-34.187054 Y=-37.030390 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 11-plates X=823.000 Y=589.000 Z=165.000 P=-25.908405 Y=15.255119 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 12-gather X=228.000 Y=254.000 Z=165.000 P=-52.536818 Y=-60.767183 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA 13-dinner X=177.000 Y=252.000 Z=85.000 P=-14.000000 Y=-43.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA Dinner X=177.000 Y=252.000 Z=85.000 P=-14.000000 Y=-43.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA Fifty X=177.000 Y=252.000 Z=85.000 P=-14.000000 Y=-43.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA Returning X=177.000 Y=252.000 Z=85.000 P=-14.000000 Y=-43.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Test CAMERA Board X=177.000 Y=252.000 Z=85.000 P=-30.773979 Y=-43.545912 R=-0.000000 night=1 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Touch X=177.000 Y=252.000 Z=85.000 P=-30.773979 Y=-43.545912 R=-0.000000 night=2 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Retreat X=177.000 Y=252.000 Z=165.000 P=-31.729053 Y=-36.881780 R=0.000000 night=3 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Flight X=177.000 Y=252.000 Z=165.000 P=-25.318963 Y=-24.704861 R=0.000000 night=4 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Fire X=177.000 Y=252.000 Z=165.000 P=-37.546454 Y=-39.241849 R=-0.000000 night=5 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Arrow X=177.000 Y=252.000 Z=165.000 P=-38.080087 Y=-39.876465 R=0.000000 night=5 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Relief X=177.000 Y=252.000 Z=165.000 P=-10.888332 Y=-34.796356 R=0.000000 night=6 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test CAMERA Blackout X=177.000 Y=252.000 Z=165.000 P=-10.740166 Y=-28.982140 R=0.000000 night=7 line=0 wake=0 ending=0 outage=1 flame=0 preset=1 reduced=1
+After Test CAMERA Lighter X=177.000 Y=252.000 Z=165.000 P=-11.150181 Y=-26.790719 R=0.000000 night=8 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Dance X=601.362 Y=247.556 Z=165.000 P=-17.940155 Y=-1.034196 R=0.000000 night=9 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Drag X=601.362 Y=247.556 Z=165.000 P=-56.313524 Y=-4.015016 R=0.000000 night=11 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Aftermath X=534.655 Y=247.556 Z=165.000 P=-48.339194 Y=-176.665313 R=0.000000 night=12 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Photo X=141.000 Y=385.000 Z=165.000 P=1.123087 Y=91.123303 R=0.000000 night=12 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Warning X=247.000 Y=315.000 Z=165.000 P=-41.344237 Y=70.267311 R=0.000000 night=12 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Bedroom X=664.000 Y=275.000 Z=165.000 P=-17.548401 Y=-89.510304 R=-0.000000 night=12 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Locked X=138.000 Y=128.000 Z=165.000 P=-20.449220 Y=-177.863089 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Follow X=322.228 Y=218.841 Z=165.000 P=-22.112380 Y=-128.895120 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Corner X=786.697 Y=458.480 Z=165.000 P=-23.577956 Y=68.271783 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Slide X=786.697 Y=458.480 Z=165.000 P=-31.896496 Y=-138.058262 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Scream X=786.697 Y=458.480 Z=165.000 P=-36.163475 Y=86.638706 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Comfort X=804.708 Y=519.777 Z=165.000 P=-29.319501 Y=76.216314 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Water X=804.708 Y=519.777 Z=165.000 P=-33.548686 Y=77.641315 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Decision X=804.708 Y=519.777 Z=165.000 P=-33.548686 Y=77.641315 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Pickup X=162.620 Y=299.853 Z=165.000 P=-41.466109 Y=158.336114 R=0.000000 night=13 line=1 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Phone X=162.620 Y=299.853 Z=165.000 P=-20.989099 Y=-119.193030 R=0.000000 night=13 line=3 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Visit X=162.620 Y=299.853 Z=165.000 P=-18.035000 Y=-107.295439 R=0.000000 night=13 line=4 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Payment X=162.620 Y=299.853 Z=165.000 P=-18.035000 Y=-107.295439 R=0.000000 night=13 line=5 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Empty X=162.620 Y=299.853 Z=165.000 P=-18.035000 Y=-107.295439 R=0.000000 night=13 line=6 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Reaction X=162.620 Y=299.853 Z=165.000 P=-18.035000 Y=-107.295439 R=0.000000 night=13 line=6 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Hello X=162.620 Y=299.853 Z=165.000 P=-18.035000 Y=-107.295439 R=0.000000 night=13 line=6 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Cut X=162.620 Y=299.853 Z=165.000 P=-41.704674 Y=158.512083 R=0.000000 night=13 line=7 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Panel X=841.360 Y=267.478 Z=165.000 P=3.181322 Y=-62.877108 R=-0.000000 night=13 line=9 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Disturbance X=378.926 Y=244.072 Z=165.000 P=-6.836454 Y=-139.584464 R=0.000000 night=13 line=9 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Flower X=161.850 Y=299.956 Z=165.000 P=-52.202087 Y=147.208404 R=0.000000 night=13 line=10 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Still X=834.084 Y=545.237 Z=165.000 P=-46.609525 Y=74.560444 R=-0.000000 night=13 line=12 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Grief X=834.084 Y=545.237 Z=165.000 P=-11.591998 Y=164.824843 R=0.000000 night=13 line=12 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA TwoFaces X=162.005 Y=332.907 Z=165.000 P=0.712876 Y=98.508040 R=0.000000 night=13 line=13 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Fit X=838.111 Y=264.603 Z=165.000 P=3.217059 Y=-60.151092 R=0.000000 night=13 line=14 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Test CAMERA Power X=838.111 Y=264.603 Z=165.000 P=-3.016367 Y=-177.587817 R=0.000000 night=13 line=15 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Test EVENING preset=1 requestedPercentage=50
+Before Wake EVENING preset=0 requestedPercentage=75
+After Wake EVENING preset=1 requestedPercentage=50
+After Wake CAMERA 01-Power X=843.000 Y=247.000 Z=165.000 P=-5.509046 Y=-179.698412 R=0.000000 night=13 line=15 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 02-Prediction X=336.180 Y=124.765 Z=165.000 P=-26.362627 Y=-14.681579 R=0.000000 night=13 line=15 wake=2 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 03-Recognition X=336.180 Y=124.765 Z=165.000 P=-12.664071 Y=45.531511 R=0.000000 night=13 line=15 wake=3 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 04-Door X=652.895 Y=281.093 Z=165.150 P=-20.309709 Y=-85.169758 R=0.000000 night=13 line=15 wake=4 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 05-Float X=652.895 Y=281.093 Z=165.150 P=-5.816832 Y=-83.994222 R=-0.000000 night=13 line=15 wake=5 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 06-Landing X=652.895 Y=281.093 Z=165.150 P=-15.341512 Y=-87.424217 R=0.000000 night=13 line=15 wake=6 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 07-Turn X=652.895 Y=281.093 Z=165.150 P=-8.691196 Y=-87.424248 R=-0.000000 night=13 line=15 wake=7 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 08-Whisper X=652.895 Y=281.093 Z=165.150 P=-14.473605 Y=-143.336640 R=0.000000 night=13 line=15 wake=8 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 09-Walk X=657.009 Y=459.908 Z=165.150 P=-64.080915 Y=-63.698245 R=0.000000 night=13 line=15 wake=9 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 10-Pickup X=657.009 Y=459.908 Z=165.150 P=-29.758348 Y=37.282894 R=0.000000 night=13 line=15 wake=10 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 11-Knife X=657.009 Y=459.908 Z=165.150 P=-17.138893 Y=37.283710 R=-0.000000 night=13 line=15 wake=11 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 12-Rush X=657.009 Y=459.908 Z=165.150 P=-17.138893 Y=37.283710 R=-0.000000 night=13 line=15 wake=12 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 13-Impact X=924.379 Y=245.000 Z=167.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 14-Struggle X=924.379 Y=245.000 Z=169.959 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 15-Fall X=924.379 Y=245.000 Z=170.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 16-Black X=924.379 Y=245.000 Z=165.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=14 ending=0 outage=1 flame=0 preset=1 reduced=1
+After Wake CAMERA 17-Restored X=924.379 Y=245.000 Z=165.150 P=-12.037459 Y=177.789003 R=-0.000000 night=13 line=15 wake=15 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 18-Drop X=924.379 Y=245.000 Z=165.150 P=-23.270944 Y=177.783768 R=-0.000000 night=13 line=15 wake=16 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 19-Arun X=924.379 Y=245.000 Z=165.150 P=-12.045470 Y=177.783599 R=0.000000 night=13 line=15 wake=17 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Wake CAMERA 20-Photo X=154.000 Y=344.000 Z=165.000 P=-1.195277 Y=95.988148 R=0.000000 night=13 line=15 wake=18 ending=0 outage=0 flame=0 preset=1 reduced=1
+Before Probe EVENING preset=0 requestedPercentage=75
+Before Probe EVENING preset=0 requestedPercentage=75
+After Probe EVENING preset=1 requestedPercentage=50
+After Probe CAMERA 19-Arun X=843.000 Y=245.000 Z=165.000 P=-17.230363 Y=176.762465 R=0.000000 night=13 line=15 wake=17 ending=0 outage=0 flame=0 preset=1 reduced=1
+After Probe CAMERA 21-Blackout X=546.000 Y=245.000 Z=165.000 P=-9.555879 Y=179.997948 R=0.000000 night=13 line=15 wake=18 ending=1 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 22a-Face X=546.000 Y=245.000 Z=165.000 P=5.317060 Y=14.229174 R=0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 22-Arun X=546.000 Y=245.000 Z=165.000 P=5.372191 Y=13.614698 R=0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 22b-Floor X=546.000 Y=245.000 Z=165.000 P=-43.430004 Y=13.600570 R=-0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 23-Four X=154.000 Y=344.000 Z=165.000 P=-1.198149 Y=95.983448 R=-0.000000 night=13 line=15 wake=18 ending=3 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 24-Rattle X=329.146 Y=247.766 Z=165.000 P=-44.630758 Y=-45.455848 R=0.000000 night=13 line=15 wake=18 ending=4 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 25-Opening X=329.146 Y=247.766 Z=165.000 P=-8.493831 Y=-159.002110 R=0.000000 night=13 line=15 wake=18 ending=5 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 26-Threshold X=329.146 Y=247.766 Z=165.000 P=-8.970000 Y=-159.007010 R=0.000000 night=13 line=15 wake=18 ending=6 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 27-Slam X=130.249 Y=172.372 Z=165.000 P=-17.967589 Y=-158.760335 R=0.000000 night=13 line=15 wake=18 ending=7 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 28-Silence X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=8 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 29-Strike X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=8 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 29a-Lit X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 30-Figure X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 31-Breath X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+After Probe CAMERA 32-Out X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=10 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 33-Window X=237.000 Y=100.000 Z=166.000 P=-0.000000 Y=-90.000000 R=0.000000 night=13 line=15 wake=18 ending=11 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 34-Outside X=237.000 Y=-171.000 Z=146.000 P=-0.000000 Y=-90.000000 R=0.000000 night=13 line=15 wake=18 ending=11 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 35-Street X=333.000 Y=-680.000 Z=-254.000 P=-20.389414 Y=104.294497 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 36-Neighbours X=333.423 Y=-679.396 Z=-252.792 P=-19.455808 Y=103.909633 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 37-Tilt X=350.157 Y=-655.489 Z=-204.979 P=14.148140 Y=91.354326 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 38-Balcony X=360.997 Y=-640.004 Z=-174.009 P=28.007414 Y=85.501852 R=0.000000 night=13 line=15 wake=18 ending=13 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 39-Turn X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=14 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 40-Gone X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=14 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 41-Snow X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=15 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 42-Title X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=16 outage=1 flame=0 preset=1 reduced=1
+After Probe CAMERA 43-Credits X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=17 outage=1 flame=0 preset=1 reduced=1
+After Probe EVENING preset=1 requestedPercentage=50
+Before Study EVENING preset=0 requestedPercentage=75
+After Study EVENING preset=1 requestedPercentage=50
+After Study CAMERA Spatial X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=90.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Debug X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=90.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Displaced X=419.000 Y=268.000 Z=165.000 P=-52.000000 Y=87.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Window X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=-90.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Stare X=237.000 Y=257.000 Z=165.000 P=-6.000000 Y=-90.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Quiet X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Visitor X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA Approach X=575.000 Y=244.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After Study CAMERA ReducedQuiet X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Study CAMERA ReducedVisitor X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Study CAMERA ReducedRush X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Study CAMERA Restored X=160.000 Y=220.000 Z=165.000 P=-6.000000 Y=0.000000 R=-0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After Study CAMERA Return X=809.000 Y=533.000 Z=165.000 P=-34.000000 Y=66.000000 R=0.000000 night=13 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=1
+After-0/Inspect CAMERA Beat300 X=177.000 Y=252.000 Z=85.000 P=-30.762741 Y=-43.545546 R=0.000000 night=2 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+After-1/Inspect CAMERA Beat300 X=177.000 Y=252.000 Z=85.000 P=-30.762741 Y=-43.545546 R=0.000000 night=2 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After-2/Inspect CAMERA Beat300 X=177.000 Y=252.000 Z=85.000 P=-30.762741 Y=-43.545546 R=0.000000 night=2 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+After-0/Inspect CAMERA Beat303 X=177.000 Y=252.000 Z=165.000 P=-29.895294 Y=-32.671768 R=0.000000 night=4 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+After-1/Inspect CAMERA Beat303 X=177.000 Y=252.000 Z=165.000 P=-29.895294 Y=-32.671768 R=0.000000 night=4 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After-2/Inspect CAMERA Beat303 X=177.000 Y=252.000 Z=165.000 P=-29.895294 Y=-32.671768 R=0.000000 night=4 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+After-0/Inspect CAMERA Beat301 X=177.000 Y=252.000 Z=165.000 P=-10.378403 Y=-30.944776 R=0.000000 night=7 line=0 wake=0 ending=0 outage=1 flame=0 preset=0 reduced=0
+After-1/Inspect CAMERA Beat301 X=177.000 Y=252.000 Z=165.000 P=-10.378403 Y=-30.944776 R=0.000000 night=7 line=0 wake=0 ending=0 outage=1 flame=0 preset=1 reduced=0
+After-2/Inspect CAMERA Beat301 X=177.000 Y=252.000 Z=165.000 P=-10.378403 Y=-30.944776 R=0.000000 night=7 line=0 wake=0 ending=0 outage=1 flame=0 preset=2 reduced=0
+After-0/Inspect CAMERA Beat302 X=425.122 Y=247.508 Z=165.000 P=-8.978250 Y=-0.826370 R=-0.000000 night=9 line=0 wake=0 ending=0 outage=1 flame=1 preset=0 reduced=0
+After-1/Inspect CAMERA Beat302 X=425.122 Y=247.508 Z=165.000 P=-8.978250 Y=-0.826370 R=-0.000000 night=9 line=0 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After-2/Inspect CAMERA Beat302 X=425.122 Y=247.508 Z=165.000 P=-8.978250 Y=-0.826370 R=-0.000000 night=9 line=0 wake=0 ending=0 outage=1 flame=1 preset=2 reduced=0
+After-0/Inspect CAMERA Beat10 X=160.525 Y=299.080 Z=165.000 P=-52.370081 Y=146.305155 R=0.000000 night=13 line=10 wake=0 ending=0 outage=1 flame=1 preset=0 reduced=0
+After-1/Inspect CAMERA Beat10 X=160.525 Y=299.080 Z=165.000 P=-52.370081 Y=146.305155 R=0.000000 night=13 line=10 wake=0 ending=0 outage=1 flame=1 preset=1 reduced=0
+After-2/Inspect CAMERA Beat10 X=160.525 Y=299.080 Z=165.000 P=-52.370081 Y=146.305155 R=0.000000 night=13 line=10 wake=0 ending=0 outage=1 flame=1 preset=2 reduced=0
+After-0/Inspect CAMERA Beat105 X=652.134 Y=280.725 Z=165.150 P=-12.403841 Y=-58.453377 R=0.000000 night=13 line=15 wake=5 ending=0 outage=0 flame=0 preset=0 reduced=0
+After-1/Inspect CAMERA Beat105 X=652.134 Y=280.725 Z=165.150 P=-12.403841 Y=-58.453377 R=0.000000 night=13 line=15 wake=5 ending=0 outage=0 flame=0 preset=1 reduced=0
+After-2/Inspect CAMERA Beat105 X=652.134 Y=280.725 Z=165.150 P=-12.403841 Y=-58.453377 R=0.000000 night=13 line=15 wake=5 ending=0 outage=0 flame=0 preset=2 reduced=0
+After-0/Inspect CAMERA Beat206 X=344.512 Y=244.055 Z=165.150 P=-8.488018 Y=-160.422994 R=0.000000 night=13 line=15 wake=18 ending=6 outage=1 flame=1 preset=0 reduced=0
+After-1/Inspect CAMERA Beat206 X=344.512 Y=244.055 Z=165.150 P=-8.488018 Y=-160.422994 R=0.000000 night=13 line=15 wake=18 ending=6 outage=1 flame=1 preset=1 reduced=0
+After-2/Inspect CAMERA Beat206 X=344.512 Y=244.055 Z=165.150 P=-8.488018 Y=-160.422994 R=0.000000 night=13 line=15 wake=18 ending=6 outage=1 flame=1 preset=2 reduced=0
+After-0/Inspect CAMERA Beat209 X=133.372 Y=169.864 Z=165.150 P=-6.000000 Y=6.756955 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=0 reduced=0
+After-1/Inspect CAMERA Beat209 X=133.372 Y=169.864 Z=165.150 P=-6.000000 Y=6.756955 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=0
+After-2/Inspect CAMERA Beat209 X=133.372 Y=169.864 Z=165.150 P=-6.000000 Y=6.756955 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=2 reduced=0
+After Presets CAMERA Preset0-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+After Presets CAMERA Preset1-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Presets CAMERA Preset2-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+After Presets CAMERA Preset0-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+After Presets CAMERA Preset1-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Presets CAMERA Preset2-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+After Presets CAMERA Preset0-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=0 reduced=0
+After Presets CAMERA Preset1-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Presets CAMERA Preset2-2 X=345.000 Y=157.000 Z=165.000 P=-25.000000 Y=-26.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=2 reduced=0
+After Resolution CAMERA Lines180-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines270-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines360-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines540-0 X=93.000 Y=243.000 Z=165.000 P=-9.000000 Y=-17.000000 R=-0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines180-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines270-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines360-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0
+After Resolution CAMERA Lines540-1 X=252.000 Y=311.000 Z=165.000 P=-41.000000 Y=74.000000 R=0.000000 night=0 line=0 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=0

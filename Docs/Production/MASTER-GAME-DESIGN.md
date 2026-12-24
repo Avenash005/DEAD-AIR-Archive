@@ -21,3 +21,7 @@ Reserve first-person displacement for the sudden rush. Let the returning fan and
 ## Phase 2H | Final blackout
 
 Let the player take time to read Arun's expression. The same light that reveals his stillness must later reveal the shape approaching Karthik. The front door should draw attention through ordinary corridor light and a hinge sound. After the slam, leave a long quiet gap. End the first-person experience at the living-room window. The residents' gaze takes us back to the balcony. Hold on its emptiness before the receiver title. See [ending choreography](ENDING-CHOREOGRAPHY.md).
+
+## Phase 4A | Distorted reality
+
+The developer reported 4.7/10 overall, 4/10 for graphics and horror and 8/10 each for the story and ending. Keep the locked order and ambiguity. In the [new picture](DISTORTED-REALITY-DESIGN.md), the apartment becomes less stable after the board, briefly familiar again after the fuse, then almost entirely dark except for the wick and the white landing. The player can turn down each disturbance without losing clues or story beats. Mani waits for the chair impact before moving toward Selva. Both optional figures remain conditional. A fresh human playthrough must assess whether players see them and feel threatened.

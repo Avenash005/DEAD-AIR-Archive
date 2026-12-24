@@ -1,5 +1,9 @@
 # Runtime contracts
 
+## Phase 4A | Picture ownership
+
+[Rendering architecture](RENDERING-ARCHITECTURE.md) describes the camera blendable, shared materials, private cook and UI. The [corruption controller](VISUAL-CORRUPTION-CONTROLLER.md) reads UHomeSave after story updates. It cannot move collision, choose encounters or advance the ending. Keep the three picture indices stable. Receiver preferences store four independent effect gains. The placed director retains its serialized layout. Review scripts use isolated user directories.
+
 Production map /Game/Production/L_Home inherits placed geometry and authored references from the Monsoon map. A production tag selects a separate opening component. Keep map-specific dialogue, interaction state and presentation outside prototype observation rules. Reuse the visitor, receiver, camera, pause interface, storm, spatial playback and door clearance. The default template map stays unchanged.
 
 Persist stable story facts and inventory, not pointers. Reconstruct doors, props and cast from facts at checkpoint boundaries. Separate QA, production and prototype saves. Guard prerequisites and make repeated verbs harmless. Derive prompts from the nearby subject. Character routes are authored waypoints for this compact set.

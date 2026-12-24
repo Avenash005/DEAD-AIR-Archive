@@ -1,0 +1,40 @@
+EVENING preset=0 requestedPercentage=75
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=2 barks=0 settled=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS fuse continuity and damage
+LINE speech=15 at=0.25 It's back... thank God. Just give me a minute.
+WAKE beat=1 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS Mani calls distracted viewer
+WAKE beat=2 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS future only on CRT after restoration
+WAKE beat=3 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS recognition and original programme
+WAKE beat=4 marks=6 player=X=652.895 Y=281.093 Z=90.150
+WAKE beat=5 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS elevated above floor
+WAKE beat=6 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS landed before head turn
+WAKE beat=7 marks=6 player=X=652.895 Y=281.093 Z=90.150
+WAKE beat=8 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS quiet warning
+WAKE beat=9 marks=6 player=X=652.895 Y=281.093 Z=90.150
+WAKE beat=10 marks=6 player=X=657.009 Y=459.908 Z=90.150
+WAKE beat=11 marks=6 player=X=657.009 Y=459.908 Z=90.150
+DEADAIR PASS same prop held
+WAKE beat=12 marks=6 player=X=657.009 Y=459.908 Z=90.150
+WAKE beat=13 marks=6 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS alive inside hallway window before death
+DEADAIR PASS reduced flashes retain silhouette
+WAKE beat=14 marks=6 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS black and silent before reset
+WAKE beat=15 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS radio fan hum and lamps return
+WAKE beat=16 marks=7 player=X=924.379 Y=245.000 Z=90.150
+WAKE beat=17 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS released tool and confused Arun
+WAKE beat=18 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS only Mani Ravi Selva lost and no ending
+DEADAIR PASS movement restored after displacement
+WAKE captures=81 peakVoices=0
+DEADAIR END errors=0 wake=18

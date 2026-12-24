@@ -1,0 +1,17 @@
+suite,case,description,wall_ms,game_ms,render_ms,gpu_ms
+Costs,0,No picture material,7.7282,2.3907,7.7285,5.5987
+Costs,1,Full,7.3951,2.2572,7.3946,5.5857
+Costs,2,No jitter,8.4856,2.6138,8.4862,5.6368
+Costs,3,No drift,7.0263,2.0918,7.0241,5.5597
+Costs,4,No interference,8.2753,2.5472,8.2726,5.6864
+Costs,5,No screen warp,7.8244,2.492,7.8211,5.5786
+Costs,6,No fringe,7.1681,2.2285,7.1655,5.5869
+Costs,7,No dither,7.715,2.3782,7.7085,5.5809
+Costs,8,Base wear,7.4066,2.2905,7.4037,5.5804
+Costs,9,No living glass,7.9374,2.5062,7.9342,5.6394
+LightCosts302,0,Full,7.1862,2.2914,7.1839,3.9455
+LightCosts302,1,No light shadows,6.1077,2.1541,6.1047,3.5073
+LightCosts302,2,Light off,6.0858,2.1673,6.0855,3.4958
+LightCosts206,0,Full,6.7473,2.1139,6.7479,3.6909
+LightCosts206,1,No light shadows,7.0032,2.1746,7.004,3.3864
+LightCosts206,2,Light off,6.5827,2.0597,6.5821,3.3511

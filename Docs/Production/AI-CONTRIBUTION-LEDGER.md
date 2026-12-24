@@ -1,5 +1,11 @@
 # Contribution ledger
 
+## Phase 4A | Distorted reality
+
+The developer supplied the human findings, boundaries and visual goals. Work resumed with local rendering code, material graphs, tools, a separate cook, early comparisons and design notes already present. Codex inspected this work, refreshed the staged executable, extended the Development checkpoint and lighting tests, assembled the comparison gallery and verification records, and updated production notes. Unreal renders the images. The recording uses the game viewport and stereo mix. No generated concept images, external performers, paid assets or runtime inference were used. The developer retains human visual and comfort review.
+
+## Earlier production
+
 | Owner | Contribution | Validation |
 |---|---|---|
 | Human director | Canon, creative boundaries, priorities, budget, opening scope and prior feedback | New playtest pending |

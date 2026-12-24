@@ -1,0 +1,81 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=2 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=4 intensity=0.05 night=13 wake=17 ending=0 reduced=1
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS fuse continuity and damage
+DEADAIR PASS released tool and confused Arun
+CAMERA 19-Arun X=843.000 Y=245.000 Z=165.000 P=-17.230363 Y=176.762465 R=0.000000 night=13 line=15 wake=17 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=18 marks=7 player=X=843.000 Y=245.000 Z=90.000
+DEADAIR PASS only Mani Ravi Selva lost before approach
+FINAL beat=1 time=8.167 marks=7 player=X=546.000 Y=245.000 Z=90.000
+DEADAIR PASS existing window and facade kit bound
+SIGNAL stage=5 intensity=0.68 night=13 wake=18 ending=1 reduced=1
+DEADAIR PASS approach cuts ordinary sources
+CAMERA 21-Blackout X=546.000 Y=245.000 Z=165.000 P=-9.555879 Y=179.997948 R=0.000000 night=13 line=15 wake=18 ending=1 outage=1 flame=0 preset=1 reduced=1
+DEADAIR PASS early strike blocked
+FINAL beat=2 time=10.867 marks=15 player=X=546.000 Y=245.000 Z=90.000
+CAMERA 22a-Face X=546.000 Y=245.000 Z=165.000 P=5.317060 Y=14.229174 R=0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+DEADAIR PASS suspended Arun four marks and lighter
+CAMERA 22-Arun X=546.000 Y=245.000 Z=165.000 P=5.372191 Y=13.614698 R=0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+CAMERA 22b-Floor X=546.000 Y=245.000 Z=165.000 P=-43.430004 Y=13.600570 R=-0.000000 night=13 line=15 wake=18 ending=2 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=3 time=14.667 marks=15 player=X=546.000 Y=245.000 Z=90.000
+CAMERA 23-Four X=154.000 Y=344.000 Z=165.000 P=-1.198149 Y=95.983448 R=-0.000000 night=13 line=15 wake=18 ending=3 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=4 time=20.667 marks=15 player=X=329.146 Y=247.766 Z=90.000
+DEADAIR PASS protected damage and nonblocking disturbance
+CAMERA 24-Rattle X=329.146 Y=247.766 Z=165.000 P=-44.630758 Y=-45.455848 R=0.000000 night=13 line=15 wake=18 ending=4 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=5 time=24.767 marks=15 player=X=329.146 Y=247.766 Z=90.000
+DEADAIR PASS only the landing illuminates apartment
+CAMERA 25-Opening X=329.146 Y=247.766 Z=165.000 P=-8.493831 Y=-159.002110 R=0.000000 night=13 line=15 wake=18 ending=5 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=6 time=27.233 marks=15 player=X=329.146 Y=247.766 Z=90.000
+DEADAIR PASS free approach without objective
+CAMERA 26-Threshold X=329.146 Y=247.766 Z=165.000 P=-8.970000 Y=-159.007010 R=0.000000 night=13 line=15 wake=18 ending=6 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=7 time=29.633 marks=15 player=X=132.076 Y=173.065 Z=90.000
+DEADAIR PASS slam outside player capsule
+CAMERA 27-Slam X=130.249 Y=172.372 Z=165.000 P=-17.967589 Y=-158.760335 R=0.000000 night=13 line=15 wake=18 ending=7 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=8 time=29.933 marks=15 player=X=130.249 Y=172.372 Z=90.000
+DEADAIR PASS silence and entrance sealed
+CAMERA 28-Silence X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=8 outage=1 flame=0 preset=1 reduced=1
+CAMERA 29-Strike X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=8 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=9 time=34.366 marks=15 player=X=130.249 Y=172.372 Z=90.000
+CAMERA 29a-Lit X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+DEADAIR PASS single encounter after relight
+CAMERA 30-Figure X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+CAMERA 31-Breath X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=9 outage=1 flame=1 preset=1 reduced=1
+FINAL beat=10 time=37.633 marks=15 player=X=130.249 Y=172.372 Z=90.000
+DEADAIR PASS flame extinguished
+CAMERA 32-Out X=130.249 Y=172.372 Z=165.000 P=-6.000000 Y=5.654065 R=0.000000 night=13 line=15 wake=18 ending=10 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=11 time=37.966 marks=15 player=X=130.249 Y=172.372 Z=90.000
+CAMERA 33-Window X=237.000 Y=100.000 Z=166.000 P=-0.000000 Y=-90.000000 R=0.000000 night=13 line=15 wake=18 ending=11 outage=1 flame=0 preset=1 reduced=1
+DEADAIR PASS forced through living room window
+CAMERA 34-Outside X=237.000 Y=-171.000 Z=146.000 P=-0.000000 Y=-90.000000 R=0.000000 night=13 line=15 wake=18 ending=11 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=12 time=40.433 marks=15 player=X=237.000 Y=-171.000 Z=66.000
+DEADAIR PASS residents and Karthik below
+CAMERA 35-Street X=333.000 Y=-680.000 Z=-254.000 P=-20.389414 Y=104.294497 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+CAMERA 36-Neighbours X=333.423 Y=-679.396 Z=-252.792 P=-19.455808 Y=103.909633 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+CAMERA 37-Tilt X=350.157 Y=-655.489 Z=-204.979 P=14.148140 Y=91.354326 R=0.000000 night=13 line=15 wake=18 ending=12 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=13 time=50.033 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+DEADAIR PASS figure returns on balcony
+CAMERA 38-Balcony X=360.997 Y=-640.004 Z=-174.009 P=28.007414 Y=85.501852 R=0.000000 night=13 line=15 wake=18 ending=13 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=14 time=54.533 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+CAMERA 39-Turn X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=14 outage=1 flame=0 preset=1 reduced=1
+DEADAIR PASS figure returns inside
+CAMERA 40-Gone X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=14 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=15 time=59.433 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+CAMERA 41-Snow X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=15 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=16 time=60.799 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+CAMERA 42-Title X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=16 outage=1 flame=0 preset=1 reduced=1
+FINAL beat=17 time=65.399 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+CAMERA 43-Credits X=361.000 Y=-640.000 Z=-174.000 P=28.010506 Y=85.500392 R=0.000000 night=13 line=15 wake=18 ending=17 outage=1 flame=0 preset=1 reduced=1
+DEADAIR PASS completed credits saved
+FINAL throughCredits=69.599 peakVoices=0 errors=0
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=0 intensity=0.00 night=0 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS main menu returned
+DEADAIR PASS new game on landing
+DEADAIR END errors=0 newGame=1

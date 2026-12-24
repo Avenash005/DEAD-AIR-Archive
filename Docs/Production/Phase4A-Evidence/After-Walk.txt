@@ -1,0 +1,356 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=0 intensity=0.00 night=0 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+COST hitch stage=0 gameMs=2.55 renderMs=8.99 gpuMs=6.10
+IRAVU slow stage=0 ms=143.673 gcAge=0.609 loading=0
+DEADAIR PASS walk leg 0 X=88.112 Y=123.000 Z=90.150
+DEADAIR PASS walk leg 1 X=161.620 Y=229.496 Z=90.150
+DEADAIR PASS walk leg 2 X=651.128 Y=243.703 Z=90.150
+DEADAIR PASS walk leg 3 X=667.077 Y=409.152 Z=90.150
+DEADAIR PASS walk leg 4 X=752.487 Y=461.671 Z=90.150
+DEADAIR PASS walk leg 5 X=828.250 Y=549.819 Z=90.150
+DEADAIR PASS walk leg 6 X=834.287 Y=528.879 Z=90.150
+DEADAIR PASS walk leg 7 X=670.981 Y=435.827 Z=90.150
+DEADAIR PASS walk leg 8 X=662.398 Y=266.841 Z=90.150
+DEADAIR PASS walk leg 9 X=662.971 Y=-14.190 Z=90.150
+DEADAIR PASS walk leg 10 X=703.009 Y=-40.476 Z=90.150
+DEADAIR PASS walk leg 11 X=675.094 Y=-30.622 Z=90.150
+DEADAIR PASS walk leg 12 X=663.389 Y=231.094 Z=90.150
+DEADAIR PASS walk leg 13 X=426.671 Y=238.829 Z=90.150
+DEADAIR PASS walk leg 14 X=230.927 Y=242.721 Z=90.150
+DEADAIR PASS walk leg 15 X=219.017 Y=288.519 Z=90.150
+DEADAIR PASS walk leg 16 X=250.796 Y=213.314 Z=90.150
+DEADAIR PASS walk leg 17 X=422.456 Y=237.122 Z=90.150
+DEADAIR PASS walk leg 18 X=650.323 Y=243.638 Z=90.150
+DEADAIR PASS walk leg 19 X=666.155 Y=420.497 Z=90.150
+DEADAIR PASS walk leg 20 X=815.357 Y=569.642 Z=90.150
+DEADAIR PASS walk leg 21 X=677.960 Y=434.776 Z=90.150
+DEADAIR PASS walk leg 22 X=665.695 Y=256.433 Z=90.150
+DEADAIR PASS walk leg 23 X=418.875 Y=244.477 Z=90.150
+DEADAIR PASS walk leg 24 X=239.046 Y=247.746 Z=90.150
+DEADAIR PASS continuous arrival to dinner
+DEADAIR PASS director closed during dinner
+DEADAIR PASS ordinary dinner without disturbances
+DEADAIR PASS ordinary evening showing fifty
+DEADAIR PASS single note pocketed
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+IRAVU stage=1 age=71.642517 residual=0.001808
+COST stage=0 n=9564 gameMs=2.476 renderMs=7.523 gpuMs=5.430 peakGpu=18.209 rigid=0
+IRAVU stage=2 age=73.354996 residual=0.000000
+SIGNAL stage=1 intensity=0.23 night=2 wake=0 ending=0 reduced=0
+COST stage=1 n=228 gameMs=2.539 renderMs=7.510 gpuMs=5.449 peakGpu=6.969 rigid=0
+DEADAIR PASS contextual board interaction
+DEADAIR PASS pointer travels hands free
+IRAVU stage=3 age=84.355652 residual=0.000695
+COST stage=2 n=1316 gameMs=2.730 renderMs=8.357 gpuMs=5.483 peakGpu=6.920 rigid=0
+DEADAIR PASS board rotates and movement returns
+DEADAIR PASS three distinct retreat positions
+IRAVU stage=4 age=88.363770 residual=0.008890
+COST stage=3 n=500 gameMs=2.590 renderMs=8.011 gpuMs=5.656 peakGpu=7.247 rigid=0
+COST hitch stage=4 gameMs=6.61 renderMs=33.63 gpuMs=7.12
+IRAVU slow stage=4 ms=33.560 gcAge=29.607 loading=0
+COST hitch stage=4 gameMs=7.03 renderMs=33.37 gpuMs=6.85
+IRAVU slow stage=4 ms=36.184 gcAge=29.643 loading=0
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU stage=5 age=95.361862 residual=0.006959
+COST stage=4 n=787 gameMs=2.810 renderMs=8.889 gpuMs=5.447 peakGpu=7.729 rigid=0
+DEADAIR PASS arrow targets Ravi
+IRAVU stage=6 age=100.557518 residual=0.002608
+COST stage=5 n=603 gameMs=2.758 renderMs=8.615 gpuMs=5.612 peakGpu=7.039 rigid=0
+DEADAIR PASS normal power and joke
+IRAVU stage=7 age=104.555664 residual=0.000725
+COST stage=6 n=470 gameMs=2.788 renderMs=8.515 gpuMs=5.735 peakGpu=7.188 rigid=0
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+COST hitch stage=7 gameMs=6.92 renderMs=39.44 gpuMs=3.47
+IRAVU slow stage=7 ms=48.988 gcAge=47.373 loading=0
+COST hitch stage=7 gameMs=17.95 renderMs=50.01 gpuMs=3.59
+IRAVU slow stage=7 ms=41.594 gcAge=47.415 loading=0
+IRAVU stage=8 age=108.576500 residual=0.000000
+COST stage=7 n=549 gameMs=2.840 renderMs=7.305 gpuMs=3.656 peakGpu=5.995 rigid=0
+DEADAIR PASS working pocket lighter
+COST hitch stage=8 gameMs=10.44 renderMs=62.58 gpuMs=3.91
+IRAVU slow stage=8 ms=63.774 gcAge=49.469 loading=0
+IRAVU stage=9 age=112.062424 residual=0.000000
+COST stage=8 n=427 gameMs=2.972 renderMs=8.178 gpuMs=3.955 peakGpu=5.274 rigid=0
+IRAVU stage=10 age=120.064980 residual=0.000000
+COST stage=9 n=1109 gameMs=2.544 renderMs=7.209 gpuMs=3.965 peakGpu=5.397 rigid=0
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU stage=11 age=121.720779 residual=0.000000
+COST stage=10 n=175 gameMs=3.159 renderMs=9.449 gpuMs=4.052 peakGpu=5.380 rigid=0
+SIGNAL stage=2 intensity=0.45 night=11 wake=0 ending=0 reduced=0
+IRAVU stage=12 age=125.123642 residual=0.002802
+COST stage=11 n=446 gameMs=2.803 renderMs=7.628 gpuMs=3.961 peakGpu=5.187 rigid=0
+DEADAIR PASS death and lasting damage
+COST hitch stage=12 gameMs=9.09 renderMs=31.07 gpuMs=3.73
+IRAVU slow stage=12 ms=36.861 gcAge=6.862 loading=0
+COST hitch stage=12 gameMs=16.76 renderMs=90.90 gpuMs=3.77
+IRAVU slow stage=12 ms=91.390 gcAge=6.953 loading=0
+DEADAIR PASS walk leg 61 X=649.903 Y=244.361 Z=90.000
+DEADAIR PASS walk leg 62 X=469.878 Y=244.026 Z=90.000
+DEADAIR PASS walk leg 63 X=218.617 Y=235.469 Z=90.000
+COST hitch stage=12 gameMs=11.24 renderMs=71.56 gpuMs=3.74
+IRAVU slow stage=12 ms=71.447 gcAge=14.111 loading=0
+COST hitch stage=12 gameMs=14.12 renderMs=37.28 gpuMs=3.68
+IRAVU slow stage=12 ms=34.103 gcAge=14.145 loading=0
+DEADAIR PASS walk leg 64 X=159.301 Y=334.455 Z=90.000
+DEADAIR PASS walk leg 65 X=208.238 Y=309.095 Z=90.000
+DEADAIR PASS walk leg 66 X=162.489 Y=237.690 Z=90.000
+DEADAIR PASS walk leg 67 X=130.016 Y=137.820 Z=90.000
+IRAVU stage=13 age=139.149002 residual=0.000000
+SIGNAL stage=3 intensity=0.38 night=13 wake=0 ending=0 reduced=0
+COST stage=12 n=1703 gameMs=3.010 renderMs=8.241 gpuMs=3.872 peakGpu=5.466 rigid=0
+DEADAIR PASS continuous traversal through both locks
+OSAI story=1 clock=7.81 room=1 water=0
+COST stage=13 n=1011 gameMs=2.864 renderMs=7.713 gpuMs=3.746 peakGpu=5.136 rigid=0
+OSAI story=2 clock=17.81 room=1 water=0
+COST stage=14 n=1401 gameMs=2.654 renderMs=7.140 gpuMs=3.853 peakGpu=5.260 rigid=0
+DEADAIR PASS Selva reached kitchen alive
+OSAI bark=1 near=0 range=317.0 source=X=230.000 Y=-163.000 Z=58.000
+OSAI seed=4071 time=18.10 room=1 event=Dogs next=39.0 tension=0.09
+OSAI seed=4071 time=41.51 room=1 event=Vanish next=66.3 tension=0.16
+DEADAIR PASS Mani follows within hall
+OSAI seed=4071 time=67.52 room=4 event=Steel next=95.2 tension=0.23
+OSAI story=3 clock=72.81 room=4 water=0
+COST stage=15 n=7485 gameMs=2.627 renderMs=7.347 gpuMs=3.896 peakGpu=5.527 rigid=0
+OSAI story=4 clock=81.12 room=4 water=0
+COST stage=16 n=1125 gameMs=2.616 renderMs=7.381 gpuMs=3.890 peakGpu=5.368 rigid=0
+DEADAIR PASS chair in kitchen and route open
+OSAI story=5 clock=85.12 room=4 water=0
+COST stage=17 n=547 gameMs=2.705 renderMs=7.334 gpuMs=4.007 peakGpu=5.711 rigid=0
+DEADAIR PASS Mani joined comfort
+DEADAIR PASS Mani leaves a clear view of Selva
+DEADAIR PASS no unavailable prompt during listening
+OSAI story=6 clock=95.73 room=4 water=0
+COST stage=18 n=1439 gameMs=2.687 renderMs=7.365 gpuMs=4.024 peakGpu=5.613 rigid=0
+OSAI story=7 clock=97.73 room=4 water=1
+COST stage=19 n=269 gameMs=2.683 renderMs=7.478 gpuMs=3.921 peakGpu=5.222 rigid=0
+OSAI story=8 clock=109.14 room=4 water=1
+COST stage=20 n=1605 gameMs=2.594 renderMs=7.099 gpuMs=3.972 peakGpu=5.758 rigid=0
+DEADAIR PASS water given and decision to call EB
+DEADAIR PASS mandatory facts preserved
+DEADAIR PASS optional events selected in live traversal
+DEADAIR PASS early drawer cannot grant spare
+LINE beat=1 empty=0 silent=0 marks=2
+LINE speech=1 at=0.00 Hang on, Mani.
+COST stage=22 n=1424 gameMs=2.784 renderMs=7.448 gpuMs=3.872 peakGpu=5.402 rigid=0
+DEADAIR PASS phone begins after money and both locks
+LINE beat=2 empty=0 silent=0 marks=2
+COST stage=23 n=134 gameMs=2.835 renderMs=7.405 gpuMs=3.772 peakGpu=5.321 rigid=0
+LINE beat=3 empty=0 silent=0 marks=2
+LINE speech=3 at=0.00 We've lost power. Could you come take a look?
+COST stage=24 n=379 gameMs=2.767 renderMs=7.644 gpuMs=3.740 peakGpu=5.333 rigid=0
+COST hitch stage=25 gameMs=11.56 renderMs=39.80 gpuMs=4.08
+IRAVU slow stage=13 ms=40.022 gcAge=19.362 loading=0
+COST hitch stage=25 gameMs=15.28 renderMs=45.31 gpuMs=4.04
+IRAVU slow stage=13 ms=44.319 gcAge=19.407 loading=0
+DEADAIR PASS receiver lifted
+LINE beat=4 empty=0 silent=0 marks=2
+LINE speech=4 at=0.00 What? I was just at your flat.
+COST stage=25 n=648 gameMs=2.866 renderMs=7.488 gpuMs=3.965 peakGpu=5.513 rigid=0
+DEADAIR PASS ordinary visitor claim
+LINE speech=4 at=4.85 What do you mean?
+LINE speech=4 at=7.50 You called me, remember? I came over and fixed the fuse.
+DEADAIR PASS prior call and repair
+LINE speech=4 at=13.00 When did you come here?
+LINE beat=5 empty=0 silent=0 marks=2
+LINE speech=5 at=0.00 You paid me fifty rupees yourself.
+COST stage=26 n=2353 gameMs=2.517 renderMs=6.797 gpuMs=4.000 peakGpu=5.792 rigid=0
+DEADAIR PASS personal payment before pocket check
+LINE speech=5 at=3.25 I've only just left your place.
+DEADAIR PASS just left claim
+LINE beat=6 empty=1 silent=0 marks=2
+LINE speech=6 at=0.00 But none of us saw you here...
+COST stage=27 n=963 gameMs=2.534 renderMs=6.920 gpuMs=3.969 peakGpu=5.467 rigid=0
+LINE speech=6 at=3.75 Mani... my money's gone.
+DEADAIR PASS empty pocket revealed
+LINE speech=6 at=6.95 What are you saying?
+DEADAIR PASS Mani hears and reacts
+LINE speech=6 at=9.50 I had fifty rupees in my pocket. It's gone.
+LINE speech=6 at=15.00 Hello? Are you there?
+LINE beat=7 empty=1 silent=0 marks=2
+COST stage=28 n=2424 gameMs=2.574 renderMs=7.116 gpuMs=3.984 peakGpu=5.766 rigid=0
+DEADAIR PASS disconnect and silence
+LINE beat=8 empty=1 silent=0 marks=2
+LINE speech=8 at=0.00 I was right by the door. Nobody came in.
+COST stage=29 n=789 gameMs=2.571 renderMs=7.361 gpuMs=3.762 peakGpu=5.226 rigid=0
+LINE speech=8 at=5.20 He says he fixed it. We've still got no power.
+LINE speech=8 at=10.00 The line's dead too. Let's check the fuse box.
+DEADAIR PASS no repeat call
+LINE beat=9 empty=1 silent=0 marks=2
+LINE speech=9 at=0.00 There used to be a little flower here. It's missing.
+COST stage=30 n=2563 gameMs=2.732 renderMs=7.487 gpuMs=3.982 peakGpu=5.727 rigid=0
+LINE speech=9 at=4.40 I put the spare in the drawer under the phone.
+COST hitch stage=31 gameMs=8.90 renderMs=34.96 gpuMs=3.89
+IRAVU slow stage=13 ms=35.819 gcAge=32.917 loading=0
+OSAI seed=4071 time=205.06 room=1 event=Curtains next=231.5 tension=0.14
+DEADAIR PASS quiet investigation event
+LINE beat=10 empty=1 silent=0 marks=2
+COST stage=31 n=5130 gameMs=2.656 renderMs=7.350 gpuMs=3.864 peakGpu=5.575 rigid=0
+LINE speech=10 at=0.90 Here. The same flower.
+LINE beat=11 empty=1 silent=0 marks=2
+COST stage=32 n=313 gameMs=2.575 renderMs=7.009 gpuMs=3.732 peakGpu=5.321 rigid=0
+DEADAIR PASS Selva transition offscreen after pickup
+COST hitch stage=33 gameMs=8.49 renderMs=35.69 gpuMs=3.77
+IRAVU slow stage=13 ms=38.184 gcAge=7.116 loading=0
+COST hitch stage=33 gameMs=12.19 renderMs=48.15 gpuMs=3.80
+IRAVU slow stage=13 ms=46.936 gcAge=7.163 loading=0
+LINE speech=11 at=4.00 Selva? ... Say something, please.
+DEADAIR PASS premature restoration refused
+LINE beat=12 empty=1 silent=1 marks=6
+COST stage=33 n=1197 gameMs=2.756 renderMs=7.380 gpuMs=3.894 peakGpu=5.324 rigid=0
+LINE speech=12 at=1.50 Selva... look at me.
+DEADAIR PASS discovery precedes power with two marks
+LINE speech=12 at=5.00 He was talking to us just now... Selva!
+LINE speech=12 at=10.00 He's not breathing, Mani... he's gone.
+LINE speech=12 at=15.00 Arun... he's in there all alone.
+LINE beat=13 empty=1 silent=1 marks=6
+COST stage=34 n=2680 gameMs=2.740 renderMs=7.462 gpuMs=3.981 peakGpu=5.743 rigid=0
+LINE speech=13 at=0.40 Stay with me. We need the lights back.
+DEADAIR PASS changed photograph inspected
+LINE beat=14 empty=1 silent=1 marks=6
+COST stage=35 n=2274 gameMs=2.745 renderMs=7.379 gpuMs=3.879 peakGpu=5.407 rigid=0
+LINE beat=15 empty=1 silent=1 marks=6
+COST stage=36 n=310 gameMs=2.634 renderMs=7.386 gpuMs=4.009 peakGpu=5.339 rigid=0
+LINE speech=15 at=0.25 It's back... thank God. Just give me a minute.
+DEADAIR PASS both doors stay locked
+DEADAIR PASS CRT headline and first death damage persist
+DEADAIR PASS chair persists
+DEADAIR PASS kitchen tool stays scenery
+DEADAIR PASS only expected faces crossed
+DEADAIR PASS lighter and circuit agree
+DEADAIR PASS lights fan hum radio and fitted flower
+DEADAIR PASS no further chapter or duplicate part
+COST stage=37 n=705 gameMs=2.885 renderMs=8.516 gpuMs=5.166 peakGpu=6.863 rigid=0
+DEADAIR PASS fuse continuity and damage
+WAKE beat=1 marks=6 player=X=336.763 Y=125.606 Z=90.000
+COST stage=38 n=706 gameMs=2.821 renderMs=8.482 gpuMs=5.356 peakGpu=6.928 rigid=0
+DEADAIR PASS Mani calls distracted viewer
+WAKE beat=2 marks=6 player=X=336.763 Y=125.606 Z=90.000
+COST stage=39 n=370 gameMs=2.786 renderMs=7.689 gpuMs=4.872 peakGpu=6.681 rigid=0
+DEADAIR PASS future only on CRT after restoration
+WAKE beat=3 marks=6 player=X=336.763 Y=125.606 Z=90.000
+COST stage=40 n=783 gameMs=2.771 renderMs=8.563 gpuMs=5.496 peakGpu=8.835 rigid=0
+DEADAIR PASS recognition and original programme
+WAKE beat=4 marks=6 player=X=652.134 Y=280.725 Z=90.150
+SIGNAL stage=4 intensity=0.55 night=13 wake=4 ending=0 reduced=0
+COST stage=41 n=999 gameMs=2.963 renderMs=9.016 gpuMs=5.334 peakGpu=7.660 rigid=0
+WAKE beat=5 marks=6 player=X=652.134 Y=280.725 Z=90.150
+COST stage=42 n=576 gameMs=2.823 renderMs=8.687 gpuMs=5.573 peakGpu=7.281 rigid=0
+DEADAIR PASS elevated above floor
+WAKE beat=6 marks=6 player=X=652.134 Y=280.725 Z=90.150
+COST stage=43 n=673 gameMs=2.944 renderMs=8.919 gpuMs=5.520 peakGpu=7.003 rigid=0
+DEADAIR PASS landed before head turn
+WAKE beat=7 marks=6 player=X=652.134 Y=280.725 Z=90.150
+COST stage=44 n=221 gameMs=2.669 renderMs=8.152 gpuMs=5.612 peakGpu=7.139 rigid=0
+WAKE beat=8 marks=6 player=X=652.134 Y=280.725 Z=90.150
+COST stage=45 n=329 gameMs=3.272 renderMs=10.654 gpuMs=5.684 peakGpu=7.232 rigid=0
+DEADAIR PASS quiet warning
+WAKE beat=9 marks=6 player=X=652.134 Y=280.725 Z=90.150
+COST stage=46 n=336 gameMs=2.942 renderMs=8.929 gpuMs=5.516 peakGpu=6.880 rigid=0
+WAKE beat=10 marks=6 player=X=657.031 Y=459.500 Z=90.150
+COST stage=47 n=1466 gameMs=2.943 renderMs=8.869 gpuMs=5.383 peakGpu=7.359 rigid=0
+WAKE beat=11 marks=6 player=X=657.031 Y=459.500 Z=90.150
+COST stage=48 n=375 gameMs=2.914 renderMs=8.541 gpuMs=5.208 peakGpu=6.668 rigid=0
+DEADAIR PASS same prop held
+WAKE beat=12 marks=6 player=X=780.536 Y=246.322 Z=90.150
+COST stage=49 n=593 gameMs=2.825 renderMs=8.442 gpuMs=5.052 peakGpu=6.688 rigid=0
+WAKE beat=13 marks=6 player=X=917.928 Y=245.131 Z=90.150
+COST stage=50 n=136 gameMs=2.881 renderMs=8.481 gpuMs=4.811 peakGpu=6.536 rigid=0
+DEADAIR PASS alive inside hallway window before death
+COST hitch stage=51 gameMs=9.61 renderMs=36.87 gpuMs=5.24
+IRAVU slow stage=13 ms=34.743 gcAge=7.979 loading=0
+WAKE beat=14 marks=6 player=X=917.928 Y=245.131 Z=90.150
+COST stage=51 n=626 gameMs=2.815 renderMs=7.988 gpuMs=4.487 peakGpu=6.973 rigid=0
+DEADAIR PASS black and silent before reset
+WAKE beat=15 marks=7 player=X=917.928 Y=245.131 Z=90.150
+COST stage=52 n=463 gameMs=2.764 renderMs=7.154 gpuMs=3.179 peakGpu=6.206 rigid=0
+DEADAIR PASS radio fan hum and lamps return
+WAKE beat=16 marks=7 player=X=917.928 Y=245.131 Z=90.150
+COST stage=53 n=317 gameMs=2.732 renderMs=8.188 gpuMs=5.094 peakGpu=6.398 rigid=0
+WAKE beat=17 marks=7 player=X=917.928 Y=245.131 Z=90.150
+COST stage=54 n=177 gameMs=2.942 renderMs=9.105 gpuMs=5.109 peakGpu=6.731 rigid=0
+DEADAIR PASS released tool and confused Arun
+WAKE beat=18 marks=7 player=X=917.928 Y=245.131 Z=90.150
+COST stage=55 n=813 gameMs=2.776 renderMs=8.369 gpuMs=5.159 peakGpu=6.640 rigid=0
+DEADAIR PASS only Mani Ravi Selva lost before approach
+FINAL beat=1 time=514.038 marks=7 player=X=817.796 Y=247.097 Z=90.150
+DEADAIR PASS existing window and facade kit bound
+SIGNAL stage=5 intensity=0.68 night=13 wake=18 ending=1 reduced=0
+COST stage=56 n=247 gameMs=2.770 renderMs=8.501 gpuMs=5.117 peakGpu=6.629 rigid=0
+DEADAIR PASS approach cuts ordinary sources
+DEADAIR PASS early strike blocked
+FINAL beat=2 time=516.675 marks=15 player=X=817.796 Y=247.097 Z=90.150
+COST stage=61 n=367 gameMs=2.632 renderMs=7.176 gpuMs=3.069 peakGpu=6.382 rigid=0
+DEADAIR PASS suspended Arun four marks and lighter
+FINAL beat=3 time=520.476 marks=15 player=X=817.796 Y=247.097 Z=90.150
+COST stage=62 n=450 gameMs=2.865 renderMs=8.453 gpuMs=3.406 peakGpu=4.730 rigid=0
+FINAL beat=4 time=526.485 marks=15 player=X=344.512 Y=244.055 Z=90.150
+COST stage=63 n=812 gameMs=2.509 renderMs=7.395 gpuMs=3.382 peakGpu=4.767 rigid=0
+DEADAIR PASS protected damage and nonblocking disturbance
+FINAL beat=5 time=530.590 marks=15 player=X=344.512 Y=244.055 Z=90.150
+COST stage=64 n=549 gameMs=2.540 renderMs=7.484 gpuMs=3.340 peakGpu=4.709 rigid=0
+DEADAIR PASS only the landing illuminates apartment
+FINAL beat=6 time=533.043 marks=15 player=X=344.512 Y=244.055 Z=90.150
+COST stage=65 n=320 gameMs=2.597 renderMs=7.659 gpuMs=3.860 peakGpu=5.451 rigid=0
+DEADAIR PASS free approach without objective
+FINAL beat=7 time=535.516 marks=15 player=X=134.546 Y=170.277 Z=90.150
+COST stage=66 n=355 gameMs=2.397 renderMs=6.966 gpuMs=3.606 peakGpu=4.960 rigid=0
+DEADAIR PASS slam outside player capsule
+FINAL beat=8 time=535.810 marks=15 player=X=133.372 Y=169.864 Z=90.150
+COST stage=67 n=38 gameMs=2.638 renderMs=7.656 gpuMs=3.545 peakGpu=4.528 rigid=0
+DEADAIR PASS silence and entrance sealed
+FINAL beat=9 time=540.203 marks=15 player=X=133.372 Y=169.864 Z=90.150
+COST stage=68 n=634 gameMs=2.582 renderMs=6.933 gpuMs=3.201 peakGpu=4.781 rigid=0
+DEADAIR PASS single encounter after relight
+FINAL beat=10 time=543.449 marks=15 player=X=133.372 Y=169.864 Z=90.150
+COST stage=69 n=419 gameMs=2.620 renderMs=7.740 gpuMs=3.589 peakGpu=4.856 rigid=0
+DEADAIR PASS flame extinguished
+FINAL beat=11 time=543.765 marks=15 player=X=133.372 Y=169.864 Z=90.150
+COST stage=70 n=37 gameMs=3.063 renderMs=8.561 gpuMs=3.193 peakGpu=4.045 rigid=0
+DEADAIR PASS forced through living room window
+FINAL beat=12 time=546.216 marks=15 player=X=237.000 Y=-248.000 Z=-8.000
+COST stage=71 n=397 gameMs=2.227 renderMs=6.176 gpuMs=3.700 peakGpu=5.096 rigid=0
+DEADAIR PASS residents and Karthik below
+FINAL beat=13 time=555.816 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+COST stage=72 n=1453 gameMs=2.369 renderMs=6.606 gpuMs=3.668 peakGpu=5.093 rigid=0
+DEADAIR PASS figure returns on balcony
+FINAL beat=14 time=560.318 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+COST stage=73 n=717 gameMs=2.235 renderMs=6.278 gpuMs=3.665 peakGpu=5.028 rigid=0
+DEADAIR PASS figure returns inside
+FINAL beat=15 time=565.221 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+COST stage=74 n=768 gameMs=2.281 renderMs=6.384 gpuMs=3.656 peakGpu=4.976 rigid=0
+FINAL beat=16 time=566.563 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+COST stage=75 n=222 gameMs=2.308 renderMs=6.042 gpuMs=3.642 peakGpu=4.800 rigid=0
+FINAL beat=17 time=571.167 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+COST stage=76 n=682 gameMs=2.422 renderMs=6.746 gpuMs=3.685 peakGpu=4.971 rigid=0
+DEADAIR PASS completed credits saved
+FINAL throughCredits=575.371 peakVoices=3 errors=0
+IRAVU workUs=80.05 peakOneShots=5
+IRAVU ritual n=4225 fps=119.98 low1=39.94 median=7.79 p95=12.65 p99=20.35 worst=48.99
+IRAVU death n=2010 fps=133.41 low1=47.52 median=7.03 p95=11.11 p99=18.41 worst=27.42
+IRAVU route n=76100 fps=132.31 low1=47.07 median=7.08 p95=11.16 p99=17.62 worst=143.67
+IRAVU ending n=8849 fps=144.26 low1=62.95 median=6.64 p95=9.80 p99=12.90 worst=23.46
+IRAVU exterior n=2938 fps=154.59 low1=85.24 median=6.29 p95=8.75 p99=10.57 worst=16.87
+IRAVU throughFuse n=57046 fps=133.86 low1=46.49 median=6.98 p95=10.96 p99=17.56 worst=143.67
+IRAVU wake n=19055 fps=127.89 low1=48.93 median=7.43 p95=11.63 p99=17.77 worst=34.74
+IRAVU prediction n=783 fps=116.76 low1=56.72 median=8.22 p95=12.09 p99=14.94 worst=25.65
+IRAVU possession n=4569 fps=112.73 low1=47.20 median=8.38 p95=13.08 p99=18.91 worst=25.96
+IRAVU attack n=762 fps=123.78 low1=37.91 median=7.60 p95=11.71 p99=23.16 worst=34.74
+IRAVU explore n=58223 fps=133.47 low1=49.41 median=7.04 p95=11.06 p99=17.36 worst=46.94
+IRAVU telephone n=7690 fps=141.18 low1=57.29 median=6.69 p95=10.14 p99=13.47 worst=44.32
+IRAVU investigation n=14157 fps=135.18 low1=47.18 median=6.90 p95=11.02 p99=18.17 worst=46.94
+IRAVU restoration n=1015 fps=122.30 low1=49.39 median=7.45 p95=14.10 p99=19.07 worst=21.63
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=0 intensity=0.00 night=0 wake=0 ending=0 reduced=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS main menu returned
+DEADAIR PASS new game on landing
+DEADAIR END errors=0 newGame=1

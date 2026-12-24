@@ -1,0 +1,63 @@
+EVENING preset=1 requestedPercentage=50
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=2 barks=0 settled=0
+SIGNAL panels=33 panes=4
+SIGNAL stage=3 intensity=0.04 night=13 wake=0 ending=0 reduced=1
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS fuse continuity and damage
+LINE speech=15 at=0.25 It's back... thank God. Just give me a minute.
+CAMERA 01-Power X=843.000 Y=247.000 Z=165.000 P=-5.509046 Y=-179.698412 R=0.000000 night=13 line=15 wake=0 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=1 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS Mani calls distracted viewer
+WAKE beat=2 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS future only on CRT after restoration
+CAMERA 02-Prediction X=336.180 Y=124.765 Z=165.000 P=-26.362627 Y=-14.681579 R=0.000000 night=13 line=15 wake=2 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=3 marks=6 player=X=336.180 Y=124.765 Z=90.000
+DEADAIR PASS recognition and original programme
+CAMERA 03-Recognition X=336.180 Y=124.765 Z=165.000 P=-12.664071 Y=45.531511 R=0.000000 night=13 line=15 wake=3 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=4 marks=6 player=X=652.895 Y=281.093 Z=90.150
+SIGNAL stage=4 intensity=0.55 night=13 wake=4 ending=0 reduced=1
+CAMERA 04-Door X=652.895 Y=281.093 Z=165.150 P=-20.309709 Y=-85.169758 R=0.000000 night=13 line=15 wake=4 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=5 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS elevated above floor
+CAMERA 05-Float X=652.895 Y=281.093 Z=165.150 P=-5.816832 Y=-83.994222 R=-0.000000 night=13 line=15 wake=5 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=6 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS landed before head turn
+CAMERA 06-Landing X=652.895 Y=281.093 Z=165.150 P=-15.341512 Y=-87.424217 R=0.000000 night=13 line=15 wake=6 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=7 marks=6 player=X=652.895 Y=281.093 Z=90.150
+CAMERA 07-Turn X=652.895 Y=281.093 Z=165.150 P=-8.691196 Y=-87.424248 R=-0.000000 night=13 line=15 wake=7 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=8 marks=6 player=X=652.895 Y=281.093 Z=90.150
+DEADAIR PASS quiet warning
+CAMERA 08-Whisper X=652.895 Y=281.093 Z=165.150 P=-14.473605 Y=-143.336640 R=0.000000 night=13 line=15 wake=8 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=9 marks=6 player=X=652.895 Y=281.093 Z=90.150
+CAMERA 09-Walk X=657.009 Y=459.908 Z=165.150 P=-64.080915 Y=-63.698245 R=0.000000 night=13 line=15 wake=9 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=10 marks=6 player=X=657.009 Y=459.908 Z=90.150
+CAMERA 10-Pickup X=657.009 Y=459.908 Z=165.150 P=-29.758348 Y=37.282894 R=0.000000 night=13 line=15 wake=10 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=11 marks=6 player=X=657.009 Y=459.908 Z=90.150
+DEADAIR PASS same prop held
+CAMERA 11-Knife X=657.009 Y=459.908 Z=165.150 P=-17.138893 Y=37.283710 R=-0.000000 night=13 line=15 wake=11 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=12 marks=6 player=X=657.009 Y=459.908 Z=90.150
+CAMERA 12-Rush X=657.009 Y=459.908 Z=165.150 P=-17.138893 Y=37.283710 R=-0.000000 night=13 line=15 wake=12 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=13 marks=6 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS alive inside hallway window before death
+CAMERA 13-Impact X=924.379 Y=245.000 Z=167.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+CAMERA 14-Struggle X=924.379 Y=245.000 Z=169.959 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+DEADAIR PASS reduced flashes retain silhouette
+CAMERA 15-Fall X=924.379 Y=245.000 Z=170.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=13 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=14 marks=6 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS black and silent before reset
+CAMERA 16-Black X=924.379 Y=245.000 Z=165.150 P=-11.000000 Y=180.000000 R=0.000000 night=13 line=15 wake=14 ending=0 outage=1 flame=0 preset=1 reduced=1
+WAKE beat=15 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS radio fan hum and lamps return
+CAMERA 17-Restored X=924.379 Y=245.000 Z=165.150 P=-12.037459 Y=177.789003 R=-0.000000 night=13 line=15 wake=15 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=16 marks=7 player=X=924.379 Y=245.000 Z=90.150
+CAMERA 18-Drop X=924.379 Y=245.000 Z=165.150 P=-23.270944 Y=177.783768 R=-0.000000 night=13 line=15 wake=16 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=17 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS released tool and confused Arun
+CAMERA 19-Arun X=924.379 Y=245.000 Z=165.150 P=-12.045470 Y=177.783599 R=0.000000 night=13 line=15 wake=17 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE beat=18 marks=7 player=X=924.379 Y=245.000 Z=90.150
+DEADAIR PASS only Mani Ravi Selva lost and no ending
+DEADAIR PASS movement restored after displacement
+CAMERA 20-Photo X=154.000 Y=344.000 Z=165.000 P=-1.195277 Y=95.988148 R=0.000000 night=13 line=15 wake=18 ending=0 outage=0 flame=0 preset=1 reduced=1
+WAKE captures=81 peakVoices=0
+DEADAIR END errors=0 wake=18

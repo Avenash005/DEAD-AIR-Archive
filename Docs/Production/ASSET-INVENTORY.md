@@ -1,5 +1,19 @@
 # Production inventory
 
+## Phase 4A | FinalAir
+
+| Package under /Game/Signal4A | Source and use |
+|---|---|
+| M_Signal | [Point-sampled camera shader](../../Tools/Phase4A/Signal.hlsl), one dynamic instance shared with the ending camera |
+| M_Masonry | Limewash, Oxide and Ceramic instances reuse Evening textures across 33 panels |
+| M_Cast | Cloth palette from Ritual on the six poseable components, with a separate instance for Arun |
+| M_Monsoon | Four nonblocking glass sheets over existing window openings |
+| M_Lumen | Existing flame geometry and the false exit panel, with separate tints |
+
+[Graph source](../../Tools/Phase4A/author.py) and [bindings](../../Source/Main01/Signal4A.cpp) are editable. All twelve tracked levels, original meshes, rigs and motion sources remain in place. The [review gallery](Phase4A-Evidence/index.html) contains output from the game.
+
+## Earlier production
+
 | Source | Reuse | Boundary |
 |---|---|---|
 | Phase1B | Apartment, furniture, phone, pot, papers, dishes, prints and lighting | See ../Phase1B-Evidence/manifest.json |

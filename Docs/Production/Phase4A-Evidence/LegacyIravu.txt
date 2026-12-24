@@ -1,0 +1,157 @@
+EVENING preset=0 requestedPercentage=75
+IRAVU flights=9 lamps=13 emitters=6
+DEADAIR READY stage=0 bindings=25
+COST hitch stage=0 gameMs=3.59 renderMs=22.36 gpuMs=16.43
+IRAVU slow stage=0 ms=808.752 gcAge=1.491 loading=0
+COST hitch stage=0 gameMs=9.53 renderMs=809.29 gpuMs=16.43
+IRAVU slow stage=0 ms=48.118 gcAge=1.539 loading=0
+COST hitch stage=0 gameMs=2.96 renderMs=21.81 gpuMs=14.58
+IRAVU slow stage=0 ms=526.016 gcAge=2.131 loading=0
+COST hitch stage=0 gameMs=6.06 renderMs=532.49 gpuMs=14.25
+IRAVU slow stage=0 ms=33.234 gcAge=2.164 loading=0
+DEADAIR PASS walk leg 0 X=88.530 Y=123.000 Z=90.150
+DEADAIR PASS walk leg 1 X=161.619 Y=230.177 Z=90.150
+DEADAIR PASS walk leg 2 X=653.083 Y=243.673 Z=90.150
+DEADAIR PASS walk leg 3 X=666.898 Y=409.750 Z=90.150
+DEADAIR PASS walk leg 4 X=752.872 Y=461.324 Z=90.150
+DEADAIR PASS walk leg 5 X=828.205 Y=549.685 Z=90.150
+DEADAIR PASS walk leg 6 X=834.308 Y=528.697 Z=90.150
+COST hitch stage=0 gameMs=6.38 renderMs=27.23 gpuMs=15.33
+IRAVU slow stage=0 ms=33.226 gcAge=6.688 loading=0
+COST hitch stage=0 gameMs=14.85 renderMs=86.73 gpuMs=9.64
+IRAVU slow stage=0 ms=130.939 gcAge=6.818 loading=0
+COST hitch stage=0 gameMs=34.65 renderMs=84.29 gpuMs=9.64
+IRAVU slow stage=0 ms=34.345 gcAge=6.853 loading=0
+DEADAIR PASS walk leg 7 X=670.510 Y=435.546 Z=90.150
+COST hitch stage=0 gameMs=8.14 renderMs=41.75 gpuMs=15.58
+IRAVU slow stage=0 ms=41.247 gcAge=7.630 loading=0
+DEADAIR PASS walk leg 8 X=662.560 Y=265.008 Z=90.150
+DEADAIR PASS walk leg 9 X=662.982 Y=-15.775 Z=90.150
+DEADAIR PASS walk leg 10 X=704.255 Y=-39.757 Z=90.150
+DEADAIR PASS walk leg 11 X=673.452 Y=-29.728 Z=90.150
+DEADAIR PASS walk leg 12 X=663.506 Y=231.688 Z=90.150
+DEADAIR PASS walk leg 13 X=425.595 Y=238.632 Z=90.150
+DEADAIR PASS walk leg 14 X=230.134 Y=242.725 Z=90.150
+DEADAIR PASS walk leg 15 X=220.510 Y=289.736 Z=90.150
+DEADAIR PASS walk leg 16 X=251.494 Y=212.267 Z=90.150
+DEADAIR PASS walk leg 17 X=423.095 Y=237.130 Z=90.150
+DEADAIR PASS walk leg 18 X=652.021 Y=243.658 Z=90.150
+DEADAIR PASS walk leg 19 X=666.038 Y=421.780 Z=90.150
+DEADAIR PASS walk leg 20 X=815.585 Y=569.688 Z=90.150
+DEADAIR PASS walk leg 21 X=676.972 Y=433.796 Z=90.150
+DEADAIR PASS walk leg 22 X=665.772 Y=255.298 Z=90.150
+COST hitch stage=0 gameMs=4.46 renderMs=27.96 gpuMs=11.78
+IRAVU slow stage=0 ms=34.548 gcAge=17.849 loading=0
+COST hitch stage=0 gameMs=8.14 renderMs=33.92 gpuMs=14.11
+IRAVU slow stage=0 ms=41.503 gcAge=17.910 loading=0
+COST hitch stage=0 gameMs=17.24 renderMs=69.09 gpuMs=8.29
+IRAVU slow stage=0 ms=70.492 gcAge=17.980 loading=0
+COST hitch stage=0 gameMs=23.96 renderMs=83.67 gpuMs=10.43
+IRAVU slow stage=0 ms=73.062 gcAge=18.053 loading=0
+DEADAIR PASS walk leg 23 X=418.526 Y=244.586 Z=90.150
+DEADAIR PASS walk leg 24 X=238.690 Y=247.775 Z=90.150
+COST hitch stage=0 gameMs=11.23 renderMs=67.42 gpuMs=10.62
+IRAVU slow stage=0 ms=77.962 gcAge=21.634 loading=0
+COST hitch stage=0 gameMs=27.24 renderMs=91.89 gpuMs=14.92
+IRAVU slow stage=0 ms=81.090 gcAge=21.715 loading=0
+COST hitch stage=0 gameMs=8.36 renderMs=78.94 gpuMs=11.00
+IRAVU slow stage=0 ms=87.723 gcAge=22.604 loading=0
+COST hitch stage=0 gameMs=19.71 renderMs=58.56 gpuMs=17.25
+IRAVU slow stage=0 ms=50.450 gcAge=22.655 loading=0
+DEADAIR PASS continuous arrival to dinner
+DEADAIR PASS ordinary dinner without disturbances
+COST hitch stage=0 gameMs=8.26 renderMs=76.87 gpuMs=10.47
+IRAVU slow stage=0 ms=99.169 gcAge=23.244 loading=0
+COST hitch stage=0 gameMs=34.09 renderMs=63.89 gpuMs=11.01
+IRAVU slow stage=0 ms=42.200 gcAge=23.286 loading=0
+COST hitch stage=0 gameMs=6.59 renderMs=34.14 gpuMs=11.46
+IRAVU slow stage=0 ms=37.558 gcAge=24.087 loading=0
+COST hitch stage=0 gameMs=10.72 renderMs=84.23 gpuMs=9.74
+IRAVU slow stage=0 ms=90.476 gcAge=24.177 loading=0
+COST hitch stage=0 gameMs=8.24 renderMs=47.12 gpuMs=10.88
+IRAVU slow stage=0 ms=61.520 gcAge=26.449 loading=0
+COST hitch stage=0 gameMs=26.25 renderMs=58.63 gpuMs=11.26
+IRAVU slow stage=0 ms=45.554 gcAge=26.495 loading=0
+COST hitch stage=0 gameMs=8.70 renderMs=38.73 gpuMs=8.76
+IRAVU slow stage=0 ms=52.120 gcAge=27.292 loading=0
+COST hitch stage=0 gameMs=25.92 renderMs=102.98 gpuMs=9.23
+IRAVU slow stage=0 ms=93.589 gcAge=27.386 loading=0
+COST hitch stage=0 gameMs=8.45 renderMs=43.10 gpuMs=8.66
+IRAVU slow stage=0 ms=49.175 gcAge=28.069 loading=0
+COST hitch stage=0 gameMs=10.50 renderMs=34.02 gpuMs=11.78
+IRAVU slow stage=0 ms=36.219 gcAge=29.208 loading=0
+COST hitch stage=0 gameMs=13.29 renderMs=49.12 gpuMs=9.51
+IRAVU slow stage=0 ms=46.927 gcAge=29.255 loading=0
+COST hitch stage=0 gameMs=12.20 renderMs=44.31 gpuMs=9.75
+IRAVU slow stage=0 ms=42.840 gcAge=29.297 loading=0
+DEADAIR PASS block rumour
+DEADAIR PASS fatal fall
+IRAVU stage=1 age=72.065910 residual=0.000002
+COST stage=0 n=2160 gameMs=3.496 renderMs=19.016 gpuMs=15.234 peakGpu=24.787 rigid=0
+IRAVU stage=2 age=73.799217 residual=0.000000
+COST stage=1 n=52 gameMs=2.830 renderMs=9.473 gpuMs=8.830 peakGpu=10.070 rigid=0
+DEADAIR PASS contextual board interaction
+COST hitch stage=2 gameMs=10.40 renderMs=33.75 gpuMs=8.59
+IRAVU slow stage=2 ms=33.334 gcAge=5.419 loading=0
+COST hitch stage=2 gameMs=6.26 renderMs=20.44 gpuMs=8.68
+IRAVU slow stage=2 ms=42.112 gcAge=6.668 loading=0
+COST hitch stage=2 gameMs=19.24 renderMs=96.70 gpuMs=8.68
+IRAVU slow stage=2 ms=126.181 gcAge=6.794 loading=0
+COST hitch stage=2 gameMs=14.24 renderMs=92.29 gpuMs=8.60
+IRAVU slow stage=2 ms=41.495 gcAge=6.836 loading=0
+DEADAIR PASS pointer travels hands free
+IRAVU stage=3 age=84.799049 residual=0.000001
+COST stage=2 n=330 gameMs=3.809 renderMs=13.267 gpuMs=8.912 peakGpu=11.234 rigid=0
+DEADAIR PASS board rotates and movement returns
+DEADAIR PASS three distinct retreat positions
+IRAVU stage=4 age=88.798988 residual=0.000001
+COST stage=3 n=120 gameMs=4.095 renderMs=13.334 gpuMs=9.037 peakGpu=12.792 rigid=0
+DEADAIR PASS ceramic plate in bounded flight
+IRAVU stage=5 age=95.798882 residual=0.000001
+COST stage=4 n=210 gameMs=3.609 renderMs=14.879 gpuMs=11.700 peakGpu=19.057 rigid=0
+DEADAIR PASS arrow targets Ravi
+IRAVU stage=6 age=100.998802 residual=0.000001
+COST stage=5 n=156 gameMs=3.503 renderMs=16.717 gpuMs=14.489 peakGpu=19.273 rigid=0
+DEADAIR PASS normal power and joke
+COST hitch stage=6 gameMs=7.36 renderMs=46.25 gpuMs=11.14
+IRAVU slow stage=6 ms=65.770 gcAge=16.815 loading=0
+COST hitch stage=6 gameMs=28.94 renderMs=79.10 gpuMs=9.37
+IRAVU slow stage=6 ms=65.162 gcAge=16.880 loading=0
+COST hitch stage=6 gameMs=24.56 renderMs=37.50 gpuMs=12.77
+IRAVU slow stage=6 ms=36.811 gcAge=16.917 loading=0
+IRAVU stage=7 age=104.998741 residual=0.000002
+COST stage=6 n=120 gameMs=3.856 renderMs=16.968 gpuMs=13.843 peakGpu=18.974 rigid=0
+DEADAIR PASS exact four second story interval
+DEADAIR PASS blackout except television
+IRAVU stage=8 age=109.032013 residual=0.000000
+COST stage=7 n=121 gameMs=3.870 renderMs=11.686 gpuMs=8.192 peakGpu=11.347 rigid=0
+DEADAIR PASS working pocket lighter
+IRAVU stage=9 age=112.498627 residual=0.000000
+COST stage=8 n=104 gameMs=4.465 renderMs=12.728 gpuMs=7.019 peakGpu=10.512 rigid=0
+IRAVU stage=10 age=120.498505 residual=0.000000
+COST stage=9 n=240 gameMs=3.949 renderMs=12.462 gpuMs=8.637 peakGpu=11.913 rigid=0
+DEADAIR PASS thunder interrupts witnessed dance
+IRAVU stage=11 age=122.165146 residual=0.000000
+COST stage=10 n=50 gameMs=3.051 renderMs=11.498 gpuMs=8.920 peakGpu=11.897 rigid=0
+IRAVU stage=12 age=125.565094 residual=0.000000
+COST stage=11 n=102 gameMs=4.256 renderMs=13.589 gpuMs=9.294 peakGpu=12.296 rigid=0
+DEADAIR PASS death and lasting damage
+COST hitch stage=12 gameMs=6.08 renderMs=36.81 gpuMs=9.50
+IRAVU slow stage=12 ms=42.279 gcAge=3.650 loading=0
+COST hitch stage=12 gameMs=4.18 renderMs=36.39 gpuMs=10.40
+IRAVU slow stage=12 ms=36.343 gcAge=3.705 loading=0
+DEADAIR PASS walk leg 61 X=649.852 Y=244.364 Z=90.000
+DEADAIR PASS walk leg 62 X=469.077 Y=244.025 Z=90.000
+DEADAIR PASS walk leg 63 X=217.331 Y=235.421 Z=90.000
+DEADAIR PASS walk leg 64 X=160.239 Y=333.303 Z=90.000
+DEADAIR PASS walk leg 65 X=209.026 Y=308.565 Z=90.000
+DEADAIR PASS walk leg 66 X=162.111 Y=236.868 Z=90.000
+DEADAIR PASS walk leg 67 X=129.735 Y=136.569 Z=90.000
+IRAVU stage=13 age=139.767563 residual=0.000000
+COST stage=12 n=426 gameMs=3.680 renderMs=11.138 gpuMs=7.066 peakGpu=13.795 rigid=0
+DEADAIR PASS continuous traversal through both locks
+IRAVU workUs=82.85 peakOneShots=137
+IRAVU ritual n=1057 fps=69.70 low1=20.64 median=13.24 p95=22.65 p99=29.89 worst=126.18
+IRAVU death n=452 fps=77.58 low1=37.33 median=12.21 p95=19.99 p99=25.23 worst=29.32
+IRAVU route n=4357 fps=63.66 low1=12.27 median=14.72 p95=23.18 p99=31.36 worst=808.75
+DEADAIR END errors=0 seated=1

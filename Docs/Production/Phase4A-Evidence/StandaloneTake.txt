@@ -1,0 +1,64 @@
+EVENING preset=1 requestedPercentage=50
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=103860
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=109340
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95636
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95676
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=94172
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=44408
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=2 barks=0 settled=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS fuse continuity and damage
+DEADAIR PASS released tool and confused Arun
+WAKE beat=18 marks=7 player=X=843.000 Y=247.000 Z=90.000
+DEADAIR PASS only Mani Ravi Selva lost before approach
+FINAL beat=1 time=8.589 marks=7 player=X=813.389 Y=247.513 Z=90.000
+DEADAIR PASS existing window and facade kit bound
+DEADAIR PASS approach cuts ordinary sources
+DEADAIR PASS early strike blocked
+FINAL beat=2 time=11.237 marks=15 player=X=813.389 Y=247.513 Z=90.000
+DEADAIR PASS suspended Arun four marks and lighter
+FINAL beat=3 time=15.054 marks=15 player=X=813.389 Y=247.513 Z=90.000
+FINAL beat=4 time=21.055 marks=15 player=X=343.937 Y=243.143 Z=90.150
+DEADAIR PASS protected damage and nonblocking disturbance
+FINAL beat=5 time=25.179 marks=15 player=X=343.937 Y=243.143 Z=90.150
+DEADAIR PASS only the landing illuminates apartment
+FINAL beat=6 time=27.631 marks=15 player=X=343.937 Y=243.143 Z=90.150
+DEADAIR PASS free approach without objective
+FINAL beat=7 time=30.107 marks=15 player=X=134.767 Y=170.077 Z=90.150
+DEADAIR PASS slam outside player capsule
+FINAL beat=8 time=30.407 marks=15 player=X=133.232 Y=169.540 Z=90.150
+DEADAIR PASS silence and entrance sealed
+FINAL beat=9 time=34.805 marks=15 player=X=133.232 Y=169.540 Z=90.150
+DEADAIR PASS single encounter after relight
+FINAL beat=10 time=38.048 marks=15 player=X=133.232 Y=169.540 Z=90.150
+DEADAIR PASS flame extinguished
+FINAL beat=11 time=38.390 marks=15 player=X=133.232 Y=169.540 Z=90.150
+DEADAIR PASS forced through living room window
+FINAL beat=12 time=40.857 marks=15 player=X=237.000 Y=-248.000 Z=-8.000
+DEADAIR PASS residents and Karthik below
+FINAL beat=13 time=50.488 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+DEADAIR PASS figure returns on balcony
+FINAL beat=14 time=54.997 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+DEADAIR PASS figure returns inside
+FINAL beat=15 time=59.912 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+FINAL beat=16 time=61.254 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+FINAL beat=17 time=65.858 marks=15 player=X=237.000 Y=-324.000 Z=-391.000
+DEADAIR PASS completed credits saved
+FINAL throughCredits=70.061 peakVoices=3 errors=0
+EVENING preset=1 requestedPercentage=50
+CAST rig=Mani bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=103860
+CAST rig=Ravi bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=109340
+CAST rig=Selva bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95636
+CAST rig=Arun bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=95676
+CAST rig=Karthik bones=20 point=X=10.000 Y=0.000 Z=159.000 bytes=94172
+CAST rig=Hands bones=4 point=X=9.000 Y=8.300 Z=0.000 bytes=44408
+IRAVU flights=8 lamps=13 emitters=6
+OSAI init seed=4071 stream=4071 stage=0 barks=0 settled=0
+DEADAIR READY stage=0 bindings=25
+DEADAIR PASS main menu returned
+DEADAIR PASS new game on landing
+DEADAIR END errors=0 newGame=1
+[2026.12.23-07.26.01:952][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.23-07.26.01:952][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  3
+PASS lines 21   samples over 33 ms 0   GC within 50 ms 0   loading 0   audio underrun lines 0   system VRAM peak MiB unsampled
