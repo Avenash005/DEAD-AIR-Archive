@@ -329,6 +329,26 @@ void UHomeOpening::Advance(float Dt)
     {
         Verify(Dt);
 #if !UE_BUILD_SHIPPING
+        // Silent, fixed-step viewport samples for a short movement study.
+        // Preserve priority of every named regression capture.
+        if (D->Signal && D->RunMode=="Test" && FParse::Param(FCommandLine::Get(),TEXT("CastReel")))
+        {
+            static int Frame=0;
+            const TCHAR* Clip=nullptr;
+            if (Step==10 || Step==11) Clip=TEXT("01Cook");
+            if (Step==30 || Step==31) Clip=TEXT("02Walk");
+            if (Step>=60 && F.Night==ENight::Dinner && F.Elapsed>7 && F.Elapsed<10) Clip=TEXT("03Dinner");
+            if (F.Night==ENight::Dance && F.Elapsed>3.5 && F.Elapsed<7) Clip=TEXT("04Dance");
+            if (F.Echo.Stage==ERespite::Chair && F.Echo.Time<4.6) Clip=TEXT("05Chair");
+            if (F.Wake.Beat==EWake::Rise && F.Wake.Time<6.5) Clip=TEXT("06Rise");
+            if (F.Wake.Beat==EWake::Reach) Clip=TEXT("07Reach");
+            if (F.Final.Beat==EFinalBeat::Street && F.Final.Time>1.5 && F.Final.Time<6) Clip=TEXT("08Street");
+            if (++Frame%2==0 && Clip && !FScreenshotRequest::IsScreenshotRequested())
+            {
+                FString File=FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/FString::Printf(TEXT("Reel%s%06d.png"),Clip,Frame);
+                FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false,false);
+            }
+        }
         if (D->Signal && FScreenshotRequest::IsScreenshotRequested() && !FilmStart)
         {
             FVector Eye; FRotator View;

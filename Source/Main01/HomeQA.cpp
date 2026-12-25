@@ -1,4 +1,6 @@
 #include "Home.h"
+#include "Camera/CameraActor.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Camera/CameraComponent.h"
 #include "Friends.h"
 #include "Ritual.h"
@@ -37,6 +39,74 @@ void UHomeOpening::Verify(float Dt)
         D->bTest=false;
         FPlatformMisc::RequestExit(false);
     };
+    if (Step==31 && D->RunMode=="Test" && FParse::Param(FCommandLine::Get(),TEXT("CastReel")))
+    {
+        // Pan to the approach during the existing wait. Restore the fixture before the dinner shot.
+        static FRotator Original=PC->GetControlRotation();
+        FVector Eye=Player->GetActorLocation()+FVector(0,0,75);
+        FVector Goal=CastTeam->People[0].Body->GetComponentLocation()+FVector(0,0,91);
+        PC->SetControlRotation(Delay>.34 && !Seated()?(Goal-Eye).Rotation():Original);
+    }
+    if (CastTeam && CastTeam->Review)
+    {
+        auto& Team=*CastTeam;
+        bool Cost=D->RunMode=="PeopleCosts";
+        bool Live=FParse::Param(FCommandLine::Get(),TEXT("WatchCast"));
+        int Length=Cost?400:Live?180:18;
+        int Shot=Live?int(Age/4)%24:Step/Length;
+        int Light=Cost?0:Shot/6;
+        int Actor=Cost?-1:Shot%6-1;
+        if (Step==0)
+        {
+            Check(Team.Valid && Team.Human,TEXT("human review enabled"));
+            for (int i=0;i<6;++i)
+                Check(Team.People[i].Bind.Num()==(i==5?6:24),TEXT("shared cast and hand hierarchies"));
+        }
+        if (Live && PC->WasInputKeyJustPressed(EKeys::Escape)) {End();return;}
+        if (!Live && Shot>=(Cost?9:24)) {Team.Report(); End();return;}
+        D->Fade=0;
+        if (!Cost || Step==0)
+        {
+            auto* LightSource=Team.KeyLight;
+            LightSource->SetLightColor(Light==3?FLinearColor(.31f,.71f,.95f):Light==2?FLinearColor(1,.42f,.1f):FLinearColor(1,.78f,.61f));
+            double Y=Actor<0?0:(Actor-2)*98;
+            LightSource->SetWorldLocation(FVector(Light==2?86:215,Y-36,Light==2?2608:2710));
+            LightSource->SetIntensity(Light==2?3300:Light==3?23500:58000);
+            Team.Camera->SetActorLocationAndRotation(Actor<0?FVector(566,0,2589):FVector(109,Y,2645),FRotator(0,180,0));
+            D->Settings->Picture=Light?1:0;
+            UpdateSignal();
+            if (Light==3) D->Signal->SetScalarParameterValue("Curse",.78f);
+        }
+        if (Cost)
+        {
+            auto Full=Team.People[5].Body->GetMaterial(0);
+            int Mode=Shot/3==1?2-Shot%3:Shot%3;
+            if (Step%Length==0)
+            {
+                auto* Plain=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Signal4A/Human/M_Cloth.M_Cloth"));
+                for (int i=0;i<5;++i)
+                {
+                    auto* Body=Team.People[i].Body;
+                    Body->SetVisibility(Mode!=0);
+                    Body->SetMaterial(0,Mode==1?Plain:Full);
+                }
+            }
+            if (Step%Length>79 && RHIGetGPUFrameCycles()) Times.Add(FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
+            if (Step%Length==Length-1 && Times.Num())
+            {
+                Times.Sort();
+                UE_LOG(LogTemp,Display,TEXT("HUMAN cost mode=%d n=%d median=%.4f p95=%.4f"),Mode,Times.Num(),Times[Times.Num()/2],Times[Times.Num()*95/100]);
+                Times.Reset();
+            }
+        }
+        else if (!Live && Step%Length==Length-5)
+        {
+            FString File=FPaths::ProjectSavedDir()/TEXT("Phase2B/Shots")/FString::Printf(TEXT("People%02d.png"),Shot);
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false,false);
+        }
+        ++Step;
+        return;
+    }
     // Inspect an isolated copy of an actual Walk checkpoint. Keep the saved
     // camera and let the game advance identically for all three pictures.
     if (D->Signal && D->RunMode=="Inspect")

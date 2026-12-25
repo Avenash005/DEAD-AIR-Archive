@@ -18,6 +18,7 @@ struct FFriendRig
     TArray<FTransform> Bind,Pose;
     TArray<int32> Parents;
     TMap<FName,int32> Bones;
+    float Stride=0,Weight=0;
     float Facing=0,Glance=0,LastUpdate=-1;
     FVector Last=FVector::ZeroVector;
     EFriendAction Action=EFriendAction::Idle;
@@ -33,6 +34,8 @@ struct FFriends
     FFriendRig People[6];
     ACameraActor* Camera=nullptr;
     UStaticMeshComponent* Carry[2]={};
+    bool Human=false,Review=false;
+    class UPointLightComponent* KeyLight=nullptr;
     bool Studio=false,Bare=false,Valid=false,Following=false;
     bool SawConversation=false,SawCook=false,SawWalk=false,SawFollow=false;
     bool ClearedBedroom=false,ClearedKitchen=false;
@@ -41,6 +44,9 @@ struct FFriends
     int GPUSamples=0;
     FName Speaker,Verb;
     float Spoken=0,ActionTime=0,SoundAt=-10;
+    double SweepUs=0;
+    int Sweeps=0;
+    void Mark(int Index,FName Event) const;
     double AnimUs=0,BrainUs=0;
     int Updates=0,Poses=0;
     void Start();

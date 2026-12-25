@@ -1,0 +1,23 @@
+{
+  "Shawl": {
+    "triangles": 5466,
+    "vertices": 2877,
+    "bones": 24,
+    "blended": 387,
+    "slots": 1
+  },
+  "Veshti": {
+    "triangles": 5212,
+    "vertices": 2744,
+    "bones": 24,
+    "blended": 378,
+    "slots": 1
+  },
+  "Sari": {
+    "triangles": 5090,
+    "vertices": 2671,
+    "bones": 24,
+    "blended": 387,
+    "slots": 1
+  }
+}

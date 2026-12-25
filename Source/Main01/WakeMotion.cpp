@@ -38,6 +38,8 @@ void Strain(FFriendRig& Rig,bool Mani,double Time)
     Rig.Joint("hips",0,0,0,{0,0,-68*Lean});
     Rig.Joint("chest",(Mani?5:-12)+9*Lurch-56*Lean,7*Lurch,32*Lean);
     Rig.Joint("head",6+16*Lurch-39*Lean,Mani?-26:18,11*Lurch+21*Lean);
+    Rig.Joint("curlR",0,0,Mani?-18:-51);
+    Rig.Joint("browR",0,0,Mani?12:-9,{0,0,Mani?.63:-.32});
     if (Mani) Rig.Joint("eyes",0,0,0,FVector::ZeroVector,FVector(1,1,1-.96*Down));
     for (bool Right:{true,false})
     {
@@ -177,6 +179,19 @@ bool FAwakening::Perform(int Index,FFriendRig& Rig)
         Glance=B==W::Return?35*sin(T*2.9):B==W::Question?27*sin(T*1.39):5*sin(F.Echo.Clock);
         GripWeight=1;
     }
+    double Land=B==W::Rise?EaseAt(T,5.72,6)*(1-EaseAt(T,6,6.48)):0;
+    if (Rig.Bones.Contains("curlR"))
+    {
+        Arun.Z-=3.14*Land;
+        if (B==W::Rise && T<=FApp::GetDeltaTime()+.001) H.CastTeam->Mark(3,"Possession");
+        if (B==W::Look) Glance-=9*EaseAt(T,.15,.47)*(1-EaseAt(T,.5,2.7));
+        if (B==W::Return) Glance+=13*sin(T*4.4)*(1-EaseAt(T,.25,2.2));
+        Rig.Joint("curlR",0,0,-49*GripWeight*(B==W::Drop?1-EaseAt(T,.14,.37):B>W::Drop?0:1));
+        Rig.Joint("wristL",-22*Float+13*Awake,0,26*(1-Awake));
+        Rig.Joint("browL",0,0,-9+18*Awake,{0,0,-.33+.91*Awake});
+        Rig.Joint("browR",0,0,7-16*Awake,{0,0,-.38+.62*Awake});
+        Rig.Joint("pupils",0,0,0,{0,.28*sin(Glance*.05),0},{1,1,1-.95*Lie});
+    }
     Rig.Body->SetWorldLocationAndRotation(Arun,FRotator(0,Yaw,0));
     double Lean= B==W::Attack?-24:-8+5*Awake;
     Rig.Joint("hips",90*Lie,0,0,{0,0,-50*Crouch});
@@ -187,8 +202,9 @@ bool FAwakening::Perform(int Index,FFriendRig& Rig)
     for (bool Right:{true,false})
     {
         double Side=Right?1:-1;
-        Rig.Joint(Right?"thighR":"thighL",17*Stride*Side+68*Crouch+Float*(Right?12:-6));
-        Rig.Joint(Right?"shinR":"shinL",-135*Crouch-18*FMath::Max(0.,Stride*Side)-Float*13);
+        Rig.Joint(Right?"thighR":"thighL",17*Stride*Side+16*Land+68*Crouch+Float*(Right?12:-6));
+        Rig.Joint(Right?"shinR":"shinL",-135*Crouch-32*Land-18*FMath::Max(0.,Stride*Side)-Float*13);
+        if (Rig.Bones.Contains("curlR")) Rig.Joint(Right?"footR":"footL",16*Land+67*Crouch-16*Float-10*Stride*Side);
         double Reach=Right?Crouch:0;
         Rig.Joint(Right?"armR":"armL",8+52*Reach+Float*(Right?-13:15)+
             (B==W::Attack?52:Right?17*GripWeight:0),0,-Side*(6+12*Float));

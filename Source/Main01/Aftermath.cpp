@@ -1,4 +1,5 @@
 #include "Ending.h"
+#include "Engine/SkeletalMesh.h"
 #include "Broadcast.h"
 #include "Friends.h"
 #include "Camera/CameraActor.h"
@@ -101,7 +102,13 @@ void FEnding::Stage()
         auto* M=NewObject<UDynamicMeshComponent>(&D);
         M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         M->SetVisibility(false);
-        Sculpt(M,I);
+        if (!I || !H.CastTeam->Human) Sculpt(M,I);
+        else
+        {
+            const TCHAR* Names[]={TEXT("Shawl"),TEXT("Veshti"),TEXT("Sari")};
+            auto Path=FString::Printf(TEXT("/Game/Signal4A/Human/%s.%s"),Names[I-1],Names[I-1]);
+            Neighbours[I-1].Reset(LoadObject<USkeletalMesh>(nullptr,*Path));
+        }
         M->SetMaterial(0,H.CastTeam->People[4].Body->GetMaterial(0));
         M->RegisterComponent();
         Figures.Add(M);
@@ -236,7 +243,40 @@ void FEnding::Outside()
         FVector P=Goal[I]+FVector((I-1)*135,73,0)*(1-U);
         P.Z+=FMath::Abs(sin(U*10))*2;
         FVector G=FMath::Lerp(FVector(229,-335,-460),FVector(421,-117,141),FMath::SmoothStep(4.+I*.42,5.8+I*.42,Time));
-        Figure(I+1,P,{Tilt*13,(G-P).Rotation().Yaw,0},U*(1-Tilt));
+        if (!H.CastTeam->Human)
+        {
+            Figure(I+1,P,{Tilt*13,(G-P).Rotation().Yaw,0},U*(1-Tilt));
+            continue;
+        }
+        // Once inside is out of view, reuse the three idle components.
+        auto& Resident=H.CastTeam->People[I];
+        if (!Resident.Body->ComponentHasTag("Resident"))
+        {
+            auto* Skin=Neighbours[I].Get();
+            if (!ensure(Skin && Skin->GetRefSkeleton().GetNum()==Resident.Bind.Num())) continue;
+            Resident.Body->SetSkinnedAssetAndUpdate(Skin);
+            Resident.Body->SetMaterial(0,K.Body->GetMaterial(0));
+            Resident.Body->ComponentTags.Add("Resident");
+            UE_LOG(LogTemp,Display,TEXT("HUMAN resident=%s"),*Skin->GetPathName());
+        }
+        Resident.Body->SetVisibility(true);
+        Resident.Body->SetWorldScale3D(FVector(1.02+.03*I,1.15-I*.08,.92+.047*I));
+        Resident.Body->SetWorldLocationAndRotation(P,FRotator(0,(G-P).Rotation().Yaw,0));
+        for (auto& Joint:Resident.Pose) Joint=FTransform::Identity;
+        double Gait=sin(U*(I==1?4.:8.))*sin(U*PI);
+        double Look=FMath::SmoothStep(3.6+I*.47,5.56+I*.49,Time);
+        double Chat=sin(Time*2.45+I*4)*U*(1-Look);
+        Resident.Joint("spoon",0,0,0,FVector::ZeroVector,FVector(.001));
+        Resident.Joint("chest",(-19+4*I)*U*(1-Look)+3*Look,6*Chat,3*Chat);
+        Resident.Joint("head",-24+56*Look+2*sin(Time*2+I),18*Chat,I*3-3);
+        Resident.Joint("lip",0,0,0,FVector(0,0,-.4*FMath::Abs(Chat)));
+        Resident.Joint("armR",16+17*Gait+12*Chat,0,-12);
+        Resident.Joint("elbowR",15+U*(I==1?93:24)+Chat*11);
+        Resident.Joint("armL",9-17*Gait,0,12);
+        Resident.Joint("elbowL",10+I*17+Chat*7);
+        Resident.Joint("thighR",-18*Gait); Resident.Joint("thighL",18*Gait);
+        Resident.Joint("shinR",-22*FMath::Max(0.,-Gait)); Resident.Joint("shinL",-22*FMath::Max(0.,Gait));
+        Resident.Commit();
     }
     double Turn=Beat==B::Departure?FMath::SmoothStep(.22,2.48,T):0;
     double Gone=Beat==B::Departure?FMath::SmoothStep(2.,4.,T):0;

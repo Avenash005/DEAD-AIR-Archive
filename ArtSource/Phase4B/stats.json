@@ -1,0 +1,44 @@
+{
+  "Mani": {
+    "triangles": 6176,
+    "vertices": 3248,
+    "bones": 24,
+    "blended": 426,
+    "slots": 1
+  },
+  "Ravi": {
+    "triangles": 5988,
+    "vertices": 3142,
+    "bones": 24,
+    "blended": 426,
+    "slots": 1
+  },
+  "Selva": {
+    "triangles": 6400,
+    "vertices": 3368,
+    "bones": 24,
+    "blended": 426,
+    "slots": 1
+  },
+  "Arun": {
+    "triangles": 5624,
+    "vertices": 2946,
+    "bones": 24,
+    "blended": 426,
+    "slots": 1
+  },
+  "Karthik": {
+    "triangles": 6000,
+    "vertices": 3152,
+    "bones": 24,
+    "blended": 426,
+    "slots": 1
+  },
+  "Hands": {
+    "triangles": 2652,
+    "vertices": 1388,
+    "bones": 6,
+    "blended": 28,
+    "slots": 1
+  }
+}

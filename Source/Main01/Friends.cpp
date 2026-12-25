@@ -1,4 +1,5 @@
 #include "Friends.h"
+#include "Misc/PackageName.h"
 #include "Awakening.h"
 #include "LineStory.h"
 #include "Home.h"
@@ -50,7 +51,11 @@ void FFriends::Start()
 {
     auto* D=Home.D;
     auto* World=D->GetWorld();
-    Studio=D->ActorHasTag("Studio");
+    Human=D->Signal && FPackageName::DoesPackageExist(TEXT("/Game/Signal4A/Human/Mani"));
+#if !UE_BUILD_SHIPPING
+    Review=Human && D->bTest && (D->RunMode=="People" || D->RunMode=="PeopleCosts");
+#endif
+    Studio=D->ActorHasTag("Studio") || Review;
     Bare=D->bTest && D->RunMode=="Bare";
     for (TActorIterator<AActor> It(World);It;++It)
     {
@@ -60,6 +65,12 @@ void FFriends::Start()
         if (!Mesh || !Mesh->GetSkeleton()) continue;
         for (int k=0;k<6;++k) if (It->ActorHasTag(k==0 && D->ActorHasTag("Ritual")?FName("Mani"):CastNames[k]))
         {
+            if (Human)
+            {
+                FString N=k?CastNames[k].ToString():TEXT("Mani");
+                Mesh=LoadObject<USkeletalMesh>(nullptr,*FString::Printf(TEXT("/Game/Signal4A/Human/%s.%s"),*N,*N));
+                if (!ensure(Mesh && Mesh->GetSkeleton())) return;
+            }
             auto& R=People[k];
             const auto& Ref=Mesh->GetRefSkeleton();
             for (int i=0;i<Ref.GetNum();++i)
@@ -134,11 +145,21 @@ void FFriends::Start()
             Light->SetAttenuationRadius(850);
             Light->SetIntensity(i?30000:D->RunMode=="Lab"?4500:55000);
             Light->RegisterComponent();
+            if (!i) KeyLight=Light;
         }
     }
 }
+// Silent cues for a later audio pass. The development trace never plays audio.
+void FFriends::Mark(int Index,FName Event) const
+{
+#if !UE_BUILD_SHIPPING
+    if (Human && Home.D->bTest && Home.D->RunMode=="Walk")
+        UE_LOG(LogTemp,Display,TEXT("HUMAN cue=%s role=%d time=%.3f"),*Event.ToString(),Index,Home.Age);
+#endif
+}
 void FFriends::Act(FName What)
 {
+    Mark(5,"PropContact");
     Verb=What;
     ActionTime=Home.Age;
     if (What=="TV" || What=="Door" || What=="Prep") SoundAt=Home.Age;
@@ -188,6 +209,9 @@ void FFriends::Hands()
         FVector Goal=Local-R.Bind[R.Bones["Right"]].GetLocation()-FVector(12,-3,0);
         R.Joint("Right",12*(1-Weight),-25*(1-Weight),0,Goal*Weight);
     }
+    float grip=F.Lighter?1.f:wire||plate?.68f:grasp?.75f*Ease(reach):.17f;
+    R.Joint("curlRight",-48*grip);
+    R.Joint("curlLeft",wrap?-29:plate?-21:-8);
     if (Home.Call) Home.Call->Hands(R);
     R.Joint("wrap",0,0,0,FVector::ZeroVector,FVector(F.Prep==EPrep::Wrapped?.999:.001));
     R.Commit();
@@ -200,7 +224,14 @@ void FFriends::Perform(int k,float Dt)
 {
     auto& R=People[k];
     auto& F=*Home.Facts;
-    if (Home.Wake && Home.Wake->Perform(k,R)) return;
+    const double WakeStart=FPlatformTime::Seconds();
+    if (Home.Wake && Home.Wake->Perform(k,R))
+    {
+        ++Poses;
+        AnimUs+=(FPlatformTime::Seconds()-WakeStart)*1.e6;
+        return;
+    }
+    auto Previous=R.Action;
     const float t=Home.Age;
     const bool Lab=Studio && Home.D->bTest && Home.D->RunMode=="Lab";
     const float d=F.DinnerTime, s=F.SleepTime;
@@ -254,7 +285,7 @@ void FFriends::Perform(int k,float Dt)
                 if (F.GuideDistance>1) yaw=guide?178:0;
                 place=Cooker-FVector(F.GuideDistance,0,0);
                 if (guide) place.Y+=FMath::Min(F.GuideDistance*.15f,16.f);
-                if (!guide && !Following) place.X+=3*breath;
+                if (!Human && !guide && !Following) place.X+=3*breath;
                 Home.Props["Meena"]->SetActorLocation(place);
             }
         }
@@ -304,8 +335,21 @@ void FFriends::Perform(int k,float Dt)
             R.Action=F.Night>=ENight::Retreat?EFriendAction::Fear:EFriendAction::Cinematic;
     }
     float walkPhase=Night?t*10:k==3?s*7.2f:!F.Served?t*8.5f:d*9.6f;
+    if (Human)
+    {
+        double Travel=R.LastUpdate<0?0:FVector::Dist2D(place,R.Last);
+        float PreviousPhase=R.Stride;
+        if (pace>.001 && Travel<40) R.Stride+=Travel*PI/61.;
+        if (int(PreviousPhase/PI)!=int(R.Stride/PI)) Mark(k,"Footstep");
+        walkPhase=R.Stride;
+        R.Weight=FMath::FInterpConstantTo(R.Weight,pace,Dt,5.8f);
+        pace=R.Weight;
+        if (Previous!=R.Action) Mark(k,R.Action==EFriendAction::Converse?"Dialogue":R.Action==EFriendAction::Fear?"Reaction":"Clothing");
+        if (int(phase/(2*PI))!=int((phase-Dt*(1.8+.12*k))/(2*PI))) Mark(k,R.Action==EFriendAction::Cook?"Cooking":"Breath");
+    }
     float step=FMath::Sin(walkPhase);
-    place.Z+=pace*FMath::Abs(step)*2;
+    // Keep the path and clearance capsule on the floor. Only the pelvis bobs.
+    if (!Human) place.Z+=pace*FMath::Abs(step)*2;
     if (R.LastUpdate<0) R.Facing=yaw;
     R.Facing=FMath::FixedTurn(R.Facing,yaw,Dt*(k==3?185:230));
     FVector delta=Home.PC->GetPawn()->GetActorLocation()-place;
@@ -318,6 +362,8 @@ void FFriends::Perform(int k,float Dt)
             attention=FMath::Clamp(FMath::FindDeltaAngleDegrees(R.Facing,float((Home.Props[Speaker]->GetActorLocation()-place).Rotation().Yaw)),-26.f,26.f);
         else if (R.Action==EFriendAction::Sound) attention=31;
     }
+    if (Human && !lay && !pace && F.Night==ENight::Dinner && !speaking && !listening)
+        attention+=9*FMath::Sin(phase*.47f)*Ease((FMath::Sin(phase*.71f)+.22f)*2);
     R.Glance=FMath::FInterpTo(R.Glance,attention,Dt,5);
     R.Body->SetWorldLocationAndRotation(place,FRotator(0,R.Facing,0));
     if (!Studio && Home.D->bTest)
@@ -328,8 +374,9 @@ void FFriends::Perform(int k,float Dt)
         SawCook|=R.Action==EFriendAction::Cook;
         if (k==3 && place.Y<100 && place.X>600 && place.X<724) ClearedBedroom=true;
         if (k==0 && F.Served && place.X<500) ClearedKitchen=true;
-        if (pace>0 && R.LastUpdate>=0 && Home.D->RunMode=="Test")
+        if (pace>0 && R.LastUpdate>=0 && (Home.D->RunMode=="Test" || (Human && Home.D->RunMode=="Walk")))
         {
+            const double CheckStart=FPlatformTime::Seconds();
             FCollisionQueryParams Query(SCENE_QUERY_STAT(CastClearance),false,Home.PC->GetPawn());
             FHitResult Hit;
             FVector Up(0,0,86);
@@ -339,6 +386,7 @@ void FFriends::Perform(int k,float Dt)
                 if (!Obstructions) UE_LOG(LogTemp,Display,TEXT("CAST path contact %s at %s"),*Hit.GetActor()->GetName(),*place.ToString());
                 ++Obstructions;
             }
+            ++Sweeps; SweepUs+=(FPlatformTime::Seconds()-CheckStart)*1.e6;
         }
     }
     R.Last=place;
@@ -349,7 +397,7 @@ void FFriends::Perform(int k,float Dt)
     ++Poses;
     R.LastUpdate=t;
     for (auto& P:R.Pose) P=FTransform::Identity;
-    float eat=R.Action==EFriendAction::Eat?FMath::Pow(.5f+.5f*FMath::Sin(t*2+k*2),2.f):0;
+    float eat=R.Action==EFriendAction::Eat?FMath::Pow(.5f+.5f*FMath::Sin(t*(Human?1.43f+.13f*k:2.f)+k*2),2.f):0;
     bool cook=k==0 && !F.Served && !Studio && F.GuideDistance<1 && F.Prep!=EPrep::Hurt;
     float fear=Lab && k==0?Ease(t-1):0;
     float dance=Lab && k==1?FMath::Sin(t*9):0;
@@ -358,14 +406,24 @@ void FFriends::Perform(int k,float Dt)
     float shake=fear*FMath::Sin(t*34);
     float talk=speaking?FMath::Sin((t-Spoken)*5+k):0;
     float lean=cook?-9:k==3?-8:0;
-    R.Joint("hips",90*lay,0,0,FVector(0,shake,-74*sit-38*crouch));
+    R.Joint("hips",90*lay,0,0,FVector(0,shake,-74*sit-38*crouch-(Human?4.6*pace*step*step:0)));
     R.Joint("chest",(lean-5*eat+breath*1.3f)*(1-lay)-15*crouch, .32f*R.Glance,18*dance,FVector(0,0,.55*breath));
     R.Joint("head",breath*2+4*talk-(cook?7:0)-k*1.2f-7*lay, .74f*R.Glance+breath*4+155*sudden+fear*34,3*talk-13*dance+19*lay);
     float blink=lay>.8f?.06f:1-.92f*Ease((FMath::Sin(t*1.83f+k)-.987f)/.012f);
     R.Joint("eyes",0,0,0,FVector::ZeroVector,FVector(1,1,blink));
     R.Joint("pupils",0,0,0,FVector(0,R.Glance*.015,0),FVector(1,1,blink));
     R.Joint("lip",0,0,0,FVector::ZeroVector,FVector(1,1,1+(speaking?1.6f*FMath::Abs(FMath::Sin(t*(13+k))):0)));
-    R.Joint("spoon",-60,0,0,FVector::ZeroVector,FVector(cook?1:.001));
+    if (Human)
+    {
+        float worry=R.Action==EFriendAction::Fear?1.f:0.f;
+        float arch=.34f*talk+.67f*worry;
+        R.Joint("browL",0,0,9*worry,{0,0,arch+.16*breath});
+        R.Joint("browR",0,0,-9*worry,{0,0,arch-.11*breath});
+        R.Joint("lip",0,0,0,{0,0,-.42*FMath::Abs(talk)-.26*worry});
+        R.Joint("chest",(lean-9*eat+breath*(1.1f+worry*1.5f))*(1-lay)-15*crouch,
+            .29f*R.Glance+pace*5*step,(1-lay)*((k-2)*1.04+1.1*breath+pace*3*step),FVector(0,0,.46*breath));
+    }
+    R.Joint("spoon",Human?-76:-60,0,0,FVector::ZeroVector,FVector(cook?1:.001));
     for (int side:{-1,1})
     {
         bool right=side>0;
@@ -374,19 +432,79 @@ void FFriends::Perform(int k,float Dt)
         float gait=pace*side*step;
         R.Joint(thigh,28*gait+57*crouch+84*sit,side*54*sit);
         R.Joint(shin,-pace*32*FMath::Max(0.f,side*FMath::Cos(walkPhase))-112*crouch);
+        if (Human)
+        {
+            float swing=FMath::Max(0.f,side*FMath::Cos(walkPhase))*pace;
+            float knee=-33*swing-112*crouch;
+            float hip=22*gait+16*swing+57*crouch+86*sit;
+            R.Joint(thigh,hip,side*(49+4*k)*sit);
+            R.Joint(shin,knee);
+            R.Joint(right?"footR":"footL",(-hip-knee+6*swing)*(1-sit));
+        }
         if (sit>0)
         {
             auto& Q=R.Pose[R.Bones[shin]];
-            auto goal=FQuat::FindBetweenNormals(FVector(0,0,-1),FVector(.25,-side,.01).GetSafeNormal());
+            auto goal=FQuat::FindBetweenNormals(FVector(0,0,-1),FVector(Human?.18+.11*side:.25,-side,Human?-.073:.01).GetSafeNormal());
             Q.SetRotation(FQuat::Slerp(Q.GetRotation(),R.Pose[R.Bones[thigh]].GetRotation().Inverse()*goal,sit));
         }
         float upper=5+breath*2-20*gait+26*sit+fear*63+side*dance*64;
         float elbow=8+sit*22+fear*64-7*lay;
         if (cook) {upper=right?39+8*breath:26;elbow=right?29+10*FMath::Sin(t*3.5):31;}
-        if (right) {upper+=eat*29;elbow+=eat*69;}
+        if (Human && cook && right)
+        {
+            float stir=FMath::Sin(phase*1.62f);
+            upper=47+4*stir; elbow=40-6*stir;
+            R.Joint("wristR",-6+4*stir,9*FMath::Cos(phase*1.62f),-10);
+            R.Joint("spoon",-66-2*stir);
+        }
+        if (right) {upper+=eat*29;elbow+=eat*(Human?86:69);}
+        if (Human)
+        {
+            R.Joint(right?"curlR":"curlL",0,0,-side*(cook&&right?49:11+eat*24));
+            if (right && sit>.6) R.Joint("wristR",23*eat,-16*eat,-20*eat);
+        }
         if (speaking && !cook && !pace && !lay && right) elbow+=32+talk*17;
-        R.Joint(right?"armR":"armL",upper-6*lay,0,-side*(7+9*pace+18*dance));
+        R.Joint(right?"armR":"armL",upper-6*lay,Human && cook && right?11*FMath::Cos(phase*1.62f):0,-side*(7+9*pace+18*dance));
         R.Joint(right?"elbowR":"elbowL",elbow,-side*(12+eat*25+fear*20));
+    }
+    // Solve in chest space with a low, outboard elbow pole. The hand meets
+    // the lip on the eating stroke and the spoon stays upright over the pot.
+    if (Human && (cook || eat>.001f))
+    {
+        auto& Arm=R.Pose[R.Bones["armR"]];
+        auto& Forearm=R.Pose[R.Bones["elbowR"]];
+        auto& Hand=R.Pose[R.Bones["wristR"]];
+        const FVector Shoulder=R.Bind[R.Bones["armR"]].GetLocation();
+        FVector Elbow=R.Bind[R.Bones["elbowR"]].GetLocation();
+        FVector Wrist=R.Bind[R.Bones["wristR"]].GetLocation();
+        double Weight=cook?1.:FMath::SmoothStep(.05,1.,double(eat));
+        const FQuat Chest=R.Pose[R.Bones["chest"]].GetRotation();
+        const FVector Pivot=R.Bind[R.Bones["chest"]].GetLocation();
+        const FQuat Palm=cook?Chest.Inverse()*FRotator(67,0,-4).Quaternion():FRotator(172,-16,7).Quaternion();
+        FVector Goal;
+        if (cook)
+        {
+            FVector Target(47+2.8*sin(phase*1.62),18+4*cos(phase*1.62),108+.83*breath);
+            Goal=Pivot+Chest.UnrotateVector(Target-Pivot);
+            R.Joint("spoon",-67,0,4);
+        }
+        else
+        {
+            FVector Neck=R.Bind[R.Bones["head"]].GetLocation();
+            FVector Mouth=Neck+R.Pose[R.Bones["head"]].GetRotation().RotateVector(FVector(11.8,1,7));
+            Goal=Mouth-Palm.RotateVector(FVector(1,-1,-13));
+        }
+        FVector Line=(Goal-Shoulder).GetSafeNormal();
+        FVector Pole=FVector::VectorPlaneProject(FVector(.8,.73,-1),Line).GetSafeNormal();
+        double Upper=(Shoulder-Elbow).Size(), Lower=(Wrist-Elbow).Size();
+        double Length=FMath::Clamp((Goal-Shoulder).Size(),Upper-Lower+1,Upper+Lower-.1);
+        double Along=(Length*Length+Upper*Upper-Lower*Lower)/(2*Length);
+        FVector Hinge=Shoulder+Line*Along+Pole*FMath::Sqrt(FMath::Max(0.,Upper*Upper-Along*Along));
+        FQuat A=FQuat::FindBetweenNormals((Elbow-Shoulder).GetSafeNormal(),(Hinge-Shoulder).GetSafeNormal());
+        FQuat B=FQuat::FindBetweenNormals((Wrist-Elbow).GetSafeNormal(),(Goal-Hinge).GetSafeNormal());
+        Arm.SetRotation(FQuat::Slerp(Arm.GetRotation(),A,Weight));
+        Forearm.SetRotation(FQuat::Slerp(Forearm.GetRotation(),A.Inverse()*B,Weight));
+        Hand.SetRotation(FQuat::Slerp(Hand.GetRotation(),B.Inverse()*Palm,Weight));
     }
     if (Night) Home.Ritual->Pose(k,R);
     R.Commit();
@@ -398,7 +516,7 @@ void FFriends::Tick(float Dt)
     if (Home.EndingBeat()>=EFinalBeat::Extinguished) {People[5].Body->SetVisibility(false);return;}
     ++Updates;
     int count=Studio && Home.D->RunMode!="Lab"?5:4;
-    if (Studio) People[4].Body->SetVisibility(count==5);
+    if (Studio && (!Review || Home.D->RunMode!="PeopleCosts")) People[4].Body->SetVisibility(count==5);
     for (int k=0;k<count;++k) Perform(k,Dt);
     if (!Studio)
     {
@@ -409,6 +527,7 @@ void FFriends::Tick(float Dt)
 }
 void FFriends::Report()
 {
+    UE_LOG(LogTemp,Display,TEXT("HUMAN enabled=%d sweeps=%d sweepTotalUs=%.2f navigationUs=%.2f"),int(Human),Sweeps,SweepUs,(BrainUs-SweepUs)/FMath::Max(Updates,1));
     UE_LOG(LogTemp,Display,TEXT("CAST updates=%d poses=%d poseUs=%.2f behaviourUs=%.2f gpuMeanMs=%.3f contacts=%d"),
         Updates,Poses,AnimUs/FMath::Max(Updates,1),BrainUs/FMath::Max(Updates,1),GPUMs/FMath::Max(1,GPUSamples),Obstructions);
 }

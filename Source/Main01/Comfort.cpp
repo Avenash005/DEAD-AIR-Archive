@@ -31,6 +31,7 @@ void FHorror::Chapter(Phase To)
     Q.HintAt=Q.Clock+18;
     if (To==Phase::Chair)
     {
+        if (D.bTest) UE_LOG(LogTemp,Display,TEXT("HUMAN slide starts mani=%s"),*Q.Mani.ToString());
         Q.Next=Q.Clock+36;
         Q.Interest=Landing;
         Q.ListenUntil=Q.Clock+7;
@@ -201,11 +202,21 @@ void FHorror::Follow(float Dt)
     // Keep the line between the player and the apparition clear. He can turn in place.
     if (Q.Active=="Bars" || Q.Active=="Approach") {Walk=0;return;}
     // Do not run ahead of the sliding chair or anticipate the kitchen impact.
-    if (Q.Stage==Phase::Chair && !Q.Screamed) {Walk=0;return;}
+    if (Q.Stage==Phase::Chair && (!Q.Screamed || (H.CastTeam->Human && Q.Time<3.48)))
+    {
+        Walk=0;
+        if (D.bTest && Q.Time-Dt<3.12 && Q.Time>=3.12)
+            UE_LOG(LogTemp,Display,TEXT("HUMAN chair strike time=%.3f screamed=%d walk=%.1f mani=%s"),Q.Time,int(Q.Screamed),Walk,*Q.Mani.ToString());
+        return;
+    }
     bool Later=H.Call && Q.Stage==Phase::Office;
+    // Exploration can take Karthik into the kitchen before the impact.
+    // Stop beside the clear doorway so this cannot start the rescue early.
+    bool WaitAtDoor=H.CastTeam->Human && Q.Stage==Phase::Explore && Target.Y>366;
     bool BesideSelva=(!Later && Q.Stage>=Phase::Chair) ||
-        (Q.Stage==Phase::Explore && FVector::Dist2D(Target,Corner)<230);
+        (!H.CastTeam->Human && Q.Stage==Phase::Explore && FVector::Dist2D(Target,Corner)<230);
     if (Later) Target=H.Call->Lead();
+    else if (WaitAtDoor) Target={754,383,0};
     else if (BesideSelva) Target={757,646,0};
     else if (Q.Clock<Q.ListenUntil) Target=Q.Interest;
     else if (Q.Stage==Phase::Explore && Q.Time<16 && (!F.ReadPhoto || !F.ReadPaper)) Target={187,318,0};
@@ -225,11 +236,31 @@ void FHorror::Follow(float Dt)
         else Goal={665,412,0};
     }
     else if (HallCross) Goal={Target.X>537?619.:450.,244,0};
+    if (H.CastTeam->Human && BesideSelva && !Across && P.Y<602)
+    {
+        // Keep left of the chair at (738,540) and pass behind the seated friend.
+        if (P.Y<474) Goal={648,497,0};
+        else Goal={661,622,0};
+    }
     FVector V=Goal-P;
-    bool FollowPlayer=Later?(Goal==Target && H.Call->Follows()):(!BesideSelva && Q.Clock>=Q.ListenUntil && Goal==Target);
+    bool FollowPlayer=Later?(Goal==Target && H.Call->Follows()):(!WaitAtDoor && !BesideSelva && Q.Clock>=Q.ListenUntil && Goal==Target);
     double Stop=FollowPlayer?118.:Goal==Target && !BesideSelva?12.:3.;
     double Speed=Q.Stage==Phase::Chair?171:121;
     double Distance=FMath::Clamp(V.Size()-Stop,0.,Dt*Speed);
+    if (H.CastTeam->Human)
+    {
+        // Brake before the destination. A crossing friend waits at the jamb.
+        double Gap=FMath::Max(0.,V.Size()-Stop);
+        Speed=FMath::Min(Speed,FMath::Sqrt(2.*475.*Gap));
+        double Limit=Walk*171.+Dt*540.;
+        Distance=FMath::Min(Distance,Dt*FMath::Min(Speed,Limit));
+        FVector Away=P-Here();
+        Away.Z=0;
+        double Closing=-FVector::DotProduct(V.GetSafeNormal(),Away.GetSafeNormal());
+        if (Closing>.01 && !BesideSelva && (Across || HallCross || FollowPlayer || WaitAtDoor))
+            Distance=FMath::Min(Distance,FMath::Max(0.,Away.Size()-76.)/Closing);
+        Speed=171;
+    }
     P+=V.GetSafeNormal()*Distance;
     Walk=Dt>0 && Distance>.0001?Distance/(Speed*Dt):0;
     Turn=V.Rotation().Yaw;
@@ -273,6 +304,16 @@ void FHorror::Gesture(int K,FFriendRig& R) const
             R.Joint("thighL",63*Down);R.Joint("thighR",63*Down);
             R.Joint("shinL",-121*Down);R.Joint("shinR",-121*Down);
         }
+        if (R.Bones.Contains("browL"))
+        {
+            float Look=sin(Q.Clock*1.6)*Soft(2*sin(Q.Clock*.8))*(Q.Stage>=Phase::Calm?6:19);
+            R.Joint("browL",0,0,14,{0,0,.58});
+            R.Joint("browR",0,0,-14,{0,0,.54});
+            R.Joint("head",-8+Shiver+Down*5,Q.Stage==Phase::Retreat?-72*Soft(T-2)*Soft(5-T):Look+Shiver*3,6+Shiver);
+            R.Joint("chest",-18*Down+Shiver+2*sin(Q.Clock*4.7),Look*.28,4);
+            R.Joint("wristL",Q.Stage>=Phase::Calm?0:24,0,-33);
+            R.Joint("footL",58*Down); R.Joint("footR",58*Down);
+        }
         R.Joint("armR",39+Down*22,0,-12);
         R.Joint("armL",38+Down*24,0,14);
         R.Joint("elbowR",Q.Stage>=Phase::Calm?29:83+Shiver);
@@ -283,6 +324,13 @@ void FHorror::Gesture(int K,FFriendRig& R) const
         float Lean=Q.Stage>=Phase::Listen?1:0;
         R.Joint("chest",-16*Lean+sin(Q.Clock*3),0,3);
         R.Joint("head",-21*Lean+sin(Q.Clock*3),Q.Clock<Q.ListenUntil?14:0);
+        if (R.Bones.Contains("browL"))
+        {
+            float Listen=Q.Stage==Phase::Chair && !Q.Screamed?Soft(T*3):0;
+            R.Joint("head",-21*Lean+sin(Q.Clock*3)-9*Listen,Q.Clock<Q.ListenUntil?14:6*Listen,-8*Listen);
+            R.Joint("browR",0,0,0,{0,0,.66*Listen});
+            R.Joint("wristR",15*Lean,-14*Lean,23*Lean);
+        }
         R.Joint("armR",30+24*Lean,0,-13);
         R.Joint("elbowR",27+12*sin(Q.Clock*2));
     }

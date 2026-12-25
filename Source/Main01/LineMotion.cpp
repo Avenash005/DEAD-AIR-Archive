@@ -84,6 +84,7 @@ void FLineStory::Hands(FFriendRig& Rig)
     if (V>=B::Lift && V<=B::Cut)
     {
         double Hold=V==B::Lift?Rise(T):V==B::Cut?Rise(1-T/1.1):1;
+        Rig.Joint("curlLeft",-53*Hold);
         Rig.Joint("Left",16+31*Hold,20,-41*Hold,FVector(0,-5*Hold,10*Hold));
         double Dip=V==B::Payment?Rise((T-2.5)/.7):V==B::Pocket?1-Rise((T-2.2)/1.15):0;
         double Palm=V==B::Pocket?Rise((T-2.2)/1.15)*Rise((15-T)/1.5):0;
@@ -92,6 +93,7 @@ void FLineStory::Hands(FFriendRig& Rig)
     if (V==B::Drawer || V==B::Fit)
     {
         double U=sin(PI*FMath::Min(T/2.2,1.));
+        Rig.Joint("curlLeft",-18-28*U);
         Rig.Joint("Left",13+25*U,16,-16,FVector(12*U,3*U,7*U));
     }
 }

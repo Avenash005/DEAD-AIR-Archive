@@ -110,6 +110,18 @@ void FRitual::Pose(int K,FFriendRig& R) const
         R.Joint("armL",(23+12*Bend)*(1-Fall),-30,54-36*Fall);
         R.Joint("elbowL",106-72*Snap);
         R.Joint("elbowR",52-35*Fall);
+        if (R.Bones.Contains("curlL"))
+        {
+            double Lock=Blend((U-.22)*12)-Blend((U-.88)*11)+Blend((U-1.62)*15)-Blend((U-2.14)*9);
+            double Weight=1-Fall;
+            R.Joint("wristL",Weight*(57*Lock-26),19,-24*Bend);
+            R.Joint("wristR",-41*Lock*Weight,0,32*Snap);
+            R.Joint("curlR",0,0,-48*Lock);
+            R.Joint("browL",0,0,17,{0,0,.51*Snap});
+            R.Joint("head",Weight*(37*Snap-12*Lock)-19*Fall,Weight*(-62*Bend-8)+27*Fall,Weight*(32-57*Snap));
+            R.Joint("elbowL",(106-72*Snap)*Weight+15*Fall);
+            R.Joint("footR",18*Bend*Weight);
+        }
         R.Joint("thighR",24*Bend*(1-Fall));
         R.Joint("shinR",-42*Bend*(1-Fall));
         R.Joint("thighL",0);

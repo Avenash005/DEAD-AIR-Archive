@@ -1,5 +1,6 @@
 #pragma once
 #include "Home.h"
+#include "UObject/StrongObjectPtr.h"
 
 // The beat clock owns progression. Scene components are disposable on reload.
 struct FEnding
@@ -16,6 +17,7 @@ struct FEnding
     class UPointLightComponent* StreetLamp=nullptr;
     class UPointLightComponent* BalconyLamp=nullptr;
     class ACameraActor* Camera=nullptr;
+    TStrongObjectPtr<class USkeletalMesh> Neighbours[3];
     TArray<class UDynamicMeshComponent*> Figures;
     TArray<class UStaticMeshComponent*> Facade;
     TArray<AActor*> Skyline;

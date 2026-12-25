@@ -215,7 +215,7 @@ bool UHomeOpening::VerifyEnding(float Dt)
         if (T>.97) {Shot("34-Outside");Test(Scene.Camera->GetActorLocation().Y<0 && (!Probe || D->Settings->Reduced),TEXT("forced through living room window"));}
         break;
     case BeatType::Street:
-        if (T>2.35) {Shot("35-Street");Test(Scene.Figures[3]->IsVisible() && CastTeam->People[4].Body->IsVisible(),TEXT("residents and Karthik below"));}
+        if (T>2.35) {Shot("35-Street");Test((CastTeam->Human?(CastTeam->People[2].Body->ComponentHasTag("Resident") && CastTeam->People[2].Body->IsVisible()):Scene.Figures[3]->IsVisible()) && CastTeam->People[4].Body->IsVisible(),TEXT("residents and Karthik below"));}
         if (T>4.52) Shot("36-Neighbours");
         if (T>7.3) Shot("37-Tilt");
         break;

@@ -68,13 +68,25 @@ void UHomeOpening::StartSignal()
 {
     if (!D->Signal) return;
     auto* Surface=Signal4A::Material(this,TEXT("Masonry"));
-    auto* CastMat=Signal4A::Material(this,TEXT("Cast"));
+    auto CastParent=CastTeam && CastTeam->Human?LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Signal4A/Human/M_Cast.M_Cast")):nullptr;
+    auto* CastMat=CastParent?UMaterialInstanceDynamic::Create(CastParent,this):Signal4A::Material(this,TEXT("Cast"));
+    if (CastParent)
+    {
+        auto* Print=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Signal4A/Human/M_Beach.M_Beach"));
+        auto* Photo=Props["Portrait"]->FindComponentByClass<UStaticMeshComponent>();
+        for (int i=0;i<Photo->GetNumMaterials();++i)
+            if (Print && Photo->GetMaterial(i) && Photo->GetMaterial(i)->GetName()==TEXT("M_Beach"))
+            {
+                Photo->SetMaterial(i,Print);
+                UE_LOG(LogTemp,Display,TEXT("HUMAN portrait=%s"),*Photo->GetMaterial(i)->GetPathName());
+            }
+    }
     auto* Pane=Signal4A::Material(this,TEXT("Monsoon"));
     auto* Wick=Signal4A::Material(this,TEXT("Lumen"));
     if (!ensure(Surface && CastMat && Pane && Wick && CastTeam)) return;
     Wick->SetScalarParameterValue("Amber",1);
     Props["Flame"]->FindComponentByClass<UStaticMeshComponent>()->SetMaterial(0,Wick);
-    ArunMat=Signal4A::Material(this,TEXT("Cast"));
+    ArunMat=CastParent?UMaterialInstanceDynamic::Create(CastParent,this):Signal4A::Material(this,TEXT("Cast"));
     for (int i=0;i<6;++i)
         if (auto* Body=CastTeam->People[i].Body) Body->SetMaterial(0,i==3?ArunMat.Get():CastMat);
     const TCHAR* Names[]={TEXT("Limewash"),TEXT("Oxide"),TEXT("Ceramic")};
@@ -188,6 +200,7 @@ void UHomeOpening::UpdateSignal()
     ArunMat->SetScalarParameterValue("Instability",State.Possessed?Shake:0);
     // Reuse the apparition key only outside the optional director's active interval.
     // Its short reach catches a cheek and leaves the room in the existing state.
+    if (CastTeam->Review) return;
     auto* Key=Horror->GhostLight;
     if (F.Final.Beat==EFinalBeat::Encounter && F.Lit)
     {
